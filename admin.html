@@ -93,7 +93,7 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
 <nav class="pills" id="secPills"></nav>
 
 <section class="panel" id="sec1">
-  <div class="secHead"><span class="secNum">١</span><h2>اختيار القالب</h2></div>
+  <div class="secHead"><span class="secNum">١</span><h2>استايل الدعوة</h2></div>
   <div class="pills" id="catPills"></div>
   <div class="tplGrid" id="tplGrid"></div>
   <p class="note">القالب المختار يبدّل ألوان الدعوة وعنوان المناسبة فعلياً في المعاينة والدعوة النهائية.</p>
@@ -103,6 +103,12 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
   <div class="secHead"><span class="secNum">٢</span><h2>بيانات العروسين والأهل</h2></div>
   <label>اسم العريس</label><input id="groom" placeholder="مثال: محمد أحمد">
   <label>اسم العروس</label><input id="bride" placeholder="مثال: فاطمة علي">
+  <label>أحرف الختم بالإنجليزية (تظهر على ختم الظرف الذهبي)</label>
+  <div style="display:flex;gap:10px">
+    <input id="sealGroom" maxlength="2" dir="ltr" style="text-align:center" placeholder="حرف العريس — مثال O">
+    <input id="sealBride" maxlength="2" dir="ltr" style="text-align:center" placeholder="حرف العروس — مثال D">
+  </div>
+  <p class="note">إن كان الاسمان بالإنجليزية تُشتق الأحرف تلقائياً؛ وإن كانا بالعربية اكتب الحرفين هنا (الافتراضي A ✦ B).</p>
   <label>أسماء الأهل والداعين (كل سطر اسم)</label>
   <textarea id="family" placeholder="آل أحمد وآل علي يتشرفون بدعوتكم"></textarea>
   <label>قصة الحب / محطات (اختياري)</label>
@@ -285,16 +291,20 @@ var TEMPLATES=[
  {id:'royal-burgundy',name:'العنابي الملكي',cat:'زفاف وخطوبة',theme:'burgundy',occasion:'دعوة زفاف',img:'assets/bouquet.jpg',sw:'linear-gradient(90deg,#c46a7a,#7b1e2b)'},
  {id:'gold-seal',name:'ختم الذهب',cat:'زفاف وخطوبة',theme:'ivory',occasion:'دعوة عقد قران',img:'assets/rings.jpg',sw:'linear-gradient(90deg,#e8cf8a,#a8821f)'},
  {id:'olive-night',name:'ليلة زيتية',cat:'زفاف وخطوبة',theme:'olive',occasion:'دعوة خطوبة',img:'assets/hall.jpg',sw:'linear-gradient(90deg,#a9bd7a,#556b2f)'},
- {id:'jirtig-joy',name:'جرتق الفرح',cat:'جرتق سوداني',theme:'jirtig',occasion:'دعوة جرتق',img:'assets/bouquet.jpg',sw:'linear-gradient(90deg,#e0a32e,#b3231b)'},
- {id:'toub-gold',name:'توب ودهب',cat:'جرتق سوداني',theme:'jirtig',occasion:'ليلة الجرتق',img:'assets/rings.jpg',sw:'linear-gradient(90deg,#f0c75e,#9c1f16)'},
- {id:'henna-gold',name:'حناء ودهب',cat:'جرتق سوداني',theme:'burgundy',occasion:'دعوة حناء',img:'assets/couple.jpg',sw:'linear-gradient(90deg,#c46a7a,#8e2434)'},
+ {id:'jirtig-joy',name:'جرتق الفرح',cat:'جرتق وحنة',theme:'jirtig',occasion:'دعوة جرتق',img:'assets/jirtig.jpg',sw:'linear-gradient(90deg,#e0a32e,#b3231b)'},
+ {id:'toub-gold',name:'توب ودهب',cat:'جرتق وحنة',theme:'jirtig',occasion:'ليلة الجرتق',img:'assets/jirtig.jpg',sw:'linear-gradient(90deg,#f0c75e,#9c1f16)'},
+ {id:'henna-gold',name:'الحنة السودانية',cat:'جرتق وحنة',theme:'henna',occasion:'دعوة حنة',img:'assets/henna.jpg',sw:'linear-gradient(90deg,#c99a3c,#7b1e3a)'},
  {id:'grad-success',name:'نجاح وتفوق',cat:'تخرج',theme:'olive',occasion:'دعوة حفل تخرج',img:'assets/hall.jpg',sw:'linear-gradient(90deg,#a9bd7a,#45552a)'},
  {id:'grad-gold',name:'تخرج ذهبي',cat:'تخرج',theme:'ivory',occasion:'دعوة حفل تخرج',img:'assets/rings.jpg',sw:'linear-gradient(90deg,#d9bc6a,#8a6d1f)'},
  {id:'special-evening',name:'أمسية خاصة',cat:'فعاليات',theme:'burgundy',occasion:'دعوة أمسية',img:'assets/hall.jpg',sw:'linear-gradient(90deg,#a52a3c,#5e1420)'},
- {id:'grand-opening',name:'افتتاح كبير',cat:'فعاليات',theme:'ivory',occasion:'دعوة افتتاح',img:'assets/bouquet.jpg',sw:'linear-gradient(90deg,#e8cf8a,#b8912f)'}
+ {id:'grand-opening',name:'افتتاح كبير',cat:'فعاليات',theme:'ivory',occasion:'دعوة افتتاح',img:'assets/bouquet.jpg',sw:'linear-gradient(90deg,#e8cf8a,#b8912f)'},
+ {id:'casual-modern',name:'الكاجول العصري',cat:'عصري وحدائق',theme:'casual',occasion:'دعوة زفاف',img:'assets/casual.jpg',sw:'linear-gradient(90deg,#c9b896,#2b2926)'},
+ {id:'garden-wedding',name:'أعراس الحدائق',cat:'عصري وحدائق',theme:'garden',occasion:'دعوة زفاف',img:'assets/garden.jpg',sw:'linear-gradient(90deg,#e7a6b7,#5d8a4e)'},
+ {id:'egyptian-shaabi',name:'الفرح المصري الشعبي',cat:'أفراح شعبية',theme:'egyptian',occasion:'دعوة فرح',img:'assets/egyptian.jpg',sw:'linear-gradient(90deg,#c0392b,#1f3a93)'},
+ {id:'sudanese-shaabi',name:'الفرح السوداني الشعبي',cat:'أفراح شعبية',theme:'sudanese',occasion:'دعوة فرح',img:'assets/sudanese.jpg',sw:'linear-gradient(90deg,#d9a441,#c05621)'}
 ];
 var selectedTpl=TEMPLATES[0];
-var CATS=['الكل','زفاف وخطوبة','جرتق سوداني','تخرج','فعاليات'];
+var CATS=['الكل','زفاف وخطوبة','جرتق وحنة','عصري وحدائق','أفراح شعبية','تخرج','فعاليات'];
 var activeCat='الكل';
 function renderCats(){
   $('catPills').innerHTML=CATS.map(function(c){
@@ -314,7 +324,7 @@ function renderTpls(){
       renderTpls();updateSize();});});
 }
 /* section pills */
-var SECTIONS=[['sec1','١ القالب'],['sec2','٢ العروسين'],['sec3','٣ التاريخ والمكان'],['sec4','٤ الترحيب'],['sec5','٥ البرنامج'],['sec6','٦ الموسيقى'],['sec7','٧ تأكيد الحضور']];
+var SECTIONS=[['sec1','١ الاستايل'],['sec2','٢ العروسين'],['sec3','٣ التاريخ والمكان'],['sec4','٤ الترحيب'],['sec5','٥ البرنامج'],['sec6','٦ الموسيقى'],['sec7','٧ تأكيد الحضور']];
 $('secPills').innerHTML=SECTIONS.map(function(s){
   return '<button class="pill" data-sec="'+s[0]+'">'+s[1]+'</button>';}).join('');
 Array.prototype.forEach.call($('secPills').querySelectorAll('.pill'),function(b){
@@ -436,7 +446,9 @@ function collect(){
   if(videoData)videos.push({src:videoData});
   else if($('videoLink').value.trim())videos.push({src:$('videoLink').value.trim()});
   return{groom:$('groom').value.trim()||'العريس',bride:$('bride').value.trim()||'العروس',
-    template:selectedTpl.id,theme:selectedTpl.theme,occasion:selectedTpl.occasion,
+    template:selectedTpl.id,theme:selectedTpl.theme,themeImg:selectedTpl.img,occasion:selectedTpl.occasion,
+    sealGroom:$('sealGroom').value.replace(/[^A-Za-z]/g,'').charAt(0).toUpperCase(),
+    sealBride:$('sealBride').value.replace(/[^A-Za-z]/g,'').charAt(0).toUpperCase(),
     verse:$('verse').value.trim(),welcome:$('welcome').value.trim(),
     date:$('date').value,time:$('time').value,
     hall:$('hall').value.trim(),city:$('city').value.trim(),map:$('map').value.trim(),
@@ -506,7 +518,8 @@ $('downloadBtn').addEventListener('click',async function(){
     d.assets={rings:await fetchAsDataURL('assets/rings.jpg'),
       hall:await fetchAsDataURL('assets/hall.jpg'),
       bouquet:await fetchAsDataURL('assets/bouquet.jpg'),
-      couple:await fetchAsDataURL('assets/couple.jpg')};
+      couple:await fetchAsDataURL('assets/couple.jpg'),
+      themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});

@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دعوة زفاف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#fdfaf2;--ink:#33301f;--accent:#b8912f;--accent2:#d9bc6a;--deep:#556b2f;--card:#fffdf6;--line:#ecdfb8;--seal:#c9a227}
 body[data-theme="burgundy"]{--bg:#fdf6f4;--ink:#3a1f24;--accent:#7b1e2b;--accent2:#c46a7a;--deep:#7b1e2b;--card:#fffafa;--line:#efd3d8;--seal:#8e2434}
 body[data-theme="jirtig"]{--bg:#fff8ec;--ink:#3d1a10;--accent:#b3231b;--accent2:#e0a32e;--deep:#8f1d16;--card:#fffdf4;--line:#f3d9a4;--seal:#b3231b}
 body[data-theme="olive"]{--bg:#f7f8ef;--ink:#2c331d;--accent:#6b7f3e;--accent2:#a9bd7a;--deep:#45552a;--card:#fefff8;--line:#dde5c4;--seal:#77894a}
+
+body[data-theme="henna"]{--bg:#fdf4ec;--ink:#3a1d1d;--accent:#7b1e3a;--accent2:#c99a3c;--deep:#5c4a12;--card:#fffaf2;--line:#ecd9b8;--seal:#7b1e3a}
+body[data-theme="casual"]{--bg:#faf8f4;--ink:#22201d;--accent:#2b2926;--accent2:#c9b896;--deep:#22201d;--card:#ffffff;--line:#e7e0d2;--seal:#2b2926}
+body[data-theme="garden"]{--bg:#f6faf1;--ink:#2e3d2a;--accent:#5d8a4e;--accent2:#e7a6b7;--deep:#3d5c34;--card:#fffefa;--line:#dce9cf;--seal:#7ba05b}
+body[data-theme="egyptian"]{--bg:#fdf6e3;--ink:#2a2110;--accent:#b8860b;--accent2:#c0392b;--deep:#1f3a93;--card:#fffdf4;--line:#f0dca8;--seal:#b8860b}
+body[data-theme="sudanese"]{--bg:#fdf3e7;--ink:#3d2412;--accent:#c05621;--accent2:#d9a441;--deep:#7a3b12;--card:#fffaf0;--line:#f0d9b5;--seal:#b34a1e}
 body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
 h1,h2,.amiri{font-family:Amiri,Cairo,serif}
 .hidden{display:none!important}
@@ -21,6 +27,14 @@ h1,h2,.amiri{font-family:Amiri,Cairo,serif}
 body[data-theme="burgundy"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,220,225,.95),transparent 55%),linear-gradient(180deg,#fffafa,#f7e3e6 60%,#eed0d6)}
 body[data-theme="jirtig"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,230,180,.95),transparent 55%),linear-gradient(180deg,#fffdf2,#fbe9c4 60%,#f3d194)}
 body[data-theme="olive"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(238,246,210,.95),transparent 55%),linear-gradient(180deg,#fefff6,#edf2da 60%,#dbe5bd)}
+
+body[data-theme="henna"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,224,196,.95),transparent 55%),linear-gradient(180deg,#fffaf2,#f6e0cf 60%,#eccdaf)}
+body[data-theme="casual"] #cover{background:linear-gradient(180deg,#ffffff,#f3efe6 60%,#e9e2d2)}
+body[data-theme="garden"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(230,246,214,.95),transparent 55%),linear-gradient(180deg,#fffefa,#eef6e2 60%,#dcecc9)}
+body[data-theme="egyptian"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,232,170,.95),transparent 55%),linear-gradient(180deg,#fffdf2,#faecc4 60%,#f2d894)}
+body[data-theme="sudanese"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,226,188,.95),transparent 55%),linear-gradient(180deg,#fffaf0,#f9e3c8 60%,#f0cda0)}
+body[data-theme="jirtig"] .orn,body[data-theme="sudanese"] .orn{letter-spacing:.55em}
+body[data-theme="casual"] section h2{font-family:Cairo,sans-serif;font-weight:800}
 .chandelier{position:absolute;top:-6px;font-size:2.6rem;color:var(--accent2);text-shadow:0 0 22px rgba(255,210,110,.9);animation:sway 5s ease-in-out infinite;pointer-events:none}
 .chandelier.c1{right:8%}.chandelier.c2{left:8%;animation-delay:1.4s}.chandelier.c3{right:44%;font-size:3.4rem;animation-delay:.7s}
 @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
@@ -37,7 +51,7 @@ body[data-theme="olive"] #cover{background:radial-gradient(ellipse at 50% -10%,r
 .envCard h1{margin:.15em 0;font-size:clamp(1.7rem,7vw,2.5rem);line-height:1.3;color:var(--deep)}
 .envCard .date{color:#8a7a4a;font-size:.95rem}
 #seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-38%);z-index:5;width:96px;height:96px;border-radius:50%;border:none;cursor:pointer;
- background:radial-gradient(circle at 35% 30%,#f6dd8f,var(--seal) 55%,#8a6d1f);color:#fff8e1;font-family:Amiri,serif;font-size:1.5rem;font-weight:700;
+ background:radial-gradient(circle at 35% 30%,#f6dd8f,var(--seal) 55%,#8a6d1f);color:#fff8e1;font-family:Cinzel,Georgia,serif;font-size:1.45rem;font-weight:700;letter-spacing:.06em;direction:ltr;
  box-shadow:0 12px 30px rgba(120,90,20,.5),inset 0 0 0 5px rgba(255,248,220,.35),inset 0 0 0 9px rgba(120,90,20,.35);
  animation:pulse 2s ease-in-out infinite;transition:transform .6s,opacity .6s}
 @keyframes pulse{0%,100%{transform:translate(-50%,-38%) scale(1)}50%{transform:translate(-50%,-38%) scale(1.07)}}
@@ -237,6 +251,10 @@ if(D.assets){
   if(D.assets.bouquet){$('bouquetImg').src=D.assets.bouquet;$('coverRoses').src=D.assets.bouquet;}
   if(D.assets.couple&&!D.coverPhoto)$('heroImg').src=D.assets.couple;
 }
+var THEME_IMG={jirtig:'assets/jirtig.jpg',henna:'assets/henna.jpg',casual:'assets/casual.jpg',
+ garden:'assets/garden.jpg',egyptian:'assets/egyptian.jpg',sudanese:'assets/sudanese.jpg'};
+var themeImg=(D.assets&&D.assets.themeImg)||D.themeImg||THEME_IMG[D.theme]||'';
+if(themeImg){$('coverRoses').src=themeImg;if(!D.coverPhoto)$('heroImg').src=themeImg;}
 if(D.coverPhoto)$('heroImg').src=D.coverPhoto;
 function fmtDate(){
   if(!D.date)return '';
@@ -251,7 +269,16 @@ $('cOccasion').textContent=occasion;$('hOccasion').textContent=occasion;
 $('cGroom').textContent=D.groom;$('cBride').textContent=D.bride;
 $('hGroom').textContent=D.groom;$('hBride').textContent=D.bride;
 $('cDate').textContent=fmtDate();$('hDate').textContent=fmtDate();
-$('seal').textContent=(String(D.groom||'ع').trim().charAt(0))+' ✦ '+(String(D.bride||'ع').trim().charAt(0));
+/*SEAL-INITIALS-START*/
+function sealInitial(name,field,fallback){
+  var f=String(field||'').replace(/[^A-Za-z]/g,'');
+  if(f)return f.charAt(0).toUpperCase();
+  var m=String(name||'').match(/[A-Za-z]/);
+  return m?m[0].toUpperCase():fallback;
+}
+function sealText(d){return sealInitial(d.groom,d.sealGroom,'A')+' ✦ '+sealInitial(d.bride,d.sealBride,'B');}
+/*SEAL-INITIALS-END*/
+$('seal').textContent=sealText(D);
 document.title=occasion+' '+D.groom+' و'+D.bride;
 $('verse').textContent=D.verse||'';
 if(D.welcome){$('welcome').textContent=D.welcome;}else{$('welcome').classList.add('hidden');}
