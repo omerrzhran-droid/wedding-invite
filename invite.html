@@ -8,85 +8,145 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--ivory:#fdfaf2;--gold:#b8912f;--gold2:#d9bc6a;--olive:#556b2f;--ink:#33301f;--card:#fffdf6}
-body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+:root{--bg:#fdfaf2;--ink:#33301f;--accent:#b8912f;--accent2:#d9bc6a;--deep:#556b2f;--card:#fffdf6;--line:#ecdfb8;--seal:#c9a227}
+body[data-theme="burgundy"]{--bg:#fdf6f4;--ink:#3a1f24;--accent:#7b1e2b;--accent2:#c46a7a;--deep:#7b1e2b;--card:#fffafa;--line:#efd3d8;--seal:#8e2434}
+body[data-theme="jirtig"]{--bg:#fff8ec;--ink:#3d1a10;--accent:#b3231b;--accent2:#e0a32e;--deep:#8f1d16;--card:#fffdf4;--line:#f3d9a4;--seal:#b3231b}
+body[data-theme="olive"]{--bg:#f7f8ef;--ink:#2c331d;--accent:#6b7f3e;--accent2:#a9bd7a;--deep:#45552a;--card:#fefff8;--line:#dde5c4;--seal:#77894a}
+body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
 h1,h2,.amiri{font-family:Amiri,Cairo,serif}
 .hidden{display:none!important}
-#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;background:linear-gradient(rgba(40,36,16,.45),rgba(40,36,16,.65)),url('assets/rings.jpg') center/cover;transition:opacity .9s,transform .9s}
-#cover.gone{opacity:0;transform:translateY(-40px);pointer-events:none}
-#cover .frame{border:2px solid rgba(217,188,106,.85);outline:1px solid rgba(217,188,106,.4);outline-offset:8px;border-radius:6px;padding:44px 30px;background:rgba(30,28,14,.35);backdrop-filter:blur(3px);max-width:520px;width:100%}
-#cover .small{letter-spacing:.25em;font-size:.95rem;color:var(--gold2)}
-#cover h1{font-size:clamp(2.6rem,10vw,4.2rem);margin:.25em 0;line-height:1.25;text-shadow:0 4px 24px rgba(0,0,0,.5)}
-#cover .amp{color:var(--gold2);font-size:1.6rem}
-#cover .date{font-size:1.15rem;margin-top:10px}
-.orn{color:var(--gold);font-size:1.3rem;letter-spacing:.4em;margin:14px 0}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2e2a12;border:none;padding:15px 38px;border-radius:999px;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 10px 28px rgba(184,145,47,.4);margin-top:22px}
-section{max-width:760px;margin:0 auto;padding:64px 22px;text-align:center;opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s}
+/* ===== Envelope cover ===== */
+#cover{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% -10%,rgba(255,236,190,.95),transparent 55%),linear-gradient(180deg,#fffdf4,#f7ecd2 60%,#efe0ba)}
+body[data-theme="burgundy"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,220,225,.95),transparent 55%),linear-gradient(180deg,#fffafa,#f7e3e6 60%,#eed0d6)}
+body[data-theme="jirtig"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,230,180,.95),transparent 55%),linear-gradient(180deg,#fffdf2,#fbe9c4 60%,#f3d194)}
+body[data-theme="olive"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(238,246,210,.95),transparent 55%),linear-gradient(180deg,#fefff6,#edf2da 60%,#dbe5bd)}
+.chandelier{position:absolute;top:-6px;font-size:2.6rem;color:var(--accent2);text-shadow:0 0 22px rgba(255,210,110,.9);animation:sway 5s ease-in-out infinite;pointer-events:none}
+.chandelier.c1{right:8%}.chandelier.c2{left:8%;animation-delay:1.4s}.chandelier.c3{right:44%;font-size:3.4rem;animation-delay:.7s}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.coverRoses{position:absolute;top:0;left:0;right:0;height:170px;object-fit:cover;width:100%;opacity:.85;
+ -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);pointer-events:none}
+#envelope{position:relative;width:min(430px,92vw);aspect-ratio:1.45;margin-top:70px;perspective:1200px;transition:transform 1s,opacity 1s}
+.envBody{position:absolute;inset:0;background:linear-gradient(160deg,#fffef9,#f6ecd4);border:2px solid var(--accent2);border-radius:14px;box-shadow:0 30px 70px rgba(110,88,30,.35);overflow:hidden}
+.envBody:before,.envBody:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(184,145,47,.35) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(184,145,47,.35) 50%,transparent 50.4%)}
+.envFlap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,#fdf6e0,#f1e2ba);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1.1s cubic-bezier(.6,0,.3,1);z-index:3;border-bottom:2px solid var(--accent2)}
+#envelope.open .envFlap{transform:rotateX(180deg)}
+.envCard{position:absolute;left:6%;right:6%;top:8%;bottom:6%;background:#fffdf6;border:1.5px solid var(--line);border-radius:10px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;transition:transform 1.2s .45s}
+#envelope.open .envCard{transform:translateY(-46%) scale(1.04)}
+.envCard .small{letter-spacing:.22em;color:var(--accent);font-size:.85rem}
+.envCard h1{margin:.15em 0;font-size:clamp(1.7rem,7vw,2.5rem);line-height:1.3;color:var(--deep)}
+.envCard .date{color:#8a7a4a;font-size:.95rem}
+#seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-38%);z-index:5;width:96px;height:96px;border-radius:50%;border:none;cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#f6dd8f,var(--seal) 55%,#8a6d1f);color:#fff8e1;font-family:Amiri,serif;font-size:1.5rem;font-weight:700;
+ box-shadow:0 12px 30px rgba(120,90,20,.5),inset 0 0 0 5px rgba(255,248,220,.35),inset 0 0 0 9px rgba(120,90,20,.35);
+ animation:pulse 2s ease-in-out infinite;transition:transform .6s,opacity .6s}
+@keyframes pulse{0%,100%{transform:translate(-50%,-38%) scale(1)}50%{transform:translate(-50%,-38%) scale(1.07)}}
+#envelope.open #seal{transform:translate(-50%,-38%) scale(1.6);opacity:0;pointer-events:none}
+#cover.gone{opacity:0;pointer-events:none;transition:opacity 1s}
+#cover.gone #envelope{transform:scale(1.25) translateY(30px);opacity:0}
+.tapHint{margin-top:34px;font-family:Amiri,serif;font-size:1.35rem;color:var(--deep)}
+.tapHint small{display:block;font-family:Tajawal,sans-serif;font-size:.95rem;color:#8a7a4a;margin-top:6px}
+/* ===== Hero reveal ===== */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+#hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+#hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,10,.18),transparent 35%,transparent 55%,rgba(30,24,10,.72))}
+.heroInner{position:relative;z-index:2;padding:0 20px 64px;width:100%}
+.heroInner .small{letter-spacing:.3em;color:#ffe9b0}
+.heroInner h1{font-size:clamp(2.8rem,11vw,4.6rem);margin:.1em 0;line-height:1.25;text-shadow:0 6px 30px rgba(0,0,0,.65)}
+.heroInner .amp{color:var(--accent2)}
+.heroInner .date{font-size:1.2rem;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.scrollHint{margin-top:26px;font-size:1.6rem;animation:bob 1.8s ease-in-out infinite;color:#ffe9b0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+/* ===== Sections ===== */
+section{max-width:760px;margin:0 auto;padding:60px 22px;text-align:center;opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s}
 section.show{opacity:1;transform:none}
-section h2{font-size:2.2rem;color:var(--olive);margin:0 0 8px}
-.verse{font-family:Amiri,serif;font-size:1.45rem;line-height:2.1;color:#5a5228}
+section h2{font-size:2.2rem;color:var(--deep);margin:0 0 8px}
+.orn{color:var(--accent);font-size:1.25rem;letter-spacing:.4em;margin:12px 0}
+.verse{font-family:Amiri,serif;font-size:1.45rem;line-height:2.1;color:var(--deep)}
 .wide{width:100%;border-radius:22px;box-shadow:0 18px 45px rgba(90,82,40,.25);border:4px solid #fff}
-.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-.count div{background:var(--card);border:2px solid var(--gold2);border-radius:16px;min-width:78px;padding:16px 8px;box-shadow:0 8px 22px rgba(184,145,47,.15)}
-.count b{display:block;font-size:2rem;color:var(--gold);font-family:Amiri,serif}
-.count span{font-size:.9rem;color:#7a6f45}
-.card{background:var(--card);border:2px solid #ecdfb8;border-radius:22px;padding:28px 22px;box-shadow:0 12px 32px rgba(90,82,40,.1);margin-top:22px;line-height:2;font-size:1.08rem}
-.card .big{font-family:Amiri,serif;font-size:1.7rem;color:var(--olive)}
+.countCard{background:#fff;border:2px solid var(--line);border-radius:26px;padding:30px 18px;box-shadow:0 16px 40px rgba(90,70,20,.13)}
+.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.count div{background:var(--card);border:2px solid var(--accent2);border-radius:16px;min-width:74px;flex:1;max-width:110px;padding:16px 6px;box-shadow:0 8px 22px rgba(140,110,40,.14)}
+.count b{display:block;font-size:2.1rem;color:var(--accent);font-family:Amiri,serif;line-height:1.1}
+.count span{font-size:.9rem;color:#8a7a4a}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 22px;box-shadow:0 12px 32px rgba(90,70,20,.1);margin-top:22px;line-height:2;font-size:1.08rem}
+.card .big{font-family:Amiri,serif;font-size:1.7rem;color:var(--deep)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;padding:14px 32px;border-radius:999px;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 10px 28px rgba(140,110,40,.35);margin:10px 5px 0}
+.btn.alt{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 .timeline{text-align:right;max-width:480px;margin:22px auto 0}
-.timeline .ev{display:flex;gap:16px;padding:14px 0;border-bottom:1px dashed #e0cf9a}
-.timeline .t{font-weight:800;color:var(--gold);min-width:96px}
+.timeline .ev{display:flex;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.timeline .t{font-weight:800;color:var(--accent);min-width:96px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:22px}
-.gallery figure{margin:0;background:#fff;padding:8px 8px 10px;border-radius:10px;box-shadow:0 10px 26px rgba(90,82,40,.18);transform:rotate(-1.2deg)}
+.gallery figure{margin:0;background:#fff;padding:8px 8px 10px;border-radius:10px;box-shadow:0 10px 26px rgba(90,70,20,.18);transform:rotate(-1.2deg)}
 .gallery figure:nth-child(even){transform:rotate(1.2deg)}
 .gallery img{width:100%;height:190px;object-fit:cover;border-radius:6px;display:block}
-.gallery figcaption{font-family:Amiri,serif;padding-top:8px;color:#6b5d33}
+.gallery figcaption{font-family:Amiri,serif;padding-top:8px;color:#8a7a4a}
 video{width:100%;border-radius:18px;margin-top:16px;background:#000}
 .story{text-align:right;line-height:2.1;font-size:1.08rem;white-space:pre-wrap}
-input,select,textarea{width:100%;padding:13px;border:2px solid #e3d3a3;border-radius:12px;font-size:1rem;font-family:inherit;margin:8px 0;background:#fff}
+input,select,textarea{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit;margin:8px 0;background:#fff}
 label{display:block;text-align:right;font-weight:700;margin-top:12px}
-.petal{position:fixed;top:-30px;width:15px;height:15px;background:radial-gradient(circle at 35% 35%,#fff,#e9dcc0 70%);border-radius:80% 0 80% 0;opacity:.8;pointer-events:none;animation:fall linear infinite;z-index:1}
+.petal{position:fixed;top:-30px;width:15px;height:15px;background:radial-gradient(circle at 35% 35%,#fff,#ecd9ae 70%);border-radius:80% 0 80% 0;opacity:.85;pointer-events:none;animation:fall linear infinite;z-index:1}
 @keyframes fall{to{transform:translateY(115vh) rotate(320deg)}}
-footer{text-align:center;padding:50px 20px 70px;color:#7a6f45}
-footer .names{font-family:Amiri,serif;font-size:2rem;color:var(--olive)}
-#musicBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:54px;height:54px;border-radius:50%;border:2px solid var(--gold2);background:rgba(255,253,246,.92);font-size:1.3rem;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+footer{text-align:center;padding:50px 20px 80px;color:#8a7a4a}
+footer .names{font-family:Amiri,serif;font-size:2rem;color:var(--deep)}
+#musicBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:56px;height:56px;border-radius:50%;border:2px solid var(--accent2);background:rgba(255,253,246,.94);color:var(--accent);font-size:1.35rem;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
 </style>
 </head>
-<body>
+<body data-theme="ivory">
 <div id="cover">
-  <div class="frame">
-    <div class="small">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <div class="orn">✦ ❧ ✦</div>
-    <div class="small">دعوة زفاف</div>
-    <h1><span id="cGroom"></span><br><span class="amp">&amp;</span><br><span id="cBride"></span></h1>
-    <div class="date" id="cDate"></div>
-    <button class="btn" id="openBtn">افتح الدعوة ✉</button>
+  <img class="coverRoses" id="coverRoses" src="assets/bouquet.jpg" alt="">
+  <div class="chandelier c1">✦</div><div class="chandelier c2">✦</div><div class="chandelier c3">✦</div>
+  <div id="envelope">
+    <div class="envBody"></div>
+    <div class="envCard">
+      <div class="small" id="cOccasion">دعوة زفاف</div>
+      <h1><span id="cGroom"></span> <span style="color:var(--accent)">&amp;</span> <span id="cBride"></span></h1>
+      <div class="date" id="cDate"></div>
+    </div>
+    <div class="envFlap"></div>
+    <button id="seal" aria-label="فتح الدعوة"></button>
   </div>
+  <div class="tapHint">اضغط الختم لفتح الدعوة<small>دعوة خاصة وصلتك بمحبة</small></div>
 </div>
 
 <main id="main" class="hidden">
+<header id="hero">
+  <img class="bg" id="heroImg" src="assets/couple.jpg" alt="">
+  <div class="heroInner">
+    <div class="small" id="hOccasion">دعوة زفاف</div>
+    <h1><span id="hGroom"></span> <span class="amp">&amp;</span> <span id="hBride"></span></h1>
+    <div class="date" id="hDate"></div>
+    <div class="scrollHint">⌄</div>
+  </div>
+</header>
+
 <section>
   <div class="orn">✦ ❧ ✦</div>
   <p class="verse" id="verse"></p>
-  <img class="wide" id="hallImg" src="assets/hall.jpg" alt="قاعة الزفاف">
+  <div class="card story" id="welcome" style="text-align:center"></div>
 </section>
 
 <section>
-  <h2>العد التنازلي</h2>
-  <p>باقي على ليلة العمر</p>
-  <div class="count">
-    <div><b id="cdD">0</b><span>يوم</span></div>
-    <div><b id="cdH">0</b><span>ساعة</span></div>
-    <div><b id="cdM">0</b><span>دقيقة</span></div>
-    <div><b id="cdS">0</b><span>ثانية</span></div>
+  <div class="countCard">
+    <h2 style="margin-top:0">العد التنازلي</h2>
+    <p style="margin:0">باقي على ليلة العمر</p>
+    <div class="count">
+      <div><b id="cdD">0</b><span>يوم</span></div>
+      <div><b id="cdH">0</b><span>ساعة</span></div>
+      <div><b id="cdM">0</b><span>دقيقة</span></div>
+      <div><b id="cdS">0</b><span>ثانية</span></div>
+    </div>
   </div>
 </section>
 
 <section>
-  <h2>تفاصيل الحفل</h2>
+  <h2>تفاصيل الاحتفال</h2>
+  <img class="wide" id="hallImg" src="assets/hall.jpg" alt="قاعة الاحتفال">
   <div class="card">
     <div class="big" id="dWhen"></div>
     <div id="dWhere"></div>
-    <a class="btn" id="mapBtn" target="_blank" rel="noopener">موقع القاعة على الخريطة 📍</a>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">موقع الاحتفال 📍</a>
+    <button class="btn alt" id="calBtn">إضافة للتقويم 🗓</button>
   </div>
 </section>
 
@@ -96,7 +156,7 @@ footer .names{font-family:Amiri,serif;font-size:2rem;color:var(--olive)}
 </section>
 
 <section id="gallerySec">
-  <h2>صور العروسين</h2>
+  <h2>صورنا</h2>
   <div class="gallery" id="gallery"></div>
 </section>
 
@@ -122,19 +182,21 @@ footer .names{font-family:Amiri,serif;font-size:2rem;color:var(--olive)}
 </section>
 
 <section id="rsvpSec">
-  <h2>تأكيد الحضور</h2>
+  <h2>تأكيد الحضور والتهنئة</h2>
   <p>يسعدنا تأكيد حضوركم قبل موعد الحفل</p>
   <div class="card" style="text-align:right">
     <label>الاسم الكريم</label>
     <input id="rsvpName" placeholder="اسمك">
-    <label>عدد المرافقين</label>
-    <input id="rsvpCount" type="number" min="0" max="20" value="0">
+    <label>عدد الأشخاص (أنت ومرافقوك)</label>
+    <input id="rsvpCount" type="number" min="1" max="20" value="1">
     <label>الحضور</label>
     <select id="rsvpAttend">
       <option value="حاضر بإذن الله">حاضر بإذن الله ✅</option>
       <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
     </select>
-    <button class="btn" id="rsvpBtn" style="width:100%">إرسال التأكيد عبر واتساب</button>
+    <label>تهنئة للعروسين (اختياري)</label>
+    <textarea id="congrats" placeholder="اكتب تهنئتك الجميلة..."></textarea>
+    <button class="btn" id="rsvpBtn" style="width:100%">إرسال عبر واتساب 💌</button>
     <p id="rsvpStatus" style="text-align:center"></p>
   </div>
 </section>
@@ -164,15 +226,18 @@ function loadData(){
   }catch(e){}}
   return null;
 }
-var D=loadData()||{groom:'العريس',bride:'العروس',verse:'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
-  date:'',time:'',hall:'',city:'',map:'',program:[],photos:[],videos:[],music:'',story:'',family:'',notes:'',rsvpPhone:''};
-if(D.assets){ /* standalone file: swap asset paths */
-  var st=document.createElement('style');
-  if(D.assets.rings)st.textContent="#cover{background-image:linear-gradient(rgba(40,36,16,.45),rgba(40,36,16,.65)),url('"+D.assets.rings+"')}";
-  document.head.appendChild(st);
+var D=loadData()||{groom:'العريس',bride:'العروس',theme:'ivory',occasion:'دعوة زفاف',
+  verse:'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+  welcome:'بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.',
+  date:'',time:'',hall:'',city:'',map:'',program:[],photos:[],videos:[],music:'',musicChoice:'none',
+  coverPhoto:'',story:'',family:'',notes:'',rsvpPhone:'',rsvpEnabled:true,rsvpMax:10};
+document.body.dataset.theme=D.theme||'ivory';
+if(D.assets){
   if(D.assets.hall)$('hallImg').src=D.assets.hall;
-  if(D.assets.bouquet)$('bouquetImg').src=D.assets.bouquet;
+  if(D.assets.bouquet){$('bouquetImg').src=D.assets.bouquet;$('coverRoses').src=D.assets.bouquet;}
+  if(D.assets.couple&&!D.coverPhoto)$('heroImg').src=D.assets.couple;
 }
+if(D.coverPhoto)$('heroImg').src=D.coverPhoto;
 function fmtDate(){
   if(!D.date)return '';
   var dt=new Date(D.date+(D.time?'T'+D.time:'T00:00'));
@@ -181,15 +246,33 @@ function fmtDate(){
   if(D.time)s+=' — '+dt.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'});
   return s;
 }
+var occasion=D.occasion||'دعوة زفاف';
+$('cOccasion').textContent=occasion;$('hOccasion').textContent=occasion;
 $('cGroom').textContent=D.groom;$('cBride').textContent=D.bride;
-$('cDate').textContent=fmtDate();
-document.title='دعوة زفاف '+D.groom+' و'+D.bride;
+$('hGroom').textContent=D.groom;$('hBride').textContent=D.bride;
+$('cDate').textContent=fmtDate();$('hDate').textContent=fmtDate();
+$('seal').textContent=(String(D.groom||'ع').trim().charAt(0))+' ✦ '+(String(D.bride||'ع').trim().charAt(0));
+document.title=occasion+' '+D.groom+' و'+D.bride;
 $('verse').textContent=D.verse||'';
+if(D.welcome){$('welcome').textContent=D.welcome;}else{$('welcome').classList.add('hidden');}
 $('dWhen').textContent=fmtDate();
 $('dWhere').innerHTML=(D.hall?esc(D.hall):'')+(D.city?'<br>'+esc(D.city):'');
 if(D.map){$('mapBtn').href=D.map;}
 else if(D.hall||D.city){$('mapBtn').href='https://www.google.com/maps/search/'+encodeURIComponent((D.hall||'')+' '+(D.city||''));}
 else{$('mapBtn').classList.add('hidden');}
+if(!D.date)$('calBtn').classList.add('hidden');
+$('calBtn').addEventListener('click',function(){
+  var start=new Date(D.date+(D.time?'T'+D.time:'T19:00'));
+  var end=new Date(start.getTime()+4*3600000);
+  function z(dt){return dt.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';}
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+z(start),'DTEND:'+z(end),
+    'SUMMARY:'+occasion+' '+D.groom+' و'+D.bride,
+    'LOCATION:'+((D.hall||'')+' '+(D.city||'')).trim(),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download='دعوة-'+D.groom+'-و-'+D.bride+'.ics';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+});
 if(D.program&&D.program.length){
   $('program').innerHTML=D.program.map(function(e){
     return '<div class="ev"><div class="t">'+esc(e.t)+'</div><div>'+esc(e.x)+'</div></div>';}).join('');
@@ -205,7 +288,8 @@ if(D.videos&&D.videos.length){
 if(D.story){$('story').textContent=D.story;}else{$('storySec').classList.add('hidden');}
 if(D.family){$('family').innerHTML=esc(D.family).replace(/\n/g,'<br>');}else{$('familySec').classList.add('hidden');}
 if(D.notes){$('notes').innerHTML=esc(D.notes).replace(/\n/g,'<br>');}else{$('notesSec').classList.add('hidden');}
-if(!D.rsvpPhone)$('rsvpSec').classList.add('hidden');
+if(D.rsvpEnabled===false||!D.rsvpPhone)$('rsvpSec').classList.add('hidden');
+if(D.rsvpMax)$('rsvpCount').max=D.rsvpMax;
 $('fNames').textContent=D.groom+' و '+D.bride;
 function tick(){
   if(!D.date)return;
@@ -217,31 +301,79 @@ function tick(){
   $('cdS').textContent=Math.floor(diff/1000)%60;
 }
 tick();setInterval(tick,1000);
-var musicOn=false;
-$('openBtn').addEventListener('click',function(){
-  $('cover').classList.add('gone');
-  $('main').classList.remove('hidden');
-  window.scrollTo(0,0);
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting)e.target.classList.add('show');});},{threshold:.12});
-  document.querySelectorAll('section').forEach(function(s){io.observe(s);});
-  for(var i=0;i<16;i++){var p=document.createElement('div');p.className='petal';
-    p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(7+Math.random()*7)+'s';
-    p.style.animationDelay=(Math.random()*6)+'s';document.body.appendChild(p);}
-  if(D.music){var a=$('music');a.src=D.music;
-    a.play().then(function(){musicOn=true;$('musicBtn').classList.remove('hidden');}).catch(function(){});}
-});
+
+/* ===== Generated melodies (WebAudio) ===== */
+var MELODIES={
+  oud:{type:'triangle',tempo:420,notes:[293.66,0,349.23,392,440,392,349.23,329.63,293.66,0,261.63,293.66,349.23,293.66,0,0]},
+  piano:{type:'sine',tempo:480,notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,0,587.33,659.25,587.33,523.25,0,0]},
+  strings:{type:'sawtooth',tempo:620,notes:[392,440,493.88,587.33,493.88,440,392,329.63,392,0,440,493.88,440,392,0,0]}
+};
+var audioCtx=null,melodyTimer=null,musicOn=false;
+function playMelody(name){
+  var m=MELODIES[name];if(!m)return false;
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  stopMelody();
+  var i=0;
+  function step(){
+    var f=m.notes[i%m.notes.length];i++;
+    if(f){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=m.type;o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.14,audioCtx.currentTime+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+m.tempo/1000*0.95);
+      var flt=audioCtx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=1800;
+      o.connect(flt);flt.connect(g);g.connect(audioCtx.destination);
+      o.start();o.stop(audioCtx.currentTime+m.tempo/1000);
+    }
+    melodyTimer=setTimeout(step,m.tempo);
+  }
+  step();return true;
+}
+function stopMelody(){if(melodyTimer){clearTimeout(melodyTimer);melodyTimer=null;}}
+function startMusic(){
+  var choice=D.musicChoice||(D.music?'upload':'none');
+  if(choice==='none')return;
+  if(MELODIES[choice]){
+    if(playMelody(choice)){musicOn=true;$('musicBtn').classList.remove('hidden');}
+  }else if(D.music){
+    var a=$('music');a.src=D.music;
+    a.play().then(function(){musicOn=true;$('musicBtn').classList.remove('hidden');}).catch(function(){});
+  }
+}
 $('musicBtn').addEventListener('click',function(){
-  var a=$('music');
-  if(musicOn){a.pause();musicOn=false;$('musicBtn').textContent='♪̸';}
-  else{a.play();musicOn=true;$('musicBtn').textContent='♪';}
+  if(musicOn){stopMelody();$('music').pause();musicOn=false;$('musicBtn').textContent='♪̸';}
+  else{startMusic();$('musicBtn').textContent='♪';}
+});
+
+var opened=false;
+$('seal').addEventListener('click',function(){
+  if(opened)return;opened=true;
+  $('envelope').classList.add('open');
+  startMusic();
+  setTimeout(function(){
+    $('main').classList.remove('hidden');
+    window.scrollTo(0,0);
+    $('cover').classList.add('gone');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting)e.target.classList.add('show');});},{threshold:.1});
+    document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+    for(var i=0;i<16;i++){var p=document.createElement('div');p.className='petal';
+      p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(7+Math.random()*7)+'s';
+      p.style.animationDelay=(Math.random()*6)+'s';document.body.appendChild(p);}
+    setTimeout(function(){$('cover').style.display='none';},1100);
+  },1500);
 });
 $('rsvpBtn').addEventListener('click',function(){
   var name=$('rsvpName').value.trim();
   if(!name){$('rsvpStatus').textContent='اكتب اسمك الكريم أولاً';return;}
-  var msg='تأكيد حضور زفاف '+D.groom+' و'+D.bride+'\nالاسم: '+name+
+  var count=Math.min(parseInt($('rsvpCount').value||'1',10)||1,D.rsvpMax||20);
+  var msg='تأكيد حضور '+occasion+' '+D.groom+' و'+D.bride+'\nالاسم: '+name+
     '\nالحضور: '+$('rsvpAttend').value+
-    '\nعدد المرافقين: '+($('rsvpCount').value||0);
+    '\nعدد الأشخاص: '+count;
+  var c=$('congrats').value.trim();
+  if(c)msg+='\nالتهنئة: '+c;
   window.open('https://wa.me/'+String(D.rsvpPhone).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');
   $('rsvpStatus').textContent='اتفتح واتساب، اضغط إرسال لإتمام التأكيد ✅';
 });

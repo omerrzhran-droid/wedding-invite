@@ -3,38 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أدمن دعوة الزواج</title>
+<title>إنشاء دعوة الزواج</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:#fdfaf2;color:#2e2a1c}
-header{background:linear-gradient(rgba(40,36,16,.55),rgba(40,36,16,.55)),url('assets/rings.jpg') center/cover;color:#fff;padding:34px 20px;text-align:center}
+body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:#fdfaf2;color:#2e2a1c;padding-bottom:96px}
 h1,h2{font-family:Amiri,Cairo,serif}
-main{max-width:860px;margin:0 auto;padding:20px}
+.hidden{display:none!important}
+header{background:linear-gradient(rgba(40,36,16,.55),rgba(40,36,16,.55)),url('assets/rings.jpg') center/cover;color:#fff;padding:30px 20px;text-align:center}
+main{max-width:900px;margin:0 auto;padding:18px}
 .panel{background:#fffdf6;border:2px solid #ecdfb8;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(90,82,40,.1);margin-bottom:18px}
 label{display:block;font-weight:700;margin:14px 0 6px}
 input,textarea,select{width:100%;padding:12px;border:2px solid #e3d3a3;border-radius:12px;font-size:1rem;font-family:inherit;background:#fff}
-textarea{min-height:90px;line-height:1.9}
-button{background:linear-gradient(135deg,#d9bc6a,#b8912f);color:#2e2a12;border:none;padding:13px 22px;border-radius:999px;font-size:1rem;font-weight:800;cursor:pointer;margin:8px 4px;font-family:inherit}
+textarea{min-height:86px;line-height:1.9}
+button{background:linear-gradient(135deg,#d9bc6a,#b8912f);color:#2e2a12;border:none;padding:12px 22px;border-radius:999px;font-size:1rem;font-weight:800;cursor:pointer;margin:8px 4px;font-family:inherit}
 button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
-.hidden{display:none!important}
 .note{line-height:1.9;color:#6b5d33;font-size:.95rem}
 .warn{color:#b26a00;font-weight:700}.ok{color:#1b7a43;font-weight:700}
 .mono{direction:ltr;text-align:left;word-break:break-all;background:#faf3dd;border-radius:10px;padding:10px 12px;font-size:.85rem;margin:8px 0}
+.heroImg{width:130px;height:130px;object-fit:cover;border-radius:50%;border:4px solid rgba(217,188,106,.8)}
+#usesBanner{background:#faf3dd;border:2px solid #e3d3a3;border-radius:14px;padding:14px;line-height:1.9}
+/* sticky top bar */
+#topBar{position:sticky;top:0;z-index:50;background:rgba(255,253,246,.96);backdrop-filter:blur(6px);border-bottom:2px solid #ecdfb8;padding:10px 14px;display:flex;align-items:center;gap:10px}
+#topBar .ttl{font-family:Amiri,serif;font-size:1.25rem;font-weight:700;color:#556b2f;flex:1}
+#previewBtn{background:linear-gradient(135deg,#7b1e2b,#a52a3c);color:#fff;margin:0}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;background:#fff;border:2px solid #e3d3a3;color:#8a6d1f;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:.92rem}
+.pill.on{background:#7b1e2b;border-color:#7b1e2b;color:#fff}
+.secHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.secNum{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#d9bc6a,#b8912f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex:0 0 auto}
+.secHead h2{margin:0;font-size:1.5rem}
+/* templates */
+.tplGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.tpl{position:relative;border:3px solid #ecdfb8;border-radius:16px;overflow:hidden;cursor:pointer;background:#fff;text-align:center;transition:transform .2s}
+.tpl:hover{transform:translateY(-3px)}
+.tpl img{width:100%;height:120px;object-fit:cover;display:block}
+.tpl .nm{padding:10px 6px;font-weight:800;font-family:Amiri,serif;font-size:1.05rem}
+.tpl .sw{height:8px}
+.tpl.sel{border-color:#7b1e2b;box-shadow:0 10px 26px rgba(123,30,43,.3)}
+.tpl .check{position:absolute;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;background:#7b1e2b;color:#fff;display:none;align-items:center;justify-content:center;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.tpl.sel .check{display:flex}
+/* program rows */
+.progRow{display:flex;gap:8px;margin-top:8px}
+.progRow input.t{flex:0 0 130px}.progRow input.x{flex:1}
+.progRow button{flex:0 0 auto;margin:0;padding:10px 14px;background:#fff;color:#b3231b;border:2px solid #e5b4b4}
+/* music cards */
+.musGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.musCard{border:3px solid #ecdfb8;border-radius:16px;padding:16px 12px;background:#fff;cursor:pointer;text-align:center}
+.musCard.sel{border-color:#7b1e2b;box-shadow:0 10px 24px rgba(123,30,43,.22)}
+.musCard .ic{font-size:1.9rem;color:#b8912f}
+.musCard b{display:block;margin:6px 0 2px}
+.musCard small{color:#8a7a4a}
+.musCard button{padding:7px 16px;font-size:.88rem}
 .thumbs{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .thumb{width:130px;text-align:center}
 .thumb img{width:130px;height:100px;object-fit:cover;border-radius:12px}
 .thumb input{padding:7px;font-size:.85rem;margin-top:5px}
-.aiBox{background:linear-gradient(135deg,#faf3dd,#f3e8c8);border:2px solid #e3d3a3;border-radius:18px;padding:16px;margin-top:18px}
+.aiBox{background:linear-gradient(135deg,#faf3dd,#f3e8c8);border:2px solid #e3d3a3;border-radius:18px;padding:16px}
 .aiGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.aiGrid{grid-template-columns:1fr}}
 .aiCard{background:#fff;border-radius:14px;padding:12px;line-height:1.9;white-space:pre-wrap}
-#usesBanner{background:#faf3dd;border:2px solid #e3d3a3;border-radius:14px;padding:14px;line-height:1.9}
-.heroImg{width:130px;height:130px;object-fit:cover;border-radius:50%;border:4px solid rgba(217,188,106,.8);box-shadow:0 14px 36px rgba(0,0,0,.3)}
+.switchRow{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:800}
+.switchRow input{width:24px;height:24px;accent-color:#7b1e2b}
+/* sticky bottom bar */
+#bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,253,246,.97);border-top:2px solid #ecdfb8;padding:12px 14px;display:flex;gap:10px;justify-content:center}
+#bottomBar button{margin:0;flex:1;max-width:420px;padding:15px;font-size:1.08rem}
+#downloadBtn{background:linear-gradient(135deg,#7b1e2b,#a52a3c);color:#fff}
 </style>
 </head>
 <body>
-<header><h1>أدمن دعوة الزواج</h1><p>عبّي بيانات العرس، حسّن النصوص، ونزّل ملف الدعوة الفاخرة جاهز للإرسال للضيوف.</p></header>
+<header><h1>إنشاء دعوة الزواج</h1><p>اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.</p></header>
 <main>
 <section class="panel" id="adminGate" style="text-align:center">
   <img class="heroImg" src="assets/bouquet.jpg" alt="باقة ورد">
@@ -49,50 +88,58 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
 </section>
 
 <div id="adminMain" class="hidden">
+<div id="topBar"><span class="ttl">دعوتك الفاخرة 💌</span><button id="previewBtn">👁 معاينة حية</button></div>
 <p id="usesBanner"></p>
-<section class="panel">
-  <h2>بيانات العروسين والحفل</h2>
+<nav class="pills" id="secPills"></nav>
+
+<section class="panel" id="sec1">
+  <div class="secHead"><span class="secNum">١</span><h2>اختيار القالب</h2></div>
+  <div class="pills" id="catPills"></div>
+  <div class="tplGrid" id="tplGrid"></div>
+  <p class="note">القالب المختار يبدّل ألوان الدعوة وعنوان المناسبة فعلياً في المعاينة والدعوة النهائية.</p>
+</section>
+
+<section class="panel" id="sec2">
+  <div class="secHead"><span class="secNum">٢</span><h2>بيانات العروسين والأهل</h2></div>
   <label>اسم العريس</label><input id="groom" placeholder="مثال: محمد أحمد">
   <label>اسم العروس</label><input id="bride" placeholder="مثال: فاطمة علي">
-  <label>آية / عبارة ترحيبية</label>
-  <textarea id="verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</textarea>
-  <label>تاريخ الزفاف</label><input id="date" type="date">
-  <label>وقت الحفل</label><input id="time" type="time">
-  <label>اسم القاعة</label><input id="hall" placeholder="مثال: قاعة النيل للاحتفالات">
-  <label>المدينة / العنوان</label><input id="city" placeholder="مثال: أم درمان — شارع النيل">
-  <label>رابط موقع القاعة (خرائط جوجل) — اختياري</label><input id="map" placeholder="الصق رابط الموقع، أو اتركه وسيُبحث باسم القاعة">
-  <label>برنامج الحفل (كل سطر: الوقت - الفقرة)</label>
-  <textarea id="program" placeholder="7:00 مساءً - استقبال الضيوف&#10;8:00 مساءً - زفة العروسين&#10;9:00 مساءً - العشاء&#10;10:00 مساءً - قطع الكيكة"></textarea>
   <label>أسماء الأهل والداعين (كل سطر اسم)</label>
   <textarea id="family" placeholder="آل أحمد وآل علي يتشرفون بدعوتكم"></textarea>
-  <label>قصة الحب / محطات</label>
+  <label>قصة الحب / محطات (اختياري)</label>
   <textarea id="story" placeholder="اكتب قصتكما باختصار..."></textarea>
   <label>ملاحظات للضيوف (لباس / أطفال / غيره)</label>
   <textarea id="notes" placeholder="مثال: نرجو عدم اصطحاب الأطفال، واللباس رسمي"></textarea>
-  <label>رقم واتساب تأكيد الحضور RSVP (بالصيغة الدولية)</label>
-  <input id="rsvpPhone" placeholder="مثال: 2499xxxxxxxx">
 </section>
 
-<section class="panel">
-  <h2>الصور والفيديو والموسيقى</h2>
-  <label>صور العروسين</label>
+<section class="panel" id="sec3">
+  <div class="secHead"><span class="secNum">٣</span><h2>التاريخ والمكان والصورة</h2></div>
+  <label>تاريخ الاحتفال</label><input id="date" type="date">
+  <label>وقت الحفل</label><input id="time" type="time">
+  <label>اسم القاعة / المكان</label><input id="hall" placeholder="مثال: قاعة النيل للاحتفالات">
+  <label>المدينة / العنوان</label><input id="city" placeholder="مثال: أم درمان — شارع النيل">
+  <label>رابط موقع القاعة (خرائط جوجل) — اختياري</label><input id="map" placeholder="الصق رابط الموقع، أو اتركه وسيُبحث باسم القاعة">
+  <label>صورة الغلاف الرئيسية (صورة العروسين)</label>
+  <input id="coverFile" type="file" accept="image/*">
+  <p class="note">إن لم ترفع صورة ستظهر صورة عروسين فاخرة جاهزة. الصورة الطولية أجمل للغلاف.</p>
+  <label>صور إضافية للمعرض</label>
   <input id="photoFiles" type="file" accept="image/*" multiple>
   <div class="thumbs" id="thumbs"></div>
   <label>فيديو (رفع ملف)</label>
   <input id="videoFile" type="file" accept="video/*">
   <label>أو رابط فيديو مباشر</label>
   <input id="videoLink" placeholder="رابط MP4 مباشر">
-  <label>موسيقى الدعوة (رفع MP3)</label>
-  <input id="musicFile" type="file" accept="audio/*">
-  <label>أو رابط موسيقى مباشر</label>
-  <input id="musicLink" placeholder="رابط MP3 مباشر">
   <p class="note" id="sizeNote"></p>
 </section>
 
-<section class="panel">
-  <div class="aiBox">
-    <h2 style="margin-top:0">✨ حسّن نصوص الدعوة بالذكاء الاصطناعي</h2>
-    <p class="note">يصيغ العبارة الترحيبية وقصة الحب والملاحظات بصياغة أفخم مع الحفاظ على كلامك، ويعرض قبل/بعد للقبول أو التراجع.</p>
+<section class="panel" id="sec4">
+  <div class="secHead"><span class="secNum">٤</span><h2>رسالة الترحيب</h2></div>
+  <label>آية / عبارة ترحيبية</label>
+  <textarea id="verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</textarea>
+  <label>رسالة الترحيب بالضيوف</label>
+  <textarea id="welcome">بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.</textarea>
+  <div class="aiBox" style="margin-top:16px">
+    <h2 style="margin-top:0;font-size:1.3rem">✨ حسّن نصوص الدعوة بالذكاء الاصطناعي</h2>
+    <p class="note">يصيغ العبارة والترحيب والقصة والملاحظات بصياغة أفخم مع الحفاظ على كلامك، ويعرض قبل/بعد للقبول أو التراجع.</p>
     <button id="aiBtn">✨ حسّن نصوصي</button>
     <div id="aiResult" class="hidden">
       <div class="aiGrid">
@@ -105,23 +152,52 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
   </div>
 </section>
 
+<section class="panel" id="sec5">
+  <div class="secHead"><span class="secNum">٥</span><h2>برنامج الحفل</h2></div>
+  <div id="progRows"></div>
+  <button id="addProg" class="alt">+ إضافة فقرة</button>
+</section>
+
+<section class="panel" id="sec6">
+  <div class="secHead"><span class="secNum">٦</span><h2>موسيقى الدعوة</h2></div>
+  <div class="musGrid" id="musGrid"></div>
+  <div id="uploadMusicBox" class="hidden">
+    <label>ارفع موسيقاك (MP3)</label>
+    <input id="musicFile" type="file" accept="audio/*">
+    <label>أو رابط موسيقى مباشر</label>
+    <input id="musicLink" placeholder="رابط MP3 مباشر">
+  </div>
+</section>
+
+<section class="panel" id="sec7">
+  <div class="secHead"><span class="secNum">٧</span><h2>تأكيد الحضور</h2></div>
+  <div class="switchRow"><input type="checkbox" id="rsvpEnabled" checked><span>تفعيل تأكيد الحضور والتهنئة</span></div>
+  <label>رقم واتساب استلام التأكيدات (بالصيغة الدولية)</label>
+  <input id="rsvpPhone" placeholder="مثال: 2499xxxxxxxx">
+  <label>أقصى عدد أشخاص في التأكيد الواحد</label>
+  <input id="rsvpMax" type="number" min="1" max="20" value="10">
+  <p class="note">يصل التأكيد والتهنئة إلى واتساب الرقم أعلاه مباشرة من الضيف.</p>
+</section>
+
 <section class="panel">
-  <h2>توليد الدعوة</h2>
-  <button id="downloadBtn" style="width:100%;font-size:1.15rem;padding:16px">تنزيل ملف الدعوة المستقل 💌</button>
-  <p class="note">ملف HTML واحد يشتغل عند الضيوف بدون إنترنت تقريباً، ارسله واتساب أو ارفعه على استضافة مجانية لرابط دائم.</p>
+  <h2>رابط سريع (اختياري)</h2>
   <button id="linkBtn" class="alt" style="width:100%">إنشاء رابط دعوة سريع 🔗</button>
   <div id="quickLink" class="hidden">
     <div class="mono" id="quickLinkText"></div>
     <button id="copyLinkBtn">نسخ الرابط 📋</button>
-    <p class="note">الرابط السريع مناسب للنصوص والصور الصغيرة؛ للفيديو والموسيقى المرفوعة استخدم ملف الدعوة المستقل.</p>
+    <p class="note">الرابط السريع مناسب للنصوص والصور الصغيرة؛ للفيديو والموسيقى المرفوعة استخدم زر توليد الدعوة بالأسفل.</p>
   </div>
   <p id="genStatus"></p>
 </section>
 </div>
 </main>
+<div id="bottomBar" class="hidden">
+  <button id="downloadBtn">توليد الدعوة 💌</button>
+</div>
+
 <script>
 'use strict';
-var photos=[];var videoData='';var musicData='';
+var photos=[];var videoData='';var musicData='';var coverData='';
 function $(id){return document.getElementById(id);}
 
 /*CLIENT-PASS-LOGIC-START*/
@@ -196,18 +272,136 @@ $('loginBtn').addEventListener('click',async function(){
     var r=consumeUse(localStorage,clientFingerprint,clientTotalUses);
     if(!r.ok){$('gateStatus').innerHTML='<span class="warn">انتهت مرات استخدام كلمة السر، تواصل مع البائع.</span>';return;}
     $('adminGate').classList.add('hidden');$('adminMain').classList.remove('hidden');
+    $('bottomBar').classList.remove('hidden');
     $('usesBanner').innerHTML='🔐 دخلت بكلمة سرك الخاصة. استخدمت '+r.used+' من '+clientTotalUses+' مرة، والمتبقي ليك <b>'+r.remaining+' مرة</b> بعد الجلسة دي.'
-      +(r.remaining===0?' <span class="warn">دي آخر مرة — كمّل دعوتك ونزّل الملف قبل ما تقفل الصفحة، لأن الأدمن ما حيفتح تاني بنفس كلمة السر.</span>':'');
+      +(r.remaining===0?' <span class="warn">دي آخر مرة — كمّل دعوتك وولّدها قبل ما تقفل الصفحة، لأن الأدمن ما حيفتح تاني بنفس كلمة السر.</span>':'');
   }else{$('gateStatus').innerHTML='<span class="warn">كلمة السر ما صح (المحاولة الغلط ما بتستهلك مرة).</span>';}
 });
 $('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click();});
 
+/* ===== Templates ===== */
+var TEMPLATES=[
+ {id:'rose-arch',name:'قوس الورود',cat:'زفاف وخطوبة',theme:'ivory',occasion:'دعوة زفاف',img:'assets/couple.jpg',sw:'linear-gradient(90deg,#d9bc6a,#b8912f)'},
+ {id:'royal-burgundy',name:'العنابي الملكي',cat:'زفاف وخطوبة',theme:'burgundy',occasion:'دعوة زفاف',img:'assets/bouquet.jpg',sw:'linear-gradient(90deg,#c46a7a,#7b1e2b)'},
+ {id:'gold-seal',name:'ختم الذهب',cat:'زفاف وخطوبة',theme:'ivory',occasion:'دعوة عقد قران',img:'assets/rings.jpg',sw:'linear-gradient(90deg,#e8cf8a,#a8821f)'},
+ {id:'olive-night',name:'ليلة زيتية',cat:'زفاف وخطوبة',theme:'olive',occasion:'دعوة خطوبة',img:'assets/hall.jpg',sw:'linear-gradient(90deg,#a9bd7a,#556b2f)'},
+ {id:'jirtig-joy',name:'جرتق الفرح',cat:'جرتق سوداني',theme:'jirtig',occasion:'دعوة جرتق',img:'assets/bouquet.jpg',sw:'linear-gradient(90deg,#e0a32e,#b3231b)'},
+ {id:'toub-gold',name:'توب ودهب',cat:'جرتق سوداني',theme:'jirtig',occasion:'ليلة الجرتق',img:'assets/rings.jpg',sw:'linear-gradient(90deg,#f0c75e,#9c1f16)'},
+ {id:'henna-gold',name:'حناء ودهب',cat:'جرتق سوداني',theme:'burgundy',occasion:'دعوة حناء',img:'assets/couple.jpg',sw:'linear-gradient(90deg,#c46a7a,#8e2434)'},
+ {id:'grad-success',name:'نجاح وتفوق',cat:'تخرج',theme:'olive',occasion:'دعوة حفل تخرج',img:'assets/hall.jpg',sw:'linear-gradient(90deg,#a9bd7a,#45552a)'},
+ {id:'grad-gold',name:'تخرج ذهبي',cat:'تخرج',theme:'ivory',occasion:'دعوة حفل تخرج',img:'assets/rings.jpg',sw:'linear-gradient(90deg,#d9bc6a,#8a6d1f)'},
+ {id:'special-evening',name:'أمسية خاصة',cat:'فعاليات',theme:'burgundy',occasion:'دعوة أمسية',img:'assets/hall.jpg',sw:'linear-gradient(90deg,#a52a3c,#5e1420)'},
+ {id:'grand-opening',name:'افتتاح كبير',cat:'فعاليات',theme:'ivory',occasion:'دعوة افتتاح',img:'assets/bouquet.jpg',sw:'linear-gradient(90deg,#e8cf8a,#b8912f)'}
+];
+var selectedTpl=TEMPLATES[0];
+var CATS=['الكل','زفاف وخطوبة','جرتق سوداني','تخرج','فعاليات'];
+var activeCat='الكل';
+function renderCats(){
+  $('catPills').innerHTML=CATS.map(function(c){
+    return '<button class="pill'+(c===activeCat?' on':'')+'" data-cat="'+c+'">'+c+'</button>';}).join('');
+  Array.prototype.forEach.call($('catPills').querySelectorAll('.pill'),function(b){
+    b.addEventListener('click',function(){activeCat=b.dataset.cat;renderCats();renderTpls();});});
+}
+function renderTpls(){
+  var list=TEMPLATES.filter(function(t){return activeCat==='الكل'||t.cat===activeCat;});
+  $('tplGrid').innerHTML=list.map(function(t){
+    return '<div class="tpl'+(t.id===selectedTpl.id?' sel':'')+'" data-id="'+t.id+'">'+
+      '<span class="check">✓</span><img src="'+t.img+'" alt=""><div class="sw" style="background:'+t.sw+'"></div>'+
+      '<div class="nm">'+t.name+'</div></div>';}).join('');
+  Array.prototype.forEach.call($('tplGrid').querySelectorAll('.tpl'),function(el){
+    el.addEventListener('click',function(){
+      selectedTpl=TEMPLATES.filter(function(t){return t.id===el.dataset.id;})[0];
+      renderTpls();updateSize();});});
+}
+/* section pills */
+var SECTIONS=[['sec1','١ القالب'],['sec2','٢ العروسين'],['sec3','٣ التاريخ والمكان'],['sec4','٤ الترحيب'],['sec5','٥ البرنامج'],['sec6','٦ الموسيقى'],['sec7','٧ تأكيد الحضور']];
+$('secPills').innerHTML=SECTIONS.map(function(s){
+  return '<button class="pill" data-sec="'+s[0]+'">'+s[1]+'</button>';}).join('');
+Array.prototype.forEach.call($('secPills').querySelectorAll('.pill'),function(b){
+  b.addEventListener('click',function(){
+    document.getElementById(b.dataset.sec).scrollIntoView({behavior:'smooth',block:'start'});});});
+
+/* ===== Program rows ===== */
+function addProgRow(t,x){
+  var row=document.createElement('div');row.className='progRow';
+  row.innerHTML='<input class="t" placeholder="7:00 مساءً" value="'+String(t||'').replace(/"/g,'&quot;')+'">'+
+    '<input class="x" placeholder="استقبال الضيوف" value="'+String(x||'').replace(/"/g,'&quot;')+'">'+
+    '<button type="button" title="حذف">✕</button>';
+  row.querySelector('button').addEventListener('click',function(){row.remove();updateSize();});
+  $('progRows').appendChild(row);
+}
+addProgRow('7:00 مساءً','استقبال الضيوف');
+addProgRow('8:00 مساءً','زفة العروسين');
+addProgRow('9:00 مساءً','العشاء');
+$('addProg').addEventListener('click',function(){addProgRow('','');});
+function collectProgram(){
+  return Array.prototype.map.call($('progRows').querySelectorAll('.progRow'),function(r){
+    return {t:r.querySelector('.t').value.trim(),x:r.querySelector('.x').value.trim()};})
+    .filter(function(e){return e.t||e.x;});
+}
+
+/* ===== Music choices ===== */
+var MUSIC_OPTS=[
+ {id:'oud',name:'عود شرقي',desc:'نغمة عود هادئة',icon:'♪'},
+ {id:'piano',name:'بيانو رومانسي',desc:'بيانو ناعم',icon:'♫'},
+ {id:'strings',name:'وتريات فاخرة',desc:'كمانات ملكية',icon:'𝄞'},
+ {id:'upload',name:'موسيقاي الخاصة',desc:'ارفع MP3 أو رابط',icon:'⬆'},
+ {id:'none',name:'بدون موسيقى',desc:'دعوة هادئة',icon:'✕'}
+];
+var musicChoice='oud';
+function renderMusic(){
+  $('musGrid').innerHTML=MUSIC_OPTS.map(function(m){
+    var preview=(m.id==='oud'||m.id==='piano'||m.id==='strings')
+      ?'<button type="button" data-prev="'+m.id+'">▶ معاينة</button>':'';
+    return '<div class="musCard'+(m.id===musicChoice?' sel':'')+'" data-id="'+m.id+'">'+
+      '<div class="ic">'+m.icon+'</div><b>'+m.name+'</b><small>'+m.desc+'</small><br>'+preview+'</div>';}).join('');
+  Array.prototype.forEach.call($('musGrid').querySelectorAll('.musCard'),function(el){
+    el.addEventListener('click',function(e){
+      musicChoice=el.dataset.id;
+      $('uploadMusicBox').classList.toggle('hidden',musicChoice!=='upload');
+      renderMusic();updateSize();
+      if(e.target.dataset&&e.target.dataset.prev)previewMelody(e.target.dataset.prev);
+    });});
+}
+var MELODIES={
+  oud:{type:'triangle',tempo:420,notes:[293.66,0,349.23,392,440,392,349.23,329.63,293.66,0,261.63,293.66,349.23,293.66,0,0]},
+  piano:{type:'sine',tempo:480,notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,0,587.33,659.25,587.33,523.25,0,0]},
+  strings:{type:'sawtooth',tempo:620,notes:[392,440,493.88,587.33,493.88,440,392,329.63,392,0,440,493.88,440,392,0,0]}
+};
+var audioCtx=null,previewTimer=null,previewing='';
+function previewMelody(name){
+  if(previewing===name){stopPreview();return;}
+  stopPreview();previewing=name;
+  var m=MELODIES[name];
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  var i=0;
+  (function step(){
+    if(previewing!==name)return;
+    var f=m.notes[i%m.notes.length];i++;
+    if(f){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=m.type;o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.14,audioCtx.currentTime+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+m.tempo/1000*0.95);
+      var flt=audioCtx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=1800;
+      o.connect(flt);flt.connect(g);g.connect(audioCtx.destination);
+      o.start();o.stop(audioCtx.currentTime+m.tempo/1000);
+    }
+    previewTimer=setTimeout(step,m.tempo);
+  })();
+  setTimeout(function(){if(previewing===name)stopPreview();},9000);
+}
+function stopPreview(){previewing='';if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}}
+
+/* ===== Files ===== */
 function readFile(file){return new Promise(function(res,rej){
   var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(file);});}
-function compressImage(file){return new Promise(function(res){
+function compressImage(file,max){return new Promise(function(res){
   var img=new Image();var url=URL.createObjectURL(file);
   img.onload=function(){
-    var scale=Math.min(1,1000/Math.max(img.width,img.height));
+    var scale=Math.min(1,(max||1000)/Math.max(img.width,img.height));
     var c=document.createElement('canvas');
     c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
@@ -226,6 +420,8 @@ function updateSize(){
   var mb=(JSON.stringify(collect()).length/1048576).toFixed(1);
   $('sizeNote').textContent='الحجم التقريبي لملف الدعوة: '+mb+' ميجا'+(mb>15?' — كبير على واتساب، قلّل الفيديو أو استخدم روابط.':'');
 }
+$('coverFile').addEventListener('change',async function(){
+  if(this.files[0]){coverData=await compressImage(this.files[0],1200);updateSize();}});
 $('photoFiles').addEventListener('change',async function(){
   for(var i=0;i<this.files.length;i++)
     photos.push({src:await compressImage(this.files[i]),caption:''});
@@ -236,23 +432,30 @@ $('musicFile').addEventListener('change',async function(){
   if(this.files[0]){musicData=await readFile(this.files[0]);updateSize();}});
 
 function collect(){
-  var program=$('program').value.split(/\n/).map(function(l){return l.trim();}).filter(Boolean)
-    .map(function(l){var p=l.split(/\s*[-–]\s*/);return {t:p[0]||'',x:p.slice(1).join(' - ')||''};});
   var videos=[];
   if(videoData)videos.push({src:videoData});
   else if($('videoLink').value.trim())videos.push({src:$('videoLink').value.trim()});
   return{groom:$('groom').value.trim()||'العريس',bride:$('bride').value.trim()||'العروس',
-    verse:$('verse').value.trim(),date:$('date').value,time:$('time').value,
+    template:selectedTpl.id,theme:selectedTpl.theme,occasion:selectedTpl.occasion,
+    verse:$('verse').value.trim(),welcome:$('welcome').value.trim(),
+    date:$('date').value,time:$('time').value,
     hall:$('hall').value.trim(),city:$('city').value.trim(),map:$('map').value.trim(),
-    program:program,family:$('family').value.trim(),story:$('story').value.trim(),
-    notes:$('notes').value.trim(),rsvpPhone:$('rsvpPhone').value.trim(),
-    photos:photos,videos:videos,music:musicData||$('musicLink').value.trim()};
+    program:collectProgram(),family:$('family').value.trim(),story:$('story').value.trim(),
+    notes:$('notes').value.trim(),
+    rsvpEnabled:$('rsvpEnabled').checked,rsvpPhone:$('rsvpPhone').value.trim(),
+    rsvpMax:Math.max(1,Math.min(20,parseInt($('rsvpMax').value||'10',10)||10)),
+    coverPhoto:coverData,photos:photos,videos:videos,
+    musicChoice:musicChoice,
+    music:musicChoice==='upload'?(musicData||$('musicLink').value.trim()):''};
 }
 
 /*AI-IMPROVE-START*/
 function improveTexts(d){
   var verse=d.verse;
   if(!verse)verse='وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';
+  var welcome=d.welcome;
+  if(welcome&&welcome.indexOf('أهلاً')!==0)
+    welcome='أهلاً وسهلاً بكم في فرحتنا…\n'+welcome+'\nنتشرف بحضوركم وننتظركم بكل شوق.';
   var story=d.story;
   if(story&&story.indexOf('بسم الله')!==0)
     story='بسم الله نبدأ حكايتنا…\n'+story+'\nواليوم، وبفضل الله، نكتب معاً أجمل فصولها، ويسعدنا أن تكونوا شهوداً على بداية عمرنا الجديد.';
@@ -260,68 +463,71 @@ function improveTexts(d){
   if(notes)notes='لأحبابنا الضيوف:\n'+notes+'\nنشكر لكم تفهّمكم، وحضوركم هو أجمل هدية.';
   var family=d.family;
   if(family&&family.indexOf('يتشرف')<0)
-    family=family+'\nيتشرفون بدعوتكم لحضور حفل زفاف '+d.groom+' و'+d.bride+'، سائلين الله أن يتمم لهم بالخير والبركة.';
-  return{verse:verse,story:story,notes:notes,family:family};
+    family=family+'\nيتشرفون بدعوتكم لحضور '+d.occasion+' '+d.groom+' و'+d.bride+'، سائلين الله أن يتمم لهم بالخير والبركة.';
+  return{verse:verse,welcome:welcome,story:story,notes:notes,family:family};
 }
 /*AI-IMPROVE-END*/
 var aiOriginal=null,aiImproved=null;
+function aiText(o){return 'العبارة: '+o.verse+'\n\nالترحيب: '+(o.welcome||'—')+'\n\nالقصة: '+(o.story||'—')+'\n\nالأهل: '+(o.family||'—')+'\n\nالملاحظات: '+(o.notes||'—');}
 $('aiBtn').addEventListener('click',function(){
   var d=collect();
-  aiOriginal={verse:d.verse,story:d.story,notes:d.notes,family:d.family};
+  aiOriginal={verse:d.verse,welcome:d.welcome,story:d.story,notes:d.notes,family:d.family};
   aiImproved=improveTexts(d);
-  $('aiBefore').textContent='العبارة: '+aiOriginal.verse+'\n\nالقصة: '+(aiOriginal.story||'—')+'\n\nالأهل: '+(aiOriginal.family||'—')+'\n\nالملاحظات: '+(aiOriginal.notes||'—');
-  $('aiAfter').textContent='العبارة: '+aiImproved.verse+'\n\nالقصة: '+(aiImproved.story||'—')+'\n\nالأهل: '+(aiImproved.family||'—')+'\n\nالملاحظات: '+(aiImproved.notes||'—');
+  $('aiBefore').textContent=aiText(aiOriginal);
+  $('aiAfter').textContent=aiText(aiImproved);
   $('aiResult').classList.remove('hidden');
 });
-$('aiAccept').addEventListener('click',function(){
-  if(!aiImproved)return;
-  $('verse').value=aiImproved.verse;$('story').value=aiImproved.story;
-  $('notes').value=aiImproved.notes;$('family').value=aiImproved.family;
-  $('aiResult').classList.add('hidden');updateSize();
-});
-$('aiReject').addEventListener('click',function(){
-  if(!aiOriginal)return;
-  $('verse').value=aiOriginal.verse;$('story').value=aiOriginal.story;
-  $('notes').value=aiOriginal.notes;$('family').value=aiOriginal.family;
-  $('aiResult').classList.add('hidden');
-});
+function applyAi(o){$('verse').value=o.verse;$('welcome').value=o.welcome;$('story').value=o.story;
+  $('notes').value=o.notes;$('family').value=o.family;$('aiResult').classList.add('hidden');updateSize();}
+$('aiAccept').addEventListener('click',function(){if(aiImproved)applyAi(aiImproved);});
+$('aiReject').addEventListener('click',function(){if(aiOriginal)applyAi(aiOriginal);});
 
+/* ===== Preview / generate ===== */
+function quickLinkFor(d){
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(d))))
+    .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  var base=location.href.replace(/admin\.html.*$/,'invite.html').replace(/#.*$/,'');
+  return base+'#d='+b64;
+}
+$('previewBtn').addEventListener('click',function(){
+  stopPreview();
+  window.open(quickLinkFor(collect()),'_blank');
+});
 async function fetchAsDataURL(url){
   try{var r=await fetch(url);if(!r.ok)return '';
     var b=await r.blob();return await readFile(b);}catch(e){return '';}
 }
 $('downloadBtn').addEventListener('click',async function(){
+  stopPreview();
   $('genStatus').textContent='جارٍ تجهيز ملف الدعوة...';
   try{
     var tpl=await (await fetch('invite.html')).text();
     var d=collect();
     d.assets={rings:await fetchAsDataURL('assets/rings.jpg'),
       hall:await fetchAsDataURL('assets/hall.jpg'),
-      bouquet:await fetchAsDataURL('assets/bouquet.jpg')};
+      bouquet:await fetchAsDataURL('assets/bouquet.jpg'),
+      couple:await fetchAsDataURL('assets/couple.jpg')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='دعوة-زفاف-'+d.groom+'-و-'+d.bride+'.html';a.click();
+    a.download='دعوة-'+d.groom+'-و-'+d.bride+'.html';a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    $('genStatus').innerHTML='<span class="ok">اتنزّل ملف الدعوة ✅ ارسله للضيوف واتساب أو ارفعه لرابط دائم.</span>';
+    $('genStatus').innerHTML='<span class="ok">اتولّد ملف الدعوة ✅ ارسله للضيوف واتساب أو ارفعه لرابط دائم.</span>';
   }catch(e){$('genStatus').innerHTML='<span class="warn">ما قدرنا نجهّز الملف، جرّب تاني.</span>';}
 });
 $('linkBtn').addEventListener('click',function(){
-  var d=collect();
-  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(d))))
-    .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  var base=location.href.replace(/admin\.html.*$/,'invite.html').replace(/#.*$/,'');
-  var link=base+'#d='+b64;
+  var link=quickLinkFor(collect());
   $('quickLinkText').textContent=link;
   $('quickLink').classList.remove('hidden');
-  if(link.length>60000)$('genStatus').innerHTML='<span class="warn">الرابط طويل جداً بسبب الصور/الوسائط — استخدم ملف الدعوة المستقل بدلاً عنه.</span>';
+  if(link.length>60000)$('genStatus').innerHTML='<span class="warn">الرابط طويل جداً بسبب الصور/الوسائط — استخدم زر توليد الدعوة بدلاً عنه.</span>';
 });
 $('copyLinkBtn').addEventListener('click',function(){
   var t=$('quickLinkText').textContent;
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){
     $('genStatus').innerHTML='<span class="ok">اتنسخ الرابط ✅</span>';});
 });
+renderCats();renderTpls();renderMusic();
 initGate();
 </script>
 </body>
