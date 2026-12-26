@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إنشاء دعوة الزواج</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:#fdfaf2;color:#2e2a1c;padding-bottom:96px}
@@ -70,6 +70,23 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
 #bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,253,246,.97);border-top:2px solid #ecdfb8;padding:12px 14px;display:flex;gap:10px;justify-content:center}
 #bottomBar button{margin:0;flex:1;max-width:420px;padding:15px;font-size:1.08rem}
 #downloadBtn{background:linear-gradient(135deg,#7b1e2b,#a52a3c);color:#fff}
+
+/* mini theme previews */
+.mini{height:118px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.mini .mEnv{width:74%;height:56px;position:relative;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.mini .mSeal{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-size:.62rem;font-weight:700;color:#fff8e1;z-index:2}
+.mini .mNames{font-size:.72rem;font-weight:800}
+.mini .mCount{display:flex;gap:4px}.mini .mCount i{width:20px;height:20px;display:block;border:2px solid}
+.mini[data-theme="ivory"]{background:linear-gradient(180deg,#fffdf4,#efe0ba)}.mini[data-theme="ivory"] .mEnv{background:#fffef9;border:2px solid #d9bc6a}.mini[data-theme="ivory"] .mSeal{background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227)}.mini[data-theme="ivory"] .mCount i{border-color:#d9bc6a;border-radius:6px;background:#fffdf6}
+.mini[data-theme="burgundy"]{background:linear-gradient(180deg,#fffafa,#eed0d6);border-radius:0}.mini[data-theme="burgundy"] .mEnv{background:#fffafa;border:2px solid #c46a7a;border-radius:18px}.mini[data-theme="burgundy"] .mSeal{background:radial-gradient(circle at 35% 30%,#e79aa8,#8e2434)}.mini[data-theme="burgundy"] .mCount i{border-color:#c46a7a;border-radius:50%;background:#fff}
+.mini[data-theme="olive"]{background:linear-gradient(180deg,#fefff6,#dbe5bd)}.mini[data-theme="olive"] .mEnv{background:#fefff8;border:3px double #a9bd7a}.mini[data-theme="olive"] .mSeal{background:radial-gradient(circle at 35% 30%,#d7e6ae,#77894a)}.mini[data-theme="olive"] .mCount i{border-color:#a9bd7a;border-radius:6px;background:#fff}
+.mini[data-theme="jirtig"]{background:linear-gradient(180deg,#8f1d16,#4d0805)}.mini[data-theme="jirtig"] .mEnv{background:#a51f16;border:3px solid #e0a32e;border-radius:6px}.mini[data-theme="jirtig"] .mSeal{background:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a32e);color:#5e2608}.mini[data-theme="jirtig"] .mNames{color:#ffe9bd}.mini[data-theme="jirtig"] .mCount i{border-color:#e0a32e;border-radius:3px;background:#8f1d16}
+.mini[data-theme="henna"]{background:radial-gradient(circle at 50% 40%,#fdf4ec,#eccdaf)}.mini[data-theme="henna"] .mEnv{background:#fffaf2;border:2px dashed #7b1e3a;border-radius:16px}.mini[data-theme="henna"] .mSeal{background:radial-gradient(circle at 35% 30%,#f2d492,#c99a3c)}.mini[data-theme="henna"] .mCount i{border-color:#7b1e3a;border-style:dashed;border-radius:50%;background:#fff}
+.mini[data-theme="casual"]{background:#faf8f4}.mini[data-theme="casual"] .mEnv{background:#fff;border:1px solid #d8d0bd;border-radius:2px}.mini[data-theme="casual"] .mSeal{background:#22201d}.mini[data-theme="casual"] .mCount i{border-color:#c9b896;border-radius:1px;background:#fff}
+.mini[data-theme="garden"]{background:linear-gradient(180deg,#fffefa,#dcecc9)}.mini[data-theme="garden"] .mEnv{background:#fffefa;border:2px solid #bcd6a8;border-radius:24px}.mini[data-theme="garden"] .mSeal{background:radial-gradient(circle at 35% 30%,#ffd9e4,#e7a6b7)}.mini[data-theme="garden"] .mCount i{border-color:#bcd6a8;border-radius:50%;background:#fff}
+.mini[data-theme="egyptian"]{background:repeating-linear-gradient(90deg,#1f3a93 0 30px,#c0392b 30px 42px,#d4a017 42px 54px,#fdf6e3 54px 84px)}.mini[data-theme="egyptian"] .mEnv{background:#1f3a93;border:3px solid #d4a017;border-radius:5px}.mini[data-theme="egyptian"] .mSeal{background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4a017);color:#5e2608}.mini[data-theme="egyptian"] .mNames{color:#fdf6e3;background:rgba(21,42,110,.75);padding:1px 10px;border-radius:6px}.mini[data-theme="egyptian"] .mCount i{border-color:#d4a017;border-radius:3px;background:#1f3a93}
+.mini[data-theme="sudanese"]{background:linear-gradient(180deg,#fdf3e7,#f0cda0)}.mini[data-theme="sudanese"] .mEnv{background:#f7e3c2;border:3px solid #c05621;border-radius:4px}.mini[data-theme="sudanese"] .mSeal{background:radial-gradient(circle at 35% 30%,#f6c97b,#b34a1e)}.mini[data-theme="sudanese"] .mCount i{border-color:#c05621;border-radius:2px;background:#7a3b12}
+.tpl .desc{font-size:.78rem;color:#8a7a4a;padding:0 8px 10px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -96,7 +113,7 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
   <div class="secHead"><span class="secNum">١</span><h2>استايل الدعوة</h2></div>
   <div class="pills" id="catPills"></div>
   <div class="tplGrid" id="tplGrid"></div>
-  <p class="note">القالب المختار يبدّل ألوان الدعوة وعنوان المناسبة فعلياً في المعاينة والدعوة النهائية.</p>
+  <p class="note">كل استايل ثيم كامل مختلف: ألوانه ونقوشه وغلاف ظرفه وختمه وبطاقاته وعدّاده وخطه، ويظهر في المعاينة والدعوة النهائية كما في المعاينة المصغرة.</p>
 </section>
 
 <section class="panel" id="sec2">
@@ -303,6 +320,8 @@ var TEMPLATES=[
  {id:'egyptian-shaabi',name:'الفرح المصري الشعبي',cat:'أفراح شعبية',theme:'egyptian',occasion:'دعوة فرح',img:'assets/egyptian.jpg',sw:'linear-gradient(90deg,#c0392b,#1f3a93)'},
  {id:'sudanese-shaabi',name:'الفرح السوداني الشعبي',cat:'أفراح شعبية',theme:'sudanese',occasion:'دعوة فرح',img:'assets/sudanese.jpg',sw:'linear-gradient(90deg,#d9a441,#c05621)'}
 ];
+
+var TPL_DESC={'rose-arch':'عاجي وذهبي فاخر بنقشة أرابيسك','royal-burgundy':'عنابي رومانسي بقلوب وعدّاد دائري','gold-seal':'عاجي ذهبي بختم ذهبي','olive-night':'زيتي ملكي بأوراق زيتون','jirtig-joy':'أحمر وذهب وخرز وهلال تراثي','toub-gold':'جرتق أحمر مذهّب','henna-gold':'ماندالا حنة وعنابي وأخضر','grad-success':'زيتي بأوراق زيتون','grad-gold':'عاجي ذهبي فاخر','special-evening':'عنابي رومانسي','grand-opening':'عاجي ذهبي فاخر','casual-modern':'أبيض وبيج نظيف بلا زخارف','garden-wedding':'أخضر باستيل وزهور ودوائر ناعمة','egyptian-shaabi':'أزرق ملكي ونجوم وأشرطة ملونة','sudanese-shaabi':'ترابي بمثلثات تراثية'};
 var selectedTpl=TEMPLATES[0];
 var CATS=['الكل','زفاف وخطوبة','جرتق وحنة','عصري وحدائق','أفراح شعبية','تخرج','فعاليات'];
 var activeCat='الكل';
@@ -316,8 +335,11 @@ function renderTpls(){
   var list=TEMPLATES.filter(function(t){return activeCat==='الكل'||t.cat===activeCat;});
   $('tplGrid').innerHTML=list.map(function(t){
     return '<div class="tpl'+(t.id===selectedTpl.id?' sel':'')+'" data-id="'+t.id+'">'+
-      '<span class="check">✓</span><img src="'+t.img+'" alt=""><div class="sw" style="background:'+t.sw+'"></div>'+
-      '<div class="nm">'+t.name+'</div></div>';}).join('');
+      '<span class="check">✓</span>'+
+      '<div class="mini" data-theme="'+t.theme+'"><div class="mEnv"><span class="mSeal">A ✦ B</span></div>'+
+      '<div class="mNames">العريس &amp; العروس</div><div class="mCount"><i></i><i></i><i></i><i></i></div></div>'+
+      '<img src="'+t.img+'" alt="" style="height:74px"><div class="sw" style="background:'+t.sw+'"></div>'+
+      '<div class="nm">'+t.name+'</div><div class="desc">'+(TPL_DESC[t.id]||'')+'</div></div>';}).join('');
   Array.prototype.forEach.call($('tplGrid').querySelectorAll('.tpl'),function(el){
     el.addEventListener('click',function(){
       selectedTpl=TEMPLATES.filter(function(t){return t.id===el.dataset.id;})[0];

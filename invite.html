@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دعوة زفاف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#fdfaf2;--ink:#33301f;--accent:#b8912f;--accent2:#d9bc6a;--deep:#556b2f;--card:#fffdf6;--line:#ecdfb8;--seal:#c9a227}
@@ -104,6 +104,62 @@ label{display:block;text-align:right;font-weight:700;margin-top:12px}
 footer{text-align:center;padding:50px 20px 80px;color:#8a7a4a}
 footer .names{font-family:Amiri,serif;font-size:2rem;color:var(--deep)}
 #musicBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:56px;height:56px;border-radius:50%;border:2px solid var(--accent2);background:rgba(255,253,246,.94);color:var(--accent);font-size:1.35rem;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+
+/* ===== Deep theme identities: each style is a full theme, not a recolor ===== */
+:root{--radius:22px;--btnRadius:999px;--headFont:Amiri,Cairo,serif;--pattern:none;--patternSize:auto;--envBg:linear-gradient(160deg,#fffef9,#f6ecd4);--flapBg:linear-gradient(180deg,#fdf6e0,#f1e2ba);--sealBg:radial-gradient(circle at 35% 30%,#f6dd8f,var(--seal) 55%,#8a6d1f);--countBg:var(--card);--countRadius:16px;--cardBorder:2px solid var(--line);--btnBg:linear-gradient(135deg,var(--accent2),var(--accent));--heroOverlay:linear-gradient(180deg,rgba(30,24,10,.18),transparent 35%,transparent 55%,rgba(30,24,10,.72))}
+body{background-color:var(--bg);background-image:var(--pattern);background-size:var(--patternSize)}
+section h2,.envCard h1,.heroInner h1,footer .names{font-family:var(--headFont)}
+.card,.countCard{border:var(--cardBorder);border-radius:var(--radius);background-color:var(--card);background-image:var(--pattern);background-size:var(--patternSize)}
+.btn{background:var(--btnBg);border-radius:var(--btnRadius)}
+.count div{background:var(--countBg);border-radius:var(--countRadius)}
+.envBody{background:var(--envBg);border-radius:var(--radius)}
+.envFlap{background:var(--flapBg)}
+#seal{background:var(--sealBg)}
+#hero:after{background:var(--heroOverlay)}
+.wide{border-radius:var(--radius)}
+input,select,textarea{border-radius:calc(var(--radius) * .55)}
+
+/* العاجي الذهبي الفاخر: ثريات وذهب ونقشة أرابيسك خفيفة */
+body[data-theme="ivory"]{--headFont:Amiri,serif;--radius:26px;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z' fill='none' stroke='%23d9bc6a' stroke-opacity='.28'/%3E%3Ccircle cx='36' cy='36' r='4' fill='%23d9bc6a' fill-opacity='.3'/%3E%3C/svg%3E");--patternSize:72px;--envBg:linear-gradient(160deg,#fffef9,#f3e5c3);--sealBg:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227 55%,#7d5f12)}
+/* الوردي العنابي الرومانسي: قلوب وورود وبطاقات ناعمة */
+body[data-theme="burgundy"]{--headFont:'Aref Ruqaa',Amiri,serif;--radius:34px;--countRadius:50%;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 50 C10 34 14 14 26 14 C30 14 32 18 32 20 C32 18 34 14 38 14 C50 14 54 34 32 50Z' fill='%23c46a7a' fill-opacity='.14'/%3E%3C/svg%3E");--patternSize:64px;--envBg:linear-gradient(160deg,#fffafa,#f6d9de);--flapBg:linear-gradient(180deg,#fbe9ec,#eec3cb);--sealBg:radial-gradient(circle at 35% 30%,#e79aa8,#8e2434 58%,#4d0f1a);--heroOverlay:linear-gradient(180deg,rgba(80,10,25,.25),transparent 40%,transparent 55%,rgba(80,10,25,.78))}
+body[data-theme="burgundy"] .count div{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center}
+/* الزيتي الملكي: أوراق زيتون وإطار ملكي */
+body[data-theme="olive"]{--headFont:Amiri,serif;--radius:18px;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cellipse cx='35' cy='35' rx='9' ry='24' fill='none' stroke='%236b7f3e' stroke-opacity='.3' transform='rotate(35 35 35)'/%3E%3Cellipse cx='35' cy='35' rx='9' ry='24' fill='none' stroke='%23a9bd7a' stroke-opacity='.35' transform='rotate(-35 35 35)'/%3E%3C/svg%3E");--patternSize:70px;--envBg:linear-gradient(160deg,#fefff6,#e3ebc8);--flapBg:linear-gradient(180deg,#f2f6df,#cfddab);--sealBg:radial-gradient(circle at 35% 30%,#d7e6ae,#77894a 58%,#35431e);--cardBorder:3px double var(--accent2)}
+/* الجرتق السوداني: أحمر قانٍ وذهب وخرز وهلال */
+body[data-theme="jirtig"]{--bg:#fdf0dc;--headFont:'Aref Ruqaa',Amiri,serif;--radius:14px;--btnRadius:14px;--countRadius:8px;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ccircle cx='14' cy='14' r='5' fill='%23e0a32e' fill-opacity='.55'/%3E%3Ccircle cx='42' cy='42' r='5' fill='%23b3231b' fill-opacity='.4'/%3E%3Cpath d='M42 8 a10 10 0 1 0 6 16 a12 12 0 1 1 -6 -16Z' fill='%23e0a32e' fill-opacity='.5'/%3E%3C/svg%3E");--patternSize:56px;--envBg:linear-gradient(160deg,#a51f16,#7d130d);--flapBg:linear-gradient(180deg,#c1271c,#8f1d16);--sealBg:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a32e 55%,#8a5a08);--card:#fff6e0;--cardBorder:3px solid #e0a32e;--btnBg:linear-gradient(135deg,#e0a32e,#b3231b);--countBg:#8f1d16;--heroOverlay:linear-gradient(180deg,rgba(90,10,5,.35),transparent 40%,transparent 52%,rgba(90,10,5,.85))}
+body[data-theme="jirtig"] .envCard{background:#fff6e0;border:3px solid #e0a32e}
+body[data-theme="jirtig"] .count b{color:#ffd76e}body[data-theme="jirtig"] .count span{color:#ffe9bd}
+body[data-theme="jirtig"] .count div{border-color:#e0a32e}
+body[data-theme="jirtig"] #cover{background:radial-gradient(ellipse at 50% -10%,rgba(255,214,120,.9),transparent 55%),linear-gradient(180deg,#8f1d16,#6d0f0a 65%,#4d0805)}
+body[data-theme="jirtig"] .tapHint{color:#ffe9bd}body[data-theme="jirtig"] .tapHint small{color:#f3d194}
+/* الحنة السودانية: ماندالا حنة دائرية */
+body[data-theme="henna"]{--headFont:'Aref Ruqaa',Amiri,serif;--radius:30px;--countRadius:50%;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%237b1e3a' stroke-opacity='.3'%3E%3Ccircle cx='48' cy='48' r='34'/%3E%3Ccircle cx='48' cy='48' r='24' stroke-dasharray='4 6'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3C/g%3E%3Cg fill='%235c7a3a' fill-opacity='.45'%3E%3Ccircle cx='48' cy='10' r='4'/%3E%3Ccircle cx='48' cy='86' r='4'/%3E%3Ccircle cx='10' cy='48' r='4'/%3E%3Ccircle cx='86' cy='48' r='4'/%3E%3C/g%3E%3C/svg%3E");--patternSize:96px;--envBg:linear-gradient(160deg,#fffaf2,#f3ddc4);--flapBg:linear-gradient(180deg,#7b1e3a,#5c1229);--sealBg:radial-gradient(circle at 35% 30%,#f2d492,#c99a3c 55%,#6e4d0d);--cardBorder:2px dashed #7b1e3a;--btnBg:linear-gradient(135deg,#5c7a3a,#7b1e3a)}
+body[data-theme="henna"] .count div{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;border-style:dashed}
+/* الكاجول العصري: نظيف حاد بلا زخارف */
+body[data-theme="casual"]{--headFont:Cairo,sans-serif;--radius:4px;--btnRadius:4px;--countRadius:2px;--pattern:none;--envBg:#ffffff;--flapBg:#f3efe6;--sealBg:#22201d;--cardBorder:1px solid #d8d0bd;--btnBg:#22201d;--heroOverlay:linear-gradient(180deg,rgba(0,0,0,.12),transparent 45%,transparent 60%,rgba(0,0,0,.62))}
+body[data-theme="casual"] section h2{font-weight:800;letter-spacing:.01em}
+body[data-theme="casual"] .orn{display:none}
+body[data-theme="casual"] .envBody{box-shadow:0 18px 40px rgba(0,0,0,.14);border:1px solid #d8d0bd}
+body[data-theme="casual"] .envBody:before,body[data-theme="casual"] .envBody:after{display:none}
+body[data-theme="casual"] .chandelier{display:none}
+body[data-theme="casual"] #seal{box-shadow:none;font-family:'Playfair Display',serif}
+body[data-theme="casual"] .gallery figure{transform:none;border-radius:2px}
+body[data-theme="casual"] .count b{font-family:Cairo,sans-serif;font-weight:800}
+/* أعراس الحدائق: أوراق وزهور وبطاقات دائرية */
+body[data-theme="garden"]{--headFont:'Marhey',Cairo,sans-serif;--radius:44px;--countRadius:50%;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cpath d='M14 70 C14 40 34 22 62 14 C58 44 42 62 14 70Z' fill='%235d8a4e' fill-opacity='.18'/%3E%3Cg fill='%23e7a6b7' fill-opacity='.5'%3E%3Ccircle cx='66' cy='62' r='7'/%3E%3Ccircle cx='56' cy='70' r='6'/%3E%3Ccircle cx='72' cy='72' r='6'/%3E%3C/g%3E%3Ccircle cx='65' cy='68' r='4' fill='%23f2c94c' fill-opacity='.7'/%3E%3C/svg%3E");--patternSize:84px;--envBg:linear-gradient(160deg,#fffefa,#e4f0d4);--flapBg:linear-gradient(180deg,#fdeef2,#f6cfda);--sealBg:radial-gradient(circle at 35% 30%,#ffd9e4,#e7a6b7 55%,#5d8a4e);--cardBorder:2px solid #bcd6a8;--btnBg:linear-gradient(135deg,#e7a6b7,#5d8a4e)}
+body[data-theme="garden"] .count div{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center}
+/* الفرح المصري الشعبي: نجوم هندسية وأشرطة ملونة */
+body[data-theme="egyptian"]{--headFont:'Aref Ruqaa',Amiri,serif;--radius:10px;--btnRadius:10px;--countRadius:6px;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z' fill='none' stroke='%231f3a93' stroke-opacity='.32' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23c0392b' fill-opacity='.4'/%3E%3C/svg%3E");--patternSize:64px;--envBg:linear-gradient(160deg,#1f3a93,#152a6e);--flapBg:linear-gradient(180deg,#c0392b,#922b1e);--sealBg:radial-gradient(circle at 35% 30%,#ffe9a8,#d4a017 55%,#7d5a06);--cardBorder:3px solid #1f3a93;--btnBg:linear-gradient(90deg,#c0392b,#d4a017,#1f3a93);--countBg:#1f3a93;--heroOverlay:linear-gradient(180deg,rgba(15,25,80,.35),transparent 40%,transparent 52%,rgba(15,25,80,.85))}
+body[data-theme="egyptian"] .envCard{background:#fff8e1;border:3px solid #d4a017}
+body[data-theme="egyptian"] .count b{color:#ffd76e}body[data-theme="egyptian"] .count span{color:#dbe4ff}
+body[data-theme="egyptian"] .count div{border-color:#d4a017}
+body[data-theme="egyptian"] #cover{background:repeating-linear-gradient(90deg,#1f3a93 0 46px,#c0392b 46px 62px,#d4a017 62px 78px,#fdf6e3 78px 124px)}
+body[data-theme="egyptian"] .tapHint{background:rgba(253,246,227,.92);padding:10px 26px;border-radius:14px}
+/* الفرح السوداني الشعبي: مثلثات تراثية وألوان ترابية */
+body[data-theme="sudanese"]{--headFont:'Marhey',Cairo,sans-serif;--radius:8px;--btnRadius:8px;--countRadius:4px;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 36 L18 4 L36 36 Z' fill='%23c05621' fill-opacity='.3'/%3E%3Cpath d='M36 36 L54 4 L72 36 Z' fill='%23d9a441' fill-opacity='.35'/%3E%3C/svg%3E");--patternSize:72px 36px;--envBg:linear-gradient(160deg,#f7e3c2,#eac493);--flapBg:repeating-linear-gradient(45deg,#c05621 0 16px,#d9a441 16px 32px,#7a3b12 32px 48px);--sealBg:radial-gradient(circle at 35% 30%,#f6c97b,#b34a1e 58%,#5e2608);--card:#fdf0d8;--cardBorder:3px solid #c05621;--btnBg:linear-gradient(135deg,#d9a441,#c05621);--countBg:#7a3b12}
+body[data-theme="sudanese"] .count b{color:#ffd76e}body[data-theme="sudanese"] .count span{color:#ffe3b3}
+body[data-theme="sudanese"] .gallery figure{transform:none}
 </style>
 </head>
 <body data-theme="ivory">
@@ -246,6 +302,9 @@ var D=loadData()||{groom:'العريس',bride:'العروس',theme:'ivory',occas
   date:'',time:'',hall:'',city:'',map:'',program:[],photos:[],videos:[],music:'',musicChoice:'none',
   coverPhoto:'',story:'',family:'',notes:'',rsvpPhone:'',rsvpEnabled:true,rsvpMax:10};
 document.body.dataset.theme=D.theme||'ivory';
+var THEME_ORN={ivory:'✦ ❧ ✦',burgundy:'♥ ❀ ♥',olive:'❦ ✦ ❦',jirtig:'☾ ✦ ☾',henna:'✿ ◉ ✿',casual:'—',garden:'❀ ✿ ❀',egyptian:'✶ ◆ ✶',sudanese:'▲ ◆ ▲'};
+document.querySelectorAll('.orn').forEach(function(o){o.textContent=THEME_ORN[D.theme]||THEME_ORN.ivory;});
+var THEME_PETAL={ivory:'#ecd9ae',burgundy:'#f3b8c4',olive:'#c9d69a',jirtig:'#e0a32e',henna:'#d98aa5',casual:'#e7e0d2',garden:'#f6c6d4',egyptian:'#f2c94c',sudanese:'#e8a34c'};
 if(D.assets){
   if(D.assets.hall)$('hallImg').src=D.assets.hall;
   if(D.assets.bouquet){$('bouquetImg').src=D.assets.bouquet;$('coverRoses').src=D.assets.bouquet;}
@@ -387,7 +446,7 @@ $('seal').addEventListener('click',function(){
       if(e.isIntersecting)e.target.classList.add('show');});},{threshold:.1});
     document.querySelectorAll('section').forEach(function(s){io.observe(s);});
     for(var i=0;i<16;i++){var p=document.createElement('div');p.className='petal';
-      p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(7+Math.random()*7)+'s';
+      p.style.background='radial-gradient(circle at 35% 35%,#fff,'+(THEME_PETAL[D.theme]||'#ecd9ae')+' 70%)';p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(7+Math.random()*7)+'s';
       p.style.animationDelay=(Math.random()*6)+'s';document.body.appendChild(p);}
     setTimeout(function(){$('cover').style.display='none';},1100);
   },1500);
