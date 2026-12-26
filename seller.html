@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة البائع — عملاء دعوة الزواج 🔐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#fdfaf2;color:#2e2a1c}
+header{background:linear-gradient(135deg,#3d3418,#8a6d1f);color:#fff;padding:22px;text-align:center}
+main{max-width:900px;margin:0 auto;padding:20px}
+.panel{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px rgba(194,24,91,.12);margin-bottom:18px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;padding:12px;border:2px solid #e3d3a3;border-radius:12px;font-size:1rem;font-family:inherit}
+button{background:linear-gradient(135deg,#c9a227,#8a6d1f);color:#fff;border:none;padding:13px 20px;border-radius:999px;font-size:1rem;cursor:pointer;margin:8px 4px}
+button.alt{background:#fff;color:#8a6d1f;border:2px solid #8a6d1f}
+button.danger{background:#fff;color:#b00020;border:2px solid #b00020}
+.hidden{display:none!important}
+.note{line-height:1.9;color:#6b5d33;font-size:.95rem}
+.warn{color:#b26a00;font-weight:700}.ok{color:#1b7a43;font-weight:700}
+.client{border:2px solid #e3d3a3;border-radius:16px;padding:16px;margin:12px 0;background:#fffdf6}
+.client h3{margin:0 0 6px}
+.mono{direction:ltr;text-align:left;word-break:break-all;background:#faf3dd;border-radius:10px;padding:9px 12px;font-size:.9rem;margin:6px 0}
+.pass{font-size:1.15rem;font-weight:800;letter-spacing:.05em}
+.row{display:flex;flex-wrap:wrap;gap:4px}
+
+body{font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif}
+h1,h2,h3{font-family:Amiri,Cairo,serif}
+.heroImg{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.65);box-shadow:0 18px 45px rgba(0,0,0,.35);animation:floaty 3.2s ease-in-out infinite}
+.heroWide{width:100%;max-height:300px;object-fit:cover;border-radius:22px;border:3px solid rgba(255,255,255,.35);box-shadow:0 18px 45px rgba(0,0,0,.3)}
+@keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.03)}}
+.petal{position:fixed;top:-30px;width:16px;height:16px;background:radial-gradient(circle at 35% 35%,#ff8fab,#c9184a 70%);border-radius:80% 0 80% 0;opacity:.75;pointer-events:none;animation:fall linear infinite;z-index:0}
+@keyframes fall{to{transform:translateY(115vh) rotate(340deg)}}
+.aiBox{background:linear-gradient(135deg,#faf3dd,#f3e8c8);border:2px solid #e3d3a3;border-radius:18px;padding:16px;margin-top:18px}
+.aiGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.aiGrid{grid-template-columns:1fr}}
+.aiCard{background:#fff;border-radius:14px;padding:12px;line-height:1.9;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><img class="heroImg" src="assets/rings.jpg" alt="خواتم زفاف"><h1>لوحة البائع</h1><p>مكانك الخاص إنت بس: أنشئ عميل، وكل عميل بياخد رابط أدمن وكلمة سر مختلفة عن غيرو.</p></header>
+<main>
+<section class="panel" id="sellerGate" style="text-align:center">
+  <img class="heroImg" src="assets/bouquet.jpg" alt="باقة ورد">
+  <h2 id="gateTitle">كلمة سر البائع</h2>
+  <p class="note" id="gateText"></p>
+  <div id="setupBox" class="hidden">
+    <label>ضع كلمة سر للوحة البائع</label>
+    <input id="setupPass" type="password" autocomplete="new-password" placeholder="كلمة سرك الخاصة">
+    <label>أكّد كلمة السر</label>
+    <input id="setupPass2" type="password" autocomplete="new-password" placeholder="اكتبها مرة تانية">
+    <button id="setupBtn">حفظ وفتح لوحة البائع 🔓</button>
+  </div>
+  <div id="loginBox" class="hidden">
+    <label>كلمة سر البائع</label>
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="كلمة سرك">
+    <button id="loginBtn">فتح لوحة البائع 🔓</button>
+  </div>
+  <p id="gateStatus"></p>
+  <p class="note">قائمة العملاء وكلمات سرهم محفوظة على جهازك إنت بس (في متصفحك). ما تشارك رابط الصفحة دي مع العملاء.</p>
+</section>
+
+<div id="sellerMain" class="hidden">
+<section class="panel">
+  <h2>➕ عميل جديد</h2>
+  <p class="note">اكتب اسم العميل واضغط الزر: حتتولد ليهو <b>كلمة سر عشوائية فريدة</b> و<b>رابط أدمن خاص بيهو</b>. ارسل ليهو الرابط وكلمة السر، وهو يدخل بياناتو ورسالتو لحبيبتو ويصنع دعوة الزواج بنفسو.</p>
+  <label>اسم العميل</label>
+  <input id="clientName" placeholder="مثال: أحمد — طلب دعوة زواج">
+  <label>عدد مرات استخدام كلمة السر</label>
+  <input id="clientUses" type="number" min="1" max="100" value="2">
+  <p class="note">العميل يقدر يفتح الأدمن بكلمة السر دي العدد دا من المرات بس، وبعدها تتقفل عندو نهائياً. الافتراضي مرتين.</p>
+  <button id="createClient" style="width:100%;font-size:1.15rem;padding:16px">إنشاء عميل جديد 🔑</button>
+  <p id="createStatus"></p>
+</section>
+
+<section class="panel">
+  <h2>👥 عملائي وكلمات سرهم (<span id="count">0</span>)</h2>
+  <p class="note">دي قائمتك الخاصة: كل عميل، كلمة سره، ورابط الأدمن حقو. انسخ وارسل للعميل، واحذف العميل لما تخلص معاهو.</p>
+  <div id="clients"></div>
+  <p id="empty" class="note">لسه ما عندك عملاء. أنشئ أول عميل من فوق 👆</p>
+  <button id="changeSellerPass" class="alt">🔑 تغيير كلمة سر لوحة البائع</button>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+function $(id){return document.getElementById(id);}
+
+/*CLIENT-PASS-LOGIC-START*/
+function fallbackHash(str){var h1=0xdeadbeef,h2=0x41c6ce57;
+  for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);
+    h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');}
+async function fingerprintPassword(pw){
+  var input='wedding-admin-client:'+String(pw).trim();
+  if(typeof crypto!=='undefined'&&crypto.subtle&&crypto.subtle.digest){
+    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));
+    return Array.prototype.map.call(new Uint8Array(buf),
+      function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+  }
+  return fallbackHash(input)+fallbackHash('x:'+input);
+}
+function generateClientPassword(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  var a=new Uint8Array(12);crypto.getRandomValues(a);var out='';
+  for(var i=0;i<12;i++){if(i&&i%4===0)out+='-';out+=chars[a[i]%chars.length];}
+  return out;
+}
+async function makeClient(name,adminBaseUrl,now,uses){
+  uses=Math.max(1,Math.min(100,parseInt(uses,10)||2));
+  var password=generateClientPassword();
+  var fingerprint=await fingerprintPassword(password);
+  return {
+    id:Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),
+    name:String(name||'').trim()||'عميل بدون اسم',
+    password:password,
+    link:String(adminBaseUrl).replace(/#.*$/,'')+'#k='+fingerprint+'&u='+uses,
+    uses:uses,
+    createdAt:new Date(now||Date.now()).toISOString()
+  };
+}
+/*CLIENT-PASS-LOGIC-END*/
+
+/*SELLER-GATE-LOGIC-START*/
+var SELLER_LS_KEY='weddingSellerPasswordHashV1';
+var CLIENTS_LS_KEY='weddingSellerClientsV1';
+function randomHex(n){var a=new Uint8Array(n);crypto.getRandomValues(a);
+  return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+async function hashSellerPassword(pw,salt){
+  if(typeof crypto!=='undefined'&&crypto.subtle&&crypto.subtle.digest){
+    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));
+    return {algo:'sha256',hash:Array.prototype.map.call(new Uint8Array(buf),
+      function(b){return ('0'+b.toString(16)).slice(-2);}).join('')};
+  }
+  return {algo:'fallback',hash:fallbackHash(salt+':'+pw)};
+}
+async function saveSellerPassword(storage,pw){
+  var salt=randomHex(16);var h=await hashSellerPassword(pw,salt);
+  storage.setItem(SELLER_LS_KEY,JSON.stringify({algo:h.algo,salt:salt,hash:h.hash}));
+}
+async function verifySellerPassword(storage,pw){
+  var raw=storage.getItem(SELLER_LS_KEY);if(!raw)return false;
+  var rec;try{rec=JSON.parse(raw);}catch(e){return false;}
+  if(rec.algo==='sha256'&&!(typeof crypto!=='undefined'&&crypto.subtle))return false;
+  var h=await hashSellerPassword(pw,rec.salt);
+  return h.algo===rec.algo&&h.hash===rec.hash;
+}
+function loadClients(storage){
+  try{var v=JSON.parse(storage.getItem(CLIENTS_LS_KEY)||'[]');return Array.isArray(v)?v:[];}
+  catch(e){return [];}
+}
+function saveClients(storage,clients){storage.setItem(CLIENTS_LS_KEY,JSON.stringify(clients));}
+/*SELLER-GATE-LOGIC-END*/
+
+function adminBaseUrl(){
+  return location.href.replace(/seller\.html.*$/,'admin.html').replace(/#.*$/,'');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function copyText(text,el){
+  function done(){el.innerHTML='<span class="ok">اتنسخ ✅</span>';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){el.innerHTML='<span class="warn">انسخو يدوياً من الصندوق</span>';});
+  }else{el.innerHTML='<span class="warn">انسخو يدوياً من الصندوق</span>';}
+}
+function renderClients(){
+  var clients=loadClients(localStorage);
+  $('count').textContent=clients.length;
+  $('empty').style.display=clients.length?'none':'block';
+  $('clients').innerHTML=clients.map(function(c,i){
+    var when=new Date(c.createdAt).toLocaleString('ar');
+    return '<div class="client"><h3>'+esc(c.name)+'</h3>'
+      +'<p class="note">اتعمل: '+esc(when)+' — مرات الاستخدام: '+(c.uses||2)+'</p>'
+      +'<div>🔑 كلمة سر العميل:</div><div class="mono pass">'+esc(c.password)+'</div>'
+      +'<div>🔗 رابط الأدمن الخاص بيهو:</div><div class="mono">'+esc(c.link)+'</div>'
+      +'<div class="row">'
+      +'<button data-act="copyBoth" data-i="'+i+'">نسخ الرابط + كلمة السر 📋</button>'
+      +'<button class="alt" data-act="copyLink" data-i="'+i+'">نسخ الرابط</button>'
+      +'<button class="alt" data-act="copyPass" data-i="'+i+'">نسخ كلمة السر</button>'
+      +'<button class="danger" data-act="del" data-i="'+i+'">حذف العميل 🗑️</button>'
+      +'</div><p id="st-'+i+'"></p></div>';
+  }).join('');
+  Array.prototype.forEach.call($('clients').querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){
+      var clients2=loadClients(localStorage),c=clients2[+b.dataset.i];
+      if(!c)return;
+      var st=$('st-'+b.dataset.i);
+      if(b.dataset.act==='copyLink')copyText(c.link,st);
+      else if(b.dataset.act==='copyPass')copyText(c.password,st);
+      else if(b.dataset.act==='copyBoth')copyText(
+        'رابط موقع الأدمن الخاص بيك:\n'+c.link+'\nكلمة السر: '+c.password+
+        '\nكلمة السر دي بتشتغل '+(c.uses||2)+' مرة بس وبعدها تتقفل، فجهّز صورك وفيديوهاتك قبل ما تدخل.'+
+        '\nافتح الرابط، ادخل كلمة السر، عبّي بيانات العرس وصورك، واضغط تنزيل ملف الدعوة.',st);
+      else if(b.dataset.act==='del'){
+        if(confirm('تحذف العميل «'+c.name+'» وكلمة سره من قائمتك؟')){
+          clients2.splice(+b.dataset.i,1);saveClients(localStorage,clients2);renderClients();
+        }
+      }
+    });
+  });
+}
+function unlockSeller(){
+  $('sellerGate').classList.add('hidden');
+  $('sellerMain').classList.remove('hidden');
+  renderClients();
+}
+function initGate(){
+  if(localStorage.getItem(SELLER_LS_KEY)){
+    $('gateTitle').textContent='🔐 ادخل كلمة سر البائع';
+    $('gateText').textContent='دي لوحتك الخاصة. ادخل كلمة سرك عشان تشوف عملاءك وكلمات سرهم.';
+    $('loginBox').classList.remove('hidden');
+  }else{
+    $('gateTitle').textContent='🔐 ضع كلمة سر للوحة البائع';
+    $('gateText').textContent='أول مرة: اختار كلمة سر خاصة بيك إنت بس، بيها حتفتح لوحة البائع كل مرة.';
+    $('setupBox').classList.remove('hidden');
+  }
+}
+$('setupBtn').addEventListener('click',async function(){
+  var a=$('setupPass').value,b=$('setupPass2').value;
+  if(a.length<4){$('gateStatus').innerHTML='<span class="warn">كلمة السر قصيرة، خليها 4 على الأقل</span>';return;}
+  if(a!==b){$('gateStatus').innerHTML='<span class="warn">كلمتا السر ما متطابقتين</span>';return;}
+  await saveSellerPassword(localStorage,a);unlockSeller();
+});
+$('loginBtn').addEventListener('click',async function(){
+  if(await verifySellerPassword(localStorage,$('loginPass').value))unlockSeller();
+  else $('gateStatus').innerHTML='<span class="warn">كلمة السر ما صح</span>';
+});
+$('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click();});
+$('createClient').addEventListener('click',async function(){
+  var client=await makeClient($('clientName').value,adminBaseUrl(),null,$('clientUses').value);
+  var clients=loadClients(localStorage);
+  clients.unshift(client);saveClients(localStorage,clients);
+  $('clientName').value='';
+  $('createStatus').innerHTML='<span class="ok">اتعمل العميل ✅ كلمة سره ورابطو في القائمة تحت — انسخهم وارسلهم ليهو.</span>';
+  renderClients();
+});
+$('changeSellerPass').addEventListener('click',async function(){
+  var a=prompt('كلمة سر لوحة البائع الجديدة (4 على الأقل):');
+  if(a===null)return;
+  if(a.length<4){alert('قصيرة، خليها 4 على الأقل.');return;}
+  var b=prompt('أكّد كلمة السر الجديدة:');
+  if(a!==b){alert('ما متطابقتين، ما اتغيرت.');return;}
+  await saveSellerPassword(localStorage,a);
+  alert('اتغيرت كلمة سر لوحة البائع ✅');
+});
+initGate();
+</script>
+</body>
+</html>
