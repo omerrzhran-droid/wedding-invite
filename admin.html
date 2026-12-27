@@ -390,10 +390,22 @@ var TEMPLATES=[
  {id:'garden-wedding',name:'أعراس الحدائق',cat:'عصري وحدائق',theme:'garden',occasion:'دعوة زفاف',img:'assets/garden.jpg',sw:'linear-gradient(90deg,#e7a6b7,#5d8a4e)'},
  {id:'egyptian-shaabi',name:'الفرح المصري الشعبي',cat:'أفراح شعبية',theme:'egyptian',occasion:'دعوة فرح',img:'assets/egyptian.jpg',sw:'linear-gradient(90deg,#c0392b,#1f3a93)'},
  {id:'saudi-hall',name:'القاعة السعودية',cat:'زفاف وخطوبة',theme:'saudi',occasion:'دعوة زفاف',img:'assets/saudi-hall.jpg',sw:'linear-gradient(90deg,#e8cf8a,#a97c2f)'},
+ {id:'crystal-hall',name:'قاعة الكريستال',cat:'زفاف وخطوبة',theme:'crystal',occasion:'دعوة زفاف',img:'assets/crystal.jpg',sw:'linear-gradient(90deg,#d9c48a,#9a7b2d)'},
+ {id:'aqd-doc',name:'عقد قران',cat:'زفاف وخطوبة',theme:'aqd',occasion:'دعوة عقد قران',img:'assets/aqd.jpg',sw:'linear-gradient(90deg,#c9a86a,#8a6d2f)'},
+ {id:'aqd-sudanese',name:'عقد قران سوداني',cat:'زفاف وخطوبة',theme:'aqd-sd',occasion:'دعوة عقد قران',img:'assets/aqd-sudanese.jpg',sw:'linear-gradient(90deg,#e0a32e,#b3231b)'},
+ {id:'engagement-party',name:'حفل خطوبة',cat:'زفاف وخطوبة',theme:'engagement',occasion:'دعوة خطوبة',img:'assets/engagement.jpg',sw:'linear-gradient(90deg,#e7a6b7,#c46a7a)'},
+ {id:'engagement-burgundy',name:'خطوبة عنابي',cat:'زفاف وخطوبة',theme:'engagement-burgundy',occasion:'دعوة خطوبة',img:'assets/engagement-burgundy.jpg',sw:'linear-gradient(90deg,#c46a7a,#7b1e2b)'},
+ {id:'eternal-ar',name:'حب أبدي — بالعربي',cat:'زفاف وخطوبة',theme:'eternal-ar',occasion:'دعوة زفاف',img:'assets/eternal-ar.jpg',sw:'linear-gradient(90deg,#d9b96a,#a97c2f)'},
+ {id:'eternal-en',name:'Eternal Love — بالإنجليزي',cat:'زفاف وخطوبة',theme:'eternal-en',occasion:'Wedding Invitation',img:'assets/eternal-en.jpg',sw:'linear-gradient(90deg,#d9b96a,#a97c2f)'},
+ {id:'men-party',name:'حفل الرجال',cat:'زفاف وخطوبة',theme:'men',occasion:'دعوة حفل رجال',img:'assets/men.jpg',sw:'linear-gradient(90deg,#c9a86a,#4a3a1c)'},
+ {id:'women-party',name:'حفل النساء',cat:'زفاف وخطوبة',theme:'women',occasion:'دعوة حفل نساء',img:'assets/women.jpg',sw:'linear-gradient(90deg,#eda9bf,#c25e7e)'},
+ {id:'moroccan-wedding',name:'العرس المغربي',cat:'زفاف وخطوبة',theme:'moroccan',occasion:'دعوة زفاف',img:'assets/moroccan.jpg',sw:'linear-gradient(90deg,#c9a227,#1f6f5b)'},
+ {id:'bakhoor-jirtig',name:'بخور الجرتق',cat:'زفاف وخطوبة',theme:'bakhoor',occasion:'دعوة جرتق',img:'assets/bakhoor.jpg',sw:'linear-gradient(90deg,#e0a32e,#a52a1c)'},
+ {id:'rose-garden',name:'حديقة الورود',cat:'زفاف وخطوبة',theme:'rose-garden',occasion:'دعوة زفاف',img:'assets/rose-garden.jpg',sw:'linear-gradient(90deg,#e7a6b7,#5d8a4e)'},
  {id:'sudanese-shaabi',name:'الفرح السوداني الشعبي',cat:'أفراح شعبية',theme:'sudanese',occasion:'دعوة فرح',img:'assets/sudanese.jpg',sw:'linear-gradient(90deg,#d9a441,#c05621)'}
 ];
 
-var TPL_DESC={'rose-arch':'عاجي وذهبي فاخر بنقشة أرابيسك','royal-burgundy':'عنابي رومانسي بقلوب وعدّاد دائري','gold-seal':'عاجي ذهبي بختم ذهبي','olive-night':'زيتي ملكي بأوراق زيتون','jirtig-joy':'أحمر وذهب وخرز وهلال تراثي','toub-gold':'جرتق أحمر مذهّب','henna-gold':'ماندالا حنة وعنابي وأخضر','grad-success':'زيتي بأوراق زيتون','grad-gold':'عاجي ذهبي فاخر','special-evening':'عنابي رومانسي','grand-opening':'عاجي ذهبي فاخر','casual-modern':'أبيض وبيج نظيف بلا زخارف','garden-wedding':'أخضر باستيل وزهور ودوائر ناعمة','egyptian-shaabi':'أزرق ملكي ونجوم وأشرطة ملونة','sudanese-shaabi':'ترابي بمثلثات تراثية','saudi-hall':'بوابة عاجية بزخارف ذهبية تنفتح على قاعة سعودية فاخرة'};
+var TPL_DESC={'rose-arch':'عاجي وذهبي فاخر بنقشة أرابيسك','royal-burgundy':'عنابي رومانسي بقلوب وعدّاد دائري','gold-seal':'عاجي ذهبي بختم ذهبي','olive-night':'زيتي ملكي بأوراق زيتون','jirtig-joy':'أحمر وذهب وخرز وهلال تراثي','toub-gold':'جرتق أحمر مذهّب','henna-gold':'ماندالا حنة وعنابي وأخضر','grad-success':'زيتي بأوراق زيتون','grad-gold':'عاجي ذهبي فاخر','special-evening':'عنابي رومانسي','grand-opening':'عاجي ذهبي فاخر','casual-modern':'أبيض وبيج نظيف بلا زخارف','garden-wedding':'أخضر باستيل وزهور ودوائر ناعمة','egyptian-shaabi':'أزرق ملكي ونجوم وأشرطة ملونة','sudanese-shaabi':'ترابي بمثلثات تراثية','crystal-hall':'ثريات كريستال وقاعة بيضاء راقية','aqd-doc':'وثيقة عقد بختم ذهبي تنفتح بهدوء','aqd-sudanese':'جلابية وعمة ووثيقة بختم أحمر','engagement-party':'علبة خاتم ولحظة تلبيس الدبلة','engagement-burgundy':'ستارة مخملية عنابية وخاتمان','eternal-ar':'رقصة العروسين تحت قوس الورود','eternal-en':'دعوة إنجليزية كاملة من اليسار لليمين','men-party':'دعوة باسم العريس بفخامة المجلس','women-party':'دعوة باسم العروس بصيغة المؤنث','moroccan-wedding':'عمارية ذهبية وزليج وفوانيس مغربية','bakhoor-jirtig':'مبخرة وبخور يتصاعد حول العروسين','rose-garden':'ممر ورود ونافورة في حديقة رومانسية','saudi-hall':'بوابة عاجية بزخارف ذهبية تنفتح على قاعة سعودية فاخرة'};
 var selectedTpl=TEMPLATES[0];
 var CATS=['الكل','زفاف وخطوبة','جرتق وحنة','عصري وحدائق','أفراح شعبية','تخرج','فعاليات'];
 var activeCat='الكل';
@@ -415,7 +427,7 @@ function renderTpls(){
   Array.prototype.forEach.call($('tplGrid').querySelectorAll('.tpl'),function(el){
     el.addEventListener('click',function(){
       selectedTpl=TEMPLATES.filter(function(t){return t.id===el.dataset.id;})[0];
-      if(selectedTpl.theme==='saudi'){coverType='doors';document.querySelectorAll('.coverCard').forEach(function(c){c.classList.toggle('sel',c.dataset.cover==='doors');});}
+      var autoCover={saudi:'doors',crystal:'doors','engagement-burgundy':'doors',men:'doors',women:'doors',moroccan:'doors',engagement:'giftbox'}[selectedTpl.theme];if(autoCover){coverType=autoCover;document.querySelectorAll('.coverCard').forEach(function(c){c.classList.toggle('sel',c.dataset.cover===autoCover);});}
       renderTpls();updateSize();});});
 }
 /* section pills */
