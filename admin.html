@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دعوة السعد — إنشاء الدعوة</title>
+<title>إنشاء الدعوة | دعوات فرح</title>
+<meta name="description" content="لوحة إنشاء دعوة زواج إلكترونية في دعوات فرح.">
+<meta name="keywords" content="دعوات فرح, دعوة فرح, دعوة زواج إلكترونية, دعوة زفاف إلكترونية, دعوة جرتق, دعوة حنة, دعوة عقد قران, دعوة خطوبة, دعوة تخرج, دعوات إلكترونية سودانية">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://omerrzhran-droid.github.io/wedding-invite/admin.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="دعوات فرح"><meta property="og:locale" content="ar_SD">
+<meta property="og:title" content="إنشاء الدعوة | دعوات فرح"><meta property="og:description" content="لوحة إنشاء دعوة زواج إلكترونية في دعوات فرح.">
+<meta property="og:url" content="https://omerrzhran-droid.github.io/wedding-invite/admin.html"><meta property="og:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="إنشاء الدعوة | دعوات فرح">
+<meta name="twitter:description" content="لوحة إنشاء دعوة زواج إلكترونية في دعوات فرح."><meta name="twitter:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -122,10 +133,10 @@ button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
-<header><h1>دعوة السعد — إنشاء الدعوة</h1><p>اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.</p></header>
+<header><h1>دعوات فرح — إنشاء الدعوة</h1><p>اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.</p></header>
 <main>
 <section class="panel" id="adminGate" style="text-align:center">
-  <img class="heroImg" src="assets/bouquet.jpg" alt="باقة ورد">
+  <img loading="lazy" decoding="async" class="heroImg" src="assets/bouquet.jpg" alt="باقة ورد">
   <h2 id="gateTitle">أدمن دعوة الزواج</h2>
   <p class="note" id="gateText"></p>
   <div id="loginBox" class="hidden">
@@ -435,7 +446,7 @@ function renderTpls(){
       '<span class="check">✓</span>'+
       '<div class="mini" data-theme="'+t.theme+'"><div class="mEnv"><span class="mSeal">A ✦ B</span></div>'+
       '<div class="mNames">العريس &amp; العروس</div><div class="mCount"><i></i><i></i><i></i><i></i></div></div>'+
-      '<img src="'+t.img+'" alt="" style="height:74px"><div class="sw" style="background:'+t.sw+'"></div>'+
+      '<img loading="lazy" decoding="async" src="'+t.img+'" alt="" style="height:74px"><div class="sw" style="background:'+t.sw+'"></div>'+
       '<div class="nm">'+t.name+'</div><div class="desc">'+(TPL_DESC[t.id]||'')+'</div></div>';}).join('');
   Array.prototype.forEach.call($('tplGrid').querySelectorAll('.tpl'),function(el){
     el.addEventListener('click',function(){
@@ -540,7 +551,7 @@ function compressImage(file,max){return new Promise(function(res){
   img.src=url;});}
 function renderThumbs(){
   $('thumbs').innerHTML=photos.map(function(p,i){
-    return '<div class="thumb"><img src="'+p.src+'"><input data-i="'+i+'" placeholder="تعليق الصورة" value="'+
+    return '<div class="thumb"><img loading="lazy" decoding="async" src="'+p.src+'"><input data-i="'+i+'" placeholder="تعليق الصورة" value="'+
       String(p.caption||'').replace(/"/g,'&quot;')+'"></div>';}).join('');
   Array.prototype.forEach.call($('thumbs').querySelectorAll('input'),function(inp){
     inp.addEventListener('input',function(){photos[+inp.dataset.i].caption=inp.value;updateSize();});});

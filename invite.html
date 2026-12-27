@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دعوة السعد — دعوة زفاف</title>
+<title>دعوة زفاف إلكترونية | دعوات فرح</title>
+<meta name="description" content="دعوة زفاف إلكترونية فاخرة من دعوات فرح: غلاف تفاعلي، عدّ تنازلي، برنامج الحفل، خريطة الموقع، تأكيد حضور ودفتر تهانٍ.">
+<meta name="keywords" content="دعوات فرح, دعوة فرح, دعوة زواج إلكترونية, دعوة زفاف إلكترونية, دعوة جرتق, دعوة حنة, دعوة عقد قران, دعوة خطوبة, دعوة تخرج, دعوات إلكترونية سودانية">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://omerrzhran-droid.github.io/wedding-invite/invite.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="دعوات فرح"><meta property="og:locale" content="ar_SD">
+<meta property="og:title" content="دعوة زفاف إلكترونية | دعوات فرح"><meta property="og:description" content="دعوة زفاف إلكترونية فاخرة من دعوات فرح: غلاف تفاعلي، عدّ تنازلي، برنامج الحفل، خريطة الموقع، تأكيد حضور ودفتر تهانٍ.">
+<meta property="og:url" content="https://omerrzhran-droid.github.io/wedding-invite/invite.html"><meta property="og:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="دعوة زفاف إلكترونية | دعوات فرح">
+<meta name="twitter:description" content="دعوة زفاف إلكترونية فاخرة من دعوات فرح: غلاف تفاعلي، عدّ تنازلي، برنامج الحفل، خريطة الموقع، تأكيد حضور ودفتر تهانٍ."><meta name="twitter:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <style>
@@ -400,7 +411,7 @@ button:active{transform:scale(.97)}
   </div>
 </div>
 <div id="cover">
-  <img class="coverRoses" id="coverRoses" src="assets/bouquet.jpg" alt="">
+  <img loading="lazy" decoding="async" class="coverRoses" id="coverRoses" src="assets/bouquet.jpg" alt="">
   <div class="chandelier c1">✦</div><div class="chandelier c2">✦</div><div class="chandelier c3">✦</div>
   <div id="envelope">
     <div class="envBody"></div>
@@ -425,7 +436,7 @@ button:active{transform:scale(.97)}
 
 <main id="main" class="hidden">
 <header id="hero">
-  <img class="bg" id="heroImg" src="assets/couple.jpg" alt="">
+  <img loading="lazy" decoding="async" class="bg" id="heroImg" src="assets/couple.jpg" alt="">
   <video class="bg" id="heroVideo" muted loop playsinline preload="metadata" poster="assets/saudi-hall.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
   <div class="heroTint"></div>
   <div class="heroInner">
@@ -470,7 +481,7 @@ button:active{transform:scale(.97)}
 
 <section id="detailsSec">
   <h2>تفاصيل الاحتفال</h2>
-  <img class="wide" id="hallImg" src="assets/hall.jpg" alt="قاعة الاحتفال">
+  <img loading="lazy" decoding="async" class="wide" id="hallImg" src="assets/hall.jpg" alt="قاعة الاحتفال">
   <div class="card">
     <div class="big" id="dWhen"></div>
     <div id="dWhere"></div>
@@ -497,7 +508,7 @@ button:active{transform:scale(.97)}
 
 <section id="storySec">
   <h2>قصتنا</h2>
-  <img class="wide" id="bouquetImg" src="assets/bouquet.jpg" alt="باقة ورد" style="margin-bottom:20px">
+  <img loading="lazy" decoding="async" class="wide" id="bouquetImg" src="assets/bouquet.jpg" alt="باقة ورد" style="margin-bottom:20px">
   <div class="card story" id="story"></div>
 </section>
 
@@ -563,7 +574,7 @@ button:active{transform:scale(.97)}
 
 <section id="closingSec">
   <div class="closing">
-    <img id="closingImg" src="assets/couple.jpg" alt="">
+    <img loading="lazy" decoding="async" id="closingImg" src="assets/couple.jpg" alt="">
     <div class="cap"><div class="names" id="closingNames"></div><p>ننتظركم بكل الشوق في ليلة العمر</p></div>
   </div>
 </section>
@@ -698,7 +709,7 @@ if(D.program&&D.program.length){
 }else{$('programSec').classList.add('hidden');}
 if(D.photos&&D.photos.length){
   $('gallery').innerHTML=D.photos.map(function(p){
-    return '<figure><img src="'+p.src+'" alt=""><figcaption>'+esc(p.caption||'')+'</figcaption></figure>';}).join('');
+    return '<figure><img loading="lazy" decoding="async" src="'+p.src+'" alt=""><figcaption>'+esc(p.caption||'')+'</figcaption></figure>';}).join('');
 }else{$('gallerySec').classList.add('hidden');}
 if(D.videos&&D.videos.length){
   $('videos').innerHTML=D.videos.map(function(v){

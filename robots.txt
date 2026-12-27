@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omerrzhran-droid.github.io/wedding-invite/sitemap.xml
