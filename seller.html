@@ -75,8 +75,10 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
 <section class="panel">
   <h2>💰 سعر الدعوة والدفع اليدوي</h2>
   <p class="note">املأ السعر وطريقة الدفع اليدوية (بنكك / فوري) ورقم الحساب ورقم واتساب الطلبات، وحتظهر في صفحة البيع <b>على نفس الجهاز والمتصفح دا</b>. الدفع يدوي: العميل يحوّل ويرسل ليك الإيصال واتساب، وإنت بعدها تنشئ ليهو عميل وكلمة سر. ما في بوابة دفع تلقائية.</p>
-  <label>سعر الدعوة (جنيه)</label>
+  <label>سعر الدعوة بعد العرض (جنيه)</label>
   <input id="shopPrice" type="number" min="0" placeholder="مثال: 10000">
+  <label>السعر قبل العرض (جنيه) — اختياري</label>
+  <input id="shopOldPrice" type="number" min="0" placeholder="مثال: 20000">
   <label>طريقة الدفع</label>
   <input id="shopMethod" placeholder="مثال: بنكك — بنك الخرطوم / فوري — فيصل الإسلامي">
   <label>رقم الحساب / رقم التحويل</label>
@@ -172,8 +174,8 @@ function saveClients(storage,clients){storage.setItem(CLIENTS_LS_KEY,JSON.string
 
 function adminBaseUrl(){
   var here=(window.parent&&window.parent!==window)?window.parent.location.href:location.href;
-  var base=here.replace(/(seller|admin|index)\.html.*$/,'index.html').replace(/#.*$/,'');
-  if(base.indexOf('index.html')<0)base=base.replace(/\/?$/,'/')+'index.html';
+  var base=here.replace(/(seller|admin|index|create)\.html.*$/,'create.html').replace(/#.*$/,'');
+  if(base.indexOf('create.html')<0)base=base.replace(/\/?$/,'/')+'create.html';
   return base;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
@@ -209,7 +211,7 @@ function renderClients(){
       if(b.dataset.act==='copyLink')copyText(c.link,st);
       else if(b.dataset.act==='copyPass')copyText(c.password,st);
       else if(b.dataset.act==='copyBoth')copyText(
-        'رابط موقع الأدمن الخاص بيك:\n'+c.link+'\nكلمة السر: '+c.password+
+        'رابط صفحة إنشاء دعوتك الخاص بيك:\n'+c.link+'\nكلمة السر: '+c.password+
         '\nكلمة السر دي بتشتغل '+(c.uses||2)+' مرة بس وبعدها تتقفل، فجهّز صورك وفيديوهاتك قبل ما تدخل.'+
         '\nافتح الرابط، ادخل كلمة السر، عبّي بيانات العرس وصورك، واضغط تنزيل ملف الدعوة.',st);
       else if(b.dataset.act==='del'){
@@ -230,12 +232,12 @@ function saveShop(storage,shop){storage.setItem(SHOP_LS_KEY,JSON.stringify(shop|
 /*SHOP-SETTINGS-END*/
 function fillShop(){
   var shop=loadShop(localStorage);
-  $('shopPrice').value=shop.price||'';$('shopMethod').value=shop.method||'';
+  $('shopPrice').value=shop.price||'';$('shopOldPrice').value=shop.oldPrice||'';$('shopMethod').value=shop.method||'';
   $('shopAccount').value=shop.account||'';$('shopAccountName').value=shop.accountName||'';
   $('shopWhats').value=shop.whats||'';
 }
 $('saveShop').addEventListener('click',function(){
-  saveShop(localStorage,{price:$('shopPrice').value.trim(),method:$('shopMethod').value.trim(),
+  saveShop(localStorage,{price:$('shopPrice').value.trim(),oldPrice:$('shopOldPrice').value.trim(),method:$('shopMethod').value.trim(),
     account:$('shopAccount').value.trim(),accountName:$('shopAccountName').value.trim(),
     whats:$('shopWhats').value.trim()});
   $('shopStatus').innerHTML='<span class="ok">اتحفظت ✅ حتظهر في صفحة البيع على الجهاز دا.</span>';

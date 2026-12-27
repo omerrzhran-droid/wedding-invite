@@ -667,7 +667,7 @@ $('calBtn').addEventListener('click',function(){
 });
 if(D.program&&D.program.length){
   $('program').innerHTML='<div class="prog" id="tlProg"></div>'+D.program.map(function(e){
-    return '<div class="altEv"><span class="dot"></span><div class="t">'+esc(e.t)+'</div><div>'+esc(e.x)+'</div></div>';}).join('');
+    return '<div class="altEv"><span class="dot"></span><div class="t">'+esc(e.t)+'</div><div>'+esc(e.x)+(e.d?'<br><small style="opacity:.75">'+esc(e.d)+'</small>':'')+'</div></div>';}).join('');
 }else{$('programSec').classList.add('hidden');}
 if(D.photos&&D.photos.length){
   $('gallery').innerHTML=D.photos.map(function(p){
@@ -683,14 +683,17 @@ if(D.notes){$('notes').innerHTML=esc(D.notes).replace(/\n/g,'<br>');}else{$('not
 if(D.rsvpEnabled===false||!D.rsvpPhone)$('rsvpSec').classList.add('hidden');
 if(D.rsvpMax)$('rsvpCount').max=D.rsvpMax;
 if(D.rsvpDeadline){
-  var dl=new Date(D.rsvpDeadline+'T23:59:59');
-  $('rsvpDeadlineNote').textContent='آخر موعد لتأكيد الحضور: '+dl.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if(/^\d{4}-\d{2}-\d{2}$/.test(D.rsvpDeadline)){
+    var dl=new Date(D.rsvpDeadline+'T23:59:59');
+    $('rsvpDeadlineNote').textContent='آخر موعد لتأكيد الحضور: '+dl.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  }else{$('rsvpDeadlineNote').textContent=D.rsvpDeadline;}
 }
 if(D.contactWhats){
   $('contactSec').classList.remove('hidden');
   $('contactBtn').href='https://wa.me/'+String(D.contactWhats).replace(/\D/g,'')+'?text='+encodeURIComponent('سلام، عندي استفسار عن '+occasion+' '+D.groom+' و'+D.bride);
 }
 $('fNames').textContent=D.groom+' و '+D.bride;
+if(D.nameColor){['hGroom','hBride','cGroom','cBride','doorGroom','doorBride','closingNames','fNames'].forEach(function(id){var el=$(id);if(el)el.style.color=D.nameColor;});}
 function tick(){
   if(!D.date)return;
   var target=new Date(D.date+(D.time?'T'+D.time:'T00:00')).getTime();
@@ -706,7 +709,11 @@ tick();setInterval(tick,1000);
 var MELODIES={
   oud:{type:'triangle',tempo:420,notes:[293.66,0,349.23,392,440,392,349.23,329.63,293.66,0,261.63,293.66,349.23,293.66,0,0]},
   piano:{type:'sine',tempo:480,notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,0,587.33,659.25,587.33,523.25,0,0]},
-  strings:{type:'sawtooth',tempo:620,notes:[392,440,493.88,587.33,493.88,440,392,329.63,392,0,440,493.88,440,392,0,0]}
+  strings:{type:'sawtooth',tempo:620,notes:[392,440,493.88,587.33,493.88,440,392,329.63,392,0,440,493.88,440,392,0,0]},
+  default:{type:'triangle',tempo:420,notes:[293.66,0,349.23,392,440,392,349.23,329.63,293.66,0,261.63,293.66,349.23,293.66,0,0]},
+  mawkaf:{type:'sawtooth',tempo:620,notes:[392,440,493.88,587.33,493.88,440,392,329.63,392,0,440,493.88,440,392,0,0]},
+  'zaffa-sd':{type:'square',tempo:300,notes:[392,392,440,392,523.25,523.25,587.33,523.25,440,392,349.23,392,440,0,392,0]},
+  'zaffa-eg':{type:'triangle',tempo:340,notes:[440,466.16,523.25,466.16,440,415.3,440,523.25,587.33,523.25,466.16,440,415.3,440,0,0]}
 };
 var audioCtx=null,melodyTimer=null,musicOn=false;
 function playMelody(name){
@@ -804,7 +811,7 @@ $('doorSeal').addEventListener('click',openCover);
 $('gateBtn').addEventListener('click',openCover);
 $('giftBox').addEventListener('click',openCover);
 $('rsvpBtn').addEventListener('click',function(){
-  if(D.rsvpDeadline&&Date.now()>new Date(D.rsvpDeadline+'T23:59:59').getTime()){
+  if(D.rsvpDeadline&&/^\d{4}-\d{2}-\d{2}$/.test(D.rsvpDeadline)&&Date.now()>new Date(D.rsvpDeadline+'T23:59:59').getTime()){
     $('rsvpStatus').textContent='انتهى موعد تأكيد الحضور، تواصل مع أصحاب الدعوة مباشرة.';return;}
   var name=$('rsvpName').value.trim();
   if(!name){$('rsvpStatus').textContent='اكتب اسمك الكريم أولاً';return;}

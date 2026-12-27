@@ -205,7 +205,7 @@ footer .links{row-gap:8px}
 <body>
 <header class="top">
   <a class="logo" href="#">دعوة السعد <span class="mark">S ✦</span></a>
-  <a class="btn" id="createBtn" href="#create">أنشئ دعوتك</a>
+  <a class="btn" id="createBtn" href="create.html">أنشئ دعوتك</a>
 </header>
 
 <div class="hero">
@@ -214,7 +214,7 @@ footer .links{row-gap:8px}
   <h1 class="reveal in"><span class="gradText">دعوة مناسبتك…</span><span class="dark">تجربة ما تُنسى</span></h1>
   <p class="lead reveal in">بوابة تنفتح بضغطة على الختم، موسيقى، تأكيد حضور ودفتر تهانٍ — كلها في رابط واحد ترسله لضيوفك على واتساب، وتجهز في دقائق.</p>
   <div class="heroBtns reveal in">
-    <a class="btn" href="#create">ابدأ دعوتك الآن</a>
+    <a class="btn" href="create.html">ابدأ دعوتك الآن</a>
     <a class="btn ghost" href="invite.html">شاهد مثال حي ←</a>
   </div>
   <div><a class="videoLink" href="#how">▶ شاهد كيف تصنع دعوتك (دقيقة)</a></div>
@@ -1481,7 +1481,7 @@ initGate();
 <div class="cta reveal">
   <h2>جاهزين؟</h2>
   <p>ليلة عمركم تستاهل دعوة تليق بها — ابدأوا هسه وخلوا ضيوفكم يعيشوا الفرحة من أول ضغطة على الختم.</p>
-  <a class="btn" id="ctaBtn" href="#create">أنشئ دعوتك الآن</a>
+  <a class="btn" id="ctaBtn" href="create.html">أنشئ دعوتك الآن</a>
 </div>
 </main>
 
@@ -1489,7 +1489,7 @@ initGate();
   <a class="logo" href="#">دعوة السعد <span class="mark">S ✦</span></a>
   <p>دعوات إلكترونية فاخرة لكل مناسبة — زفاف، جرتق، حنة، تخرج وفعاليات.</p>
   <div class="links">
-    <a href="#templates">القوالب</a><a href="#price">السعر</a><a href="#create">إنشاء دعوة</a>
+    <a href="#templates">القوالب</a><a href="#price">السعر</a><a href="create.html">إنشاء دعوة</a>
     <a href="#" onclick="return false">الخصوصية</a><a href="#" onclick="return false">الشروط</a>
   </div>
   <p>© دعوة السعد — كل الحقوق محفوظة<br><button class="sellerBtn" id="sellerBtn" type="button">لوحة البائع</button></p>
@@ -1590,8 +1590,7 @@ function previewLink(theme){
   document.getElementById('tpls').addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button[data-theme]'):null;
     if(!b)return;
-    sendTheme(b.dataset.theme);
-    document.getElementById('create').scrollIntoView({behavior:'smooth'});
+    location.href='create.html?theme='+encodeURIComponent(b.dataset.theme);
   });
   function encodeData(d){
     return btoa(unescape(encodeURIComponent(JSON.stringify(d))))
@@ -1617,9 +1616,7 @@ function previewLink(theme){
     if(!s.classList.contains('hidden'))s.scrollIntoView({behavior:'smooth'});
   });
   if(/[#&]k=[0-9a-f]{16,64}/i.test(location.hash)){
-    setTimeout(function(){
-      document.getElementById('create').scrollIntoView({behavior:'smooth'});
-    },400);
+    location.replace('create.html'+location.hash);
   }
 
   var shop=loadShop(localStorage);
