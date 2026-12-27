@@ -712,6 +712,134 @@ var TEMPLATES=[
  {theme:'casual',cat:'wedding',name:'الكاجول العصري',desc:'نظيف وحاد بلا زخارف',img:'assets/casual.jpg'}
 ];
 function templatesFor(cat){return TEMPLATES.filter(function(t){return t.cat===cat;});}
+/*SHORT-LINK-START*/
+/* رابط دعوة مختصر: مفاتيح قصيرة + حذف الافتراضيات + ضغط deflate.
+   الصيغ: #d=z<base64url مضغوط> أو #d=j<base64url> — والروابط القديمة تعمل كما هي. */
+var DEF_VERSE='وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';
+var DEF_WELCOME=['بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.',
+ 'يسعدنا ويشرّفنا حضوركم ومشاركتكم أجمل لحظات عمرنا، فوجودكم بيننا هو أجمل هدية في هذا اليوم المميز.'];
+var THEME_IMG_DEF={jirtig:'assets/jirtig.jpg',henna:'assets/henna.jpg',casual:'assets/casual.jpg',
+ garden:'assets/garden.jpg',egyptian:'assets/egyptian.jpg',sudanese:'assets/sudanese.jpg',saudi:'assets/saudi-hall.jpg',crystal:'assets/crystal.jpg',aqd:'assets/aqd.jpg','aqd-sd':'assets/aqd-sudanese.jpg',engagement:'assets/engagement.jpg','engagement-burgundy':'assets/engagement-burgundy.jpg','eternal-ar':'assets/eternal-ar.jpg','eternal-en':'assets/eternal-en.jpg',men:'assets/men.jpg',women:'assets/women.jpg',moroccan:'assets/moroccan.jpg',bakhoor:'assets/bakhoor.jpg','rose-garden':'assets/rose-garden.jpg',
+ ivory:'assets/rings.jpg',burgundy:'assets/bouquet.jpg',olive:'assets/hall.jpg',grad:'assets/grad-m.jpg'};
+function compactInvite(d){
+  var c={g:d.groom||'',b:d.bride||''};
+  if(d.theme&&d.theme!=='ivory')c.t=d.theme;
+  if(d.occasion&&d.occasion!=='دعوة زفاف')c.o=d.occasion;
+  if(d.sealGroom)c.sg=d.sealGroom; if(d.sealBride)c.sb=d.sealBride;
+  if(d.verse&&d.verse!==DEF_VERSE)c.v=d.verse;
+  if(d.welcome){var wi=DEF_WELCOME.indexOf(d.welcome);c.w=wi>=0?wi+1:d.welcome;}
+  if(d.date)c.d=d.date; if(d.time)c.T=d.time;
+  if(d.hall)c.h=d.hall; if(d.city)c.c=d.city; if(d.map)c.m=d.map;
+  if(d.program&&d.program.length)c.p=d.program.map(function(e){return[e.t||'',e.x||''];});
+  if(d.family)c.f=d.family; if(d.story)c.s=d.story; if(d.notes)c.n=d.notes;
+  if(d.rsvpEnabled===false)c.re=0;
+  if(d.rsvpPhone)c.rp=d.rsvpPhone;
+  if(d.contactWhats&&d.contactWhats!==d.rsvpPhone)c.cw=d.contactWhats;
+  if(d.rsvpMax&&+d.rsvpMax!==10)c.rm=+d.rsvpMax;
+  if(d.rsvpDeadline)c.rd=d.rsvpDeadline;
+  if(d.coverType&&d.coverType!=='envelope')c.ct=d.coverType;
+  if(d.coverTypeExplicit)c.x=1;
+  if(d.coverPhoto)c.cp=d.coverPhoto;
+  if(d.photos&&d.photos.length)c.ph=d.photos.map(function(p){
+    return p.caption?[p.src,p.caption]:[p.src];});
+  if(d.videos&&d.videos.length)c.vd=d.videos.map(function(v){return v.src;});
+  if(d.musicChoice&&d.musicChoice!=='default')c.mc=d.musicChoice;
+  if(d.music)c.mu=d.music;
+  if(d.nameColor)c.nc=d.nameColor;
+  if(d.themeImg&&d.themeImg!==THEME_IMG_DEF[d.theme||'ivory'])c.ti=d.themeImg;
+  return c;
+}
+function expandInvite(c){
+  if(!c||typeof c!=='object'||!('g' in c))return c;
+  return{groom:c.g||'العريس',bride:c.b||'العروس',theme:c.t||'ivory',
+    occasion:c.o||'دعوة زفاف',sealGroom:c.sg||'',sealBride:c.sb||'',
+    verse:c.v||DEF_VERSE,
+    welcome:(typeof c.w==='number'?DEF_WELCOME[c.w-1]:c.w)||DEF_WELCOME[0],
+    date:c.d||'',time:c.T||'',hall:c.h||'',city:c.c||'',map:c.m||'',
+    program:(c.p||[]).map(function(e){return{t:e[0]||'',x:e[1]||''};}),
+    family:c.f||'',story:c.s||'',notes:c.n||'',
+    rsvpEnabled:c.re!==0,rsvpPhone:c.rp||c.cw||'',contactWhats:c.cw||c.rp||'',
+    rsvpMax:c.rm||10,rsvpDeadline:c.rd||'',coverType:c.ct||'envelope',
+    coverTypeExplicit:!!c.x,coverPhoto:c.cp||'',
+    photos:(c.ph||[]).map(function(p){return{src:p[0],caption:p[1]||''};}),
+    videos:(c.vd||[]).map(function(s){return{src:s};}),
+    musicChoice:c.mc||'default',music:c.mu||'',nameColor:c.nc||'',
+    themeImg:c.ti||THEME_IMG_DEF[c.t||'ivory']||''};
+}
+function b64urlEncode(bytes){
+  var s='';for(var i=0;i<bytes.length;i+=8192)
+    s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64urlDecode(str){
+  var b64=str.replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4)b64+='=';
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function packInviteSync(d){
+  return 'j'+b64urlEncode(new TextEncoder().encode(JSON.stringify(compactInvite(d))));
+}
+async function packInvite(d){
+  var json=JSON.stringify(compactInvite(d));
+  try{
+    if(typeof CompressionStream!=='undefined'){
+      var stream=new Blob([json]).stream()
+        .pipeThrough(new CompressionStream('deflate-raw'));
+      var buf=await new Response(stream).arrayBuffer();
+      var packed='z'+b64urlEncode(new Uint8Array(buf));
+      if(packed.length<packInviteSync(d).length)return packed;
+    }
+  }catch(e){}
+  return packInviteSync(d);
+}
+async function unpackInvite(payload){
+  if(!payload)return null;
+  var kind=payload.charAt(0);
+  if(kind==='z'||kind==='j'){
+    var bytes=b64urlDecode(payload.slice(1));
+    if(kind==='z'){
+      var stream=new Blob([bytes]).stream()
+        .pipeThrough(new DecompressionStream('deflate-raw'));
+      bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return expandInvite(JSON.parse(new TextDecoder().decode(bytes)));
+  }
+  /* رابط قديم: JSON كامل base64 */
+  return JSON.parse(decodeURIComponent(escape(atob(
+    payload.replace(/-/g,'+').replace(/_/g,'/')+
+    '==='.slice((payload.length+3)%4)))));
+}
+/* اختصار تلقائي عبر is.gd (مجاني، يعمل من المتصفح، يحفظ #d=) */
+async function shortenLink(longUrl){
+  if(!/^https?:\/\//.test(longUrl)||longUrl.length>8000)return null;
+  var api='https://is.gd/create.php?format=json&url='+encodeURIComponent(longUrl);
+  try{
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort();},7000):null;
+    var r=await fetch(api,ctl?{signal:ctl.signal}:undefined);
+    if(timer)clearTimeout(timer);
+    var j=await r.json();
+    if(j&&/^https:\/\/is\.gd\/[A-Za-z0-9]+$/.test(j.shorturl||''))return j.shorturl;
+  }catch(e){}
+  try{ /* بديل JSONP لو حُجب fetch */
+    return await new Promise(function(resolve){
+      var cb='__isgd'+Math.random().toString(36).slice(2);
+      var done=false;
+      var finish=function(v){if(!done){done=true;delete window[cb];resolve(v);}};
+      window[cb]=function(j){
+        finish(j&&/^https:\/\/is\.gd\/[A-Za-z0-9]+$/.test(j.shorturl||'')
+          ?j.shorturl:null);};
+      var s=document.createElement('script');
+      s.src=api+'&callback='+cb;
+      s.onerror=function(){finish(null);};
+      document.head.appendChild(s);
+      setTimeout(function(){finish(null);},7000);
+    });
+  }catch(e){return null;}
+}
+/*SHORT-LINK-END*/
 function previewLink(theme){
   var d={groom:'محمد',bride:'فاطمة',theme:theme,occasion:'دعوة زفاف',coverType:'envelope',
     verse:'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
@@ -720,8 +848,7 @@ function previewLink(theme){
     program:[{t:'19:30',x:'استقبال الضيوف'},{t:'20:30',x:'دخول العروسين'},{t:'21:30',x:'العشاء'}],
     photos:[],videos:[],music:'',musicChoice:'oud',coverPhoto:'',story:'',family:'آل محمد وآل فاطمة يتشرفون بدعوتكم',
     notes:'',rsvpPhone:'249000000000',rsvpEnabled:true,rsvpMax:10,contactWhats:'',rsvpDeadline:''};
-  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return 'invite.html#d='+b64;
+  return 'invite.html#d='+packInviteSync(d);
 }
 /*TEMPLATES-END*/
 (function(){
