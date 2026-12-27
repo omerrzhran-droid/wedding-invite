@@ -332,6 +332,7 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
 .mini[data-theme=&quot;garden&quot;]{background:linear-gradient(180deg,#fffefa,#dcecc9)}.mini[data-theme=&quot;garden&quot;] .mEnv{background:#fffefa;border:2px solid #bcd6a8;border-radius:24px}.mini[data-theme=&quot;garden&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffd9e4,#e7a6b7)}.mini[data-theme=&quot;garden&quot;] .mCount i{border-color:#bcd6a8;border-radius:50%;background:#fff}
 .mini[data-theme=&quot;egyptian&quot;]{background:repeating-linear-gradient(90deg,#1f3a93 0 30px,#c0392b 30px 42px,#d4a017 42px 54px,#fdf6e3 54px 84px)}.mini[data-theme=&quot;egyptian&quot;] .mEnv{background:#1f3a93;border:3px solid #d4a017;border-radius:5px}.mini[data-theme=&quot;egyptian&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4a017);color:#5e2608}.mini[data-theme=&quot;egyptian&quot;] .mNames{color:#fdf6e3;background:rgba(21,42,110,.75);padding:1px 10px;border-radius:6px}.mini[data-theme=&quot;egyptian&quot;] .mCount i{border-color:#d4a017;border-radius:3px;background:#1f3a93}
 .mini[data-theme=&quot;sudanese&quot;]{background:linear-gradient(180deg,#fdf3e7,#f0cda0)}.mini[data-theme=&quot;sudanese&quot;] .mEnv{background:#f7e3c2;border:3px solid #c05621;border-radius:4px}.mini[data-theme=&quot;sudanese&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#f6c97b,#b34a1e)}.mini[data-theme=&quot;sudanese&quot;] .mCount i{border-color:#c05621;border-radius:2px;background:#7a3b12}
+.mini[data-theme=&quot;saudi&quot;]{background:url(&quot;assets/saudi-gate.jpg&quot;) center/cover}.mini[data-theme=&quot;saudi&quot;] .mEnv{background:rgba(255,251,240,.88);border:2px solid #c9a227;border-radius:16px}.mini[data-theme=&quot;saudi&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227)}.mini[data-theme=&quot;saudi&quot;] .mCount i{border-color:#c9a227;border-radius:6px;background:rgba(255,251,240,.9)}
 .tpl .desc{font-size:.78rem;color:#8a7a4a;padding:0 8px 10px;line-height:1.6}
 
 /* wizard */
@@ -634,10 +635,11 @@ var TEMPLATES=[
  {id:&#x27;casual-modern&#x27;,name:&#x27;الكاجول العصري&#x27;,cat:&#x27;عصري وحدائق&#x27;,theme:&#x27;casual&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/casual.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c9b896,#2b2926)&#x27;},
  {id:&#x27;garden-wedding&#x27;,name:&#x27;أعراس الحدائق&#x27;,cat:&#x27;عصري وحدائق&#x27;,theme:&#x27;garden&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/garden.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e7a6b7,#5d8a4e)&#x27;},
  {id:&#x27;egyptian-shaabi&#x27;,name:&#x27;الفرح المصري الشعبي&#x27;,cat:&#x27;أفراح شعبية&#x27;,theme:&#x27;egyptian&#x27;,occasion:&#x27;دعوة فرح&#x27;,img:&#x27;assets/egyptian.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c0392b,#1f3a93)&#x27;},
+ {id:&#x27;saudi-hall&#x27;,name:&#x27;القاعة السعودية&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;saudi&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/saudi-hall.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e8cf8a,#a97c2f)&#x27;},
  {id:&#x27;sudanese-shaabi&#x27;,name:&#x27;الفرح السوداني الشعبي&#x27;,cat:&#x27;أفراح شعبية&#x27;,theme:&#x27;sudanese&#x27;,occasion:&#x27;دعوة فرح&#x27;,img:&#x27;assets/sudanese.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#d9a441,#c05621)&#x27;}
 ];
 
-var TPL_DESC={&#x27;rose-arch&#x27;:&#x27;عاجي وذهبي فاخر بنقشة أرابيسك&#x27;,&#x27;royal-burgundy&#x27;:&#x27;عنابي رومانسي بقلوب وعدّاد دائري&#x27;,&#x27;gold-seal&#x27;:&#x27;عاجي ذهبي بختم ذهبي&#x27;,&#x27;olive-night&#x27;:&#x27;زيتي ملكي بأوراق زيتون&#x27;,&#x27;jirtig-joy&#x27;:&#x27;أحمر وذهب وخرز وهلال تراثي&#x27;,&#x27;toub-gold&#x27;:&#x27;جرتق أحمر مذهّب&#x27;,&#x27;henna-gold&#x27;:&#x27;ماندالا حنة وعنابي وأخضر&#x27;,&#x27;grad-success&#x27;:&#x27;زيتي بأوراق زيتون&#x27;,&#x27;grad-gold&#x27;:&#x27;عاجي ذهبي فاخر&#x27;,&#x27;special-evening&#x27;:&#x27;عنابي رومانسي&#x27;,&#x27;grand-opening&#x27;:&#x27;عاجي ذهبي فاخر&#x27;,&#x27;casual-modern&#x27;:&#x27;أبيض وبيج نظيف بلا زخارف&#x27;,&#x27;garden-wedding&#x27;:&#x27;أخضر باستيل وزهور ودوائر ناعمة&#x27;,&#x27;egyptian-shaabi&#x27;:&#x27;أزرق ملكي ونجوم وأشرطة ملونة&#x27;,&#x27;sudanese-shaabi&#x27;:&#x27;ترابي بمثلثات تراثية&#x27;};
+var TPL_DESC={&#x27;rose-arch&#x27;:&#x27;عاجي وذهبي فاخر بنقشة أرابيسك&#x27;,&#x27;royal-burgundy&#x27;:&#x27;عنابي رومانسي بقلوب وعدّاد دائري&#x27;,&#x27;gold-seal&#x27;:&#x27;عاجي ذهبي بختم ذهبي&#x27;,&#x27;olive-night&#x27;:&#x27;زيتي ملكي بأوراق زيتون&#x27;,&#x27;jirtig-joy&#x27;:&#x27;أحمر وذهب وخرز وهلال تراثي&#x27;,&#x27;toub-gold&#x27;:&#x27;جرتق أحمر مذهّب&#x27;,&#x27;henna-gold&#x27;:&#x27;ماندالا حنة وعنابي وأخضر&#x27;,&#x27;grad-success&#x27;:&#x27;زيتي بأوراق زيتون&#x27;,&#x27;grad-gold&#x27;:&#x27;عاجي ذهبي فاخر&#x27;,&#x27;special-evening&#x27;:&#x27;عنابي رومانسي&#x27;,&#x27;grand-opening&#x27;:&#x27;عاجي ذهبي فاخر&#x27;,&#x27;casual-modern&#x27;:&#x27;أبيض وبيج نظيف بلا زخارف&#x27;,&#x27;garden-wedding&#x27;:&#x27;أخضر باستيل وزهور ودوائر ناعمة&#x27;,&#x27;egyptian-shaabi&#x27;:&#x27;أزرق ملكي ونجوم وأشرطة ملونة&#x27;,&#x27;sudanese-shaabi&#x27;:&#x27;ترابي بمثلثات تراثية&#x27;,&#x27;saudi-hall&#x27;:&#x27;بوابة عاجية بزخارف ذهبية تنفتح على قاعة سعودية فاخرة&#x27;};
 var selectedTpl=TEMPLATES[0];
 var CATS=[&#x27;الكل&#x27;,&#x27;زفاف وخطوبة&#x27;,&#x27;جرتق وحنة&#x27;,&#x27;عصري وحدائق&#x27;,&#x27;أفراح شعبية&#x27;,&#x27;تخرج&#x27;,&#x27;فعاليات&#x27;];
 var activeCat=&#x27;الكل&#x27;;
@@ -659,6 +661,7 @@ function renderTpls(){
   Array.prototype.forEach.call($(&#x27;tplGrid&#x27;).querySelectorAll(&#x27;.tpl&#x27;),function(el){
     el.addEventListener(&#x27;click&#x27;,function(){
       selectedTpl=TEMPLATES.filter(function(t){return t.id===el.dataset.id;})[0];
+      if(selectedTpl.theme===&#x27;saudi&#x27;){coverType=&#x27;doors&#x27;;document.querySelectorAll(&#x27;.coverCard&#x27;).forEach(function(c){c.classList.toggle(&#x27;sel&#x27;,c.dataset.cover===&#x27;doors&#x27;);});}
       renderTpls();updateSize();});});
 }
 /* section pills */
@@ -861,7 +864,9 @@ $(&#x27;downloadBtn&#x27;).addEventListener(&#x27;click&#x27;,async function(){
       hall:await fetchAsDataURL(&#x27;assets/hall.jpg&#x27;),
       bouquet:await fetchAsDataURL(&#x27;assets/bouquet.jpg&#x27;),
       couple:await fetchAsDataURL(&#x27;assets/couple.jpg&#x27;),
-      themeImg:await fetchAsDataURL(d.themeImg||&#x27;assets/couple.jpg&#x27;)};
+      themeImg:await fetchAsDataURL(d.themeImg||&#x27;assets/couple.jpg&#x27;),
+      saudiGate:d.theme===&#x27;saudi&#x27;?await fetchAsDataURL(&#x27;assets/saudi-gate.jpg&#x27;):&#x27;&#x27;,
+      saudiHall:d.theme===&#x27;saudi&#x27;?await fetchAsDataURL(&#x27;assets/saudi-hall.jpg&#x27;):&#x27;&#x27;};
     var html=tpl.replace(&#x27;var EMBEDDED=null;/*EMBEDDED-DATA*/&#x27;,
       &#x27;var EMBEDDED=&#x27;+JSON.stringify(d).replace(/&lt;/g,&#x27;\\u003c&#x27;)+&#x27;;&#x27;);
     var blob=new Blob([html],{type:&#x27;text/html&#x27;});
@@ -978,7 +983,7 @@ var THEME_COLORS={ivory:[&#x27;#fdfaf2&#x27;,&#x27;#b8912f&#x27;,&#x27;#556b2f&#
  olive:[&#x27;#f7f8ef&#x27;,&#x27;#6b7f3e&#x27;,&#x27;#45552a&#x27;],jirtig:[&#x27;#8f1d16&#x27;,&#x27;#e0a32e&#x27;,&#x27;#ffe9bd&#x27;],
  henna:[&#x27;#fdf4ec&#x27;,&#x27;#7b1e3a&#x27;,&#x27;#5c4a12&#x27;],casual:[&#x27;#faf8f4&#x27;,&#x27;#2b2926&#x27;,&#x27;#22201d&#x27;],
  garden:[&#x27;#f6faf1&#x27;,&#x27;#5d8a4e&#x27;,&#x27;#3d5c34&#x27;],egyptian:[&#x27;#1f3a93&#x27;,&#x27;#d4a017&#x27;,&#x27;#fdf6e3&#x27;],
- sudanese:[&#x27;#fdf3e7&#x27;,&#x27;#c05621&#x27;,&#x27;#7a3b12&#x27;]};
+ saudi:[&#x27;#f7efe0&#x27;,&#x27;#a97c2f&#x27;,&#x27;#6e5220&#x27;],sudanese:[&#x27;#fdf3e7&#x27;,&#x27;#c05621&#x27;,&#x27;#7a3b12&#x27;]};
 function drawCard(ctx,W,H,d,progress){
   var c=THEME_COLORS[d.theme]||THEME_COLORS.ivory;
   ctx.fillStyle=c[0];ctx.fillRect(0,0,W,H);
@@ -1441,6 +1446,7 @@ var TEMPLATES=[
  {theme:'burgundy',cat:'wedding',name:'حفل خطوبة',desc:'علبة خاتم ولحظة تلبيس الدبلة',img:'assets/engagement.jpg'},
  {theme:'olive',cat:'wedding',name:'حفل الرجال',desc:'دعوة باسم العريس بفخامة المجلس',img:'assets/men.jpg'},
  {theme:'burgundy',cat:'wedding',name:'حفل النساء',desc:'دعوة باسم العروس بصيغة المؤنث',img:'assets/women.jpg'},
+ {theme:'saudi',cat:'wedding',name:'القاعة السعودية',desc:'بوابة عاجية بزخارف ذهبية تنفتح على قاعة فاخرة',img:'assets/saudi-gate.jpg'},
  {theme:'ivory',cat:'wedding',name:'قاعة الكريستال',desc:'ثريات وقاعة راقية بالأبيض والذهبي',img:'assets/crystal.jpg'},
  {theme:'casual',cat:'grad',name:'حفل تخرج — خريج',desc:'دعوة باسم الخريج وقبعة تُرمى لفوق',img:'assets/grad-m.jpg'},
  {theme:'burgundy',cat:'grad',name:'حفل تخرج — خريجة',desc:'دعوة باسم الخريجة بالعنابي والوردي',img:'assets/grad-f.jpg'},

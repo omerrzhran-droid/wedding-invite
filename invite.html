@@ -275,6 +275,49 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
 #bottomNav button.act{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
 body.hasNav footer{padding-bottom:120px}
 #musicBtn{bottom:96px}
+
+/* ===== القاعة السعودية: بوابة عاجية وقاعة شمبين ذهبية ===== */
+body[data-theme="saudi"]{--bg:#f7efe0;--ink:#4a3820;--accent:#a97c2f;--accent2:#d9b96a;--deep:#6e5220;--card:rgba(255,251,240,.88);--line:#e3cf9e;--seal:#b8912f;--headFont:Amiri,serif;--radius:24px;--countRadius:14px;--cardBorder:1.5px solid rgba(201,162,39,.55);--btnBg:linear-gradient(135deg,#e8cf8a,#a97c2f);--heroOverlay:linear-gradient(180deg,rgba(60,42,10,.22),transparent 38%,transparent 52%,rgba(48,32,6,.82));--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z' fill='none' stroke='%23c9a227' stroke-opacity='.22'/%3E%3Ccircle cx='36' cy='36' r='3' fill='%23c9a227' fill-opacity='.3'/%3E%3C/svg%3E");--patternSize:72px}
+body[data-theme="saudi"]:before{content:"";position:fixed;inset:-40px;z-index:-1;background:var(--saudiHall,url("assets/saudi-hall.jpg")) center/cover no-repeat;filter:blur(26px) brightness(1.12) saturate(.85);opacity:.75}
+body[data-theme="saudi"] #main{max-width:480px;margin:0 auto;background:linear-gradient(180deg,rgba(255,250,238,.55),rgba(250,241,222,.82));box-shadow:0 0 70px rgba(110,82,32,.35);position:relative}
+body[data-theme="saudi"] section{max-width:480px;padding:52px 20px;filter:blur(9px);transition:opacity 1s,transform 1s,filter 1s}
+body[data-theme="saudi"] section.show{filter:blur(0)}
+body[data-theme="saudi"] .card,body[data-theme="saudi"] .countCard,body[data-theme="saudi"] .calCard,body[data-theme="saudi"] .glassSlide,body[data-theme="saudi"] .altEv,body[data-theme="saudi"] .gbItem{background:rgba(255,251,240,.86);backdrop-filter:blur(10px)}
+body[data-theme="saudi"] #hero{min-height:100svh}
+body[data-theme="saudi"] #hero img.bg{animation:saudiZoom 14s ease-in-out infinite alternate}
+@keyframes saudiZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+/* gate */
+#gateBtn{display:none}
+body[data-theme="saudi"] #doors{background:#efe3cb}
+body[data-theme="saudi"] .door{background-image:var(--saudiGate,url("assets/saudi-gate.jpg"));background-size:200% 100%;background-repeat:no-repeat;transition:transform 2s cubic-bezier(.65,0,.25,1)}
+body[data-theme="saudi"] .door.left{background-position:left center;border-right:2px solid rgba(201,162,39,.8)}
+body[data-theme="saudi"] .door.right{background-position:right center;border-left:2px solid rgba(201,162,39,.8)}
+body[data-theme="saudi"] .doorArch{display:none}
+body[data-theme="saudi"] #doors:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,40,8,.42),transparent 32%,transparent 58%,rgba(58,40,8,.5));z-index:2;pointer-events:none;transition:opacity 1.4s}
+body[data-theme="saudi"] #doors.open:before{opacity:0}
+body[data-theme="saudi"] #doors.open .door.left{transform:translateX(-104%) scale(1.18)}
+body[data-theme="saudi"] #doors.open .door.right{transform:translateX(104%) scale(1.18)}
+body[data-theme="saudi"] .doorCenter{top:16%;transform:translate(-50%,0)}
+body[data-theme="saudi"] #doors.open .doorCenter{transform:translate(-50%,-30%) scale(1.08)}
+body[data-theme="saudi"] .doorCenter h1{color:#fff8e6}
+body[data-theme="saudi"] #gateBtn{display:inline-block;margin-top:54vh;background:rgba(255,250,238,.22);backdrop-filter:blur(8px);border:1.5px solid rgba(255,240,200,.9);color:#fff8e6;border-radius:999px;padding:14px 36px;font-family:Amiri,serif;font-size:1.25rem;cursor:pointer;box-shadow:0 12px 34px rgba(60,40,8,.4);animation:sealPulse 2s ease-in-out infinite}
+body[data-theme="saudi"] .doorHint{display:none}
+body[data-theme="saudi"] #doorSeal{width:84px;height:84px;font-size:1.15rem;margin-top:18px}
+/* calendar gold header + circled day */
+body[data-theme="saudi"] .calCard{padding-top:0;overflow:hidden}
+body[data-theme="saudi"] .calMonth{background:linear-gradient(135deg,#e8cf8a,#a97c2f);color:#fff8e6;margin:0 -20px;padding:18px 10px 14px}
+body[data-theme="saudi"] .calGrid .day.mark{background:transparent;color:var(--deep);border:2.5px solid #c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.22)}
+/* sandy map, gold pin */
+body[data-theme="saudi"] .mapBox{background:linear-gradient(0deg,rgba(169,124,47,.14) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(169,124,47,.14) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(150deg,#f3e6c8,#ead9ae 55%,#e0c98f)}
+body[data-theme="saudi"] .mapBox .pin{filter:sepia(1) saturate(2.4) hue-rotate(-12deg) drop-shadow(0 10px 14px rgba(110,82,32,.45))}
+body[data-theme="saudi"] .mapBox .pin:after{content:"";position:absolute;left:50%;bottom:-8px;width:44px;height:44px;transform:translateX(-50%);border:2px solid rgba(201,162,39,.75);border-radius:50%;animation:pinRing 1.8s ease-out infinite}
+@keyframes pinRing{from{transform:translateX(-50%) scale(.35);opacity:1}to{transform:translateX(-50%) scale(1.25);opacity:0}}
+/* gold vertical line with dots */
+body[data-theme="saudi"] .altTl:before{background:repeating-linear-gradient(180deg,#c9a227 0 7px,transparent 7px 15px);width:3px}
+body[data-theme="saudi"] .altEv .dot{background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227);border-color:#fff8e6}
+body[data-theme="saudi"] #bottomNav{background:rgba(255,250,238,.92);border-color:rgba(201,162,39,.6)}
+body[data-theme="saudi"] .petal{opacity:.95}
+@media(prefers-reduced-motion:reduce){body[data-theme="saudi"] #hero img.bg,body[data-theme="saudi"] #gateBtn,body[data-theme="saudi"] .mapBox .pin,body[data-theme="saudi"] .mapBox .pin:after,.petal{animation:none!important}body[data-theme="saudi"] section{filter:none;transition:none}body[data-theme="saudi"] .door{transition-duration:.01s}}
 </style>
 </head>
 <body data-theme="ivory">
@@ -286,6 +329,7 @@ body.hasNav footer{padding-bottom:120px}
     <h1><span id="doorGroom"></span> <span style="color:#d9bc6a">&amp;</span> <span id="doorBride"></span></h1>
     <div class="date" id="doorDate"></div>
     <button id="doorSeal" aria-label="فتح الدعوة"></button>
+    <button id="gateBtn" type="button">اضغط لفتح البوابة ✦</button>
     <div class="doorHint">اضغط الختم لفتح الدعوة</div>
   </div>
 </div>
@@ -488,16 +532,16 @@ var D=loadData()||{groom:'العريس',bride:'العروس',theme:'ivory',occas
   date:'',time:'',hall:'',city:'',map:'',program:[],photos:[],videos:[],music:'',musicChoice:'none',
   coverPhoto:'',story:'',family:'',notes:'',rsvpPhone:'',rsvpEnabled:true,rsvpMax:10,coverType:'envelope',contactWhats:'',clientEmail:'',rsvpDeadline:''};
 document.body.dataset.theme=D.theme||'ivory';
-var THEME_ORN={ivory:'✦ ❧ ✦',burgundy:'♥ ❀ ♥',olive:'❦ ✦ ❦',jirtig:'☾ ✦ ☾',henna:'✿ ◉ ✿',casual:'—',garden:'❀ ✿ ❀',egyptian:'✶ ◆ ✶',sudanese:'▲ ◆ ▲'};
+var THEME_ORN={ivory:'✦ ❧ ✦',burgundy:'♥ ❀ ♥',olive:'❦ ✦ ❦',jirtig:'☾ ✦ ☾',henna:'✿ ◉ ✿',casual:'—',garden:'❀ ✿ ❀',egyptian:'✶ ◆ ✶',sudanese:'▲ ◆ ▲',saudi:'✦ ❧ ✦'};
 document.querySelectorAll('.orn').forEach(function(o){o.textContent=THEME_ORN[D.theme]||THEME_ORN.ivory;});
-var THEME_PETAL={ivory:'#ecd9ae',burgundy:'#f3b8c4',olive:'#c9d69a',jirtig:'#e0a32e',henna:'#d98aa5',casual:'#e7e0d2',garden:'#f6c6d4',egyptian:'#f2c94c',sudanese:'#e8a34c'};
+var THEME_PETAL={ivory:'#ecd9ae',burgundy:'#f3b8c4',olive:'#c9d69a',jirtig:'#e0a32e',henna:'#d98aa5',casual:'#e7e0d2',garden:'#f6c6d4',egyptian:'#f2c94c',sudanese:'#e8a34c',saudi:'#f6ead0'};
 if(D.assets){
   if(D.assets.hall)$('hallImg').src=D.assets.hall;
   if(D.assets.bouquet){$('bouquetImg').src=D.assets.bouquet;$('coverRoses').src=D.assets.bouquet;}
   if(D.assets.couple&&!D.coverPhoto)$('heroImg').src=D.assets.couple;
 }
 var THEME_IMG={jirtig:'assets/jirtig.jpg',henna:'assets/henna.jpg',casual:'assets/casual.jpg',
- garden:'assets/garden.jpg',egyptian:'assets/egyptian.jpg',sudanese:'assets/sudanese.jpg'};
+ garden:'assets/garden.jpg',egyptian:'assets/egyptian.jpg',sudanese:'assets/sudanese.jpg',saudi:'assets/saudi-hall.jpg'};
 var themeImg=(D.assets&&D.assets.themeImg)||D.themeImg||THEME_IMG[D.theme]||'';
 if(themeImg){$('coverRoses').src=themeImg;if(!D.coverPhoto)$('heroImg').src=themeImg;}
 if(D.coverPhoto)$('heroImg').src=D.coverPhoto;
@@ -534,7 +578,8 @@ if(coverType==='giftbox'){
   $('envelope').classList.add('hidden');$('giftBox').classList.remove('hidden');
   $('tapHintText').textContent='اضغط صندوق الهدية لفتح الدعوة';
 }
-if(coverType==='doors'){
+if(D.theme==='saudi'){if(D.assets&&D.assets.saudiGate)document.documentElement.style.setProperty('--saudiGate','url('+D.assets.saudiGate+')');if(D.assets&&D.assets.saudiHall){document.documentElement.style.setProperty('--saudiHall','url('+D.assets.saudiHall+')');$('heroImg').src=D.assets.saudiHall;$('hallImg').src=D.assets.saudiHall;$('closingImg').src=D.assets.saudiHall;}else{$('hallImg').src='assets/saudi-hall.jpg';$('closingImg').src='assets/saudi-hall.jpg';if(!D.coverPhoto)$('heroImg').src='assets/saudi-hall.jpg';}}
+if(coverType==='doors'||D.theme==='saudi'){
   $('cover').classList.add('hidden');$('doors').classList.remove('hidden');
 }
 $('doorOccasion').textContent=occasion;
@@ -702,6 +747,7 @@ function openCover(){
 }
 $('seal').addEventListener('click',openCover);
 $('doorSeal').addEventListener('click',openCover);
+$('gateBtn').addEventListener('click',openCover);
 $('giftBox').addEventListener('click',openCover);
 $('rsvpBtn').addEventListener('click',function(){
   if(D.rsvpDeadline&&Date.now()>new Date(D.rsvpDeadline+'T23:59:59').getTime()){

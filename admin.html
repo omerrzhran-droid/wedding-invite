@@ -86,6 +86,7 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
 .mini[data-theme="garden"]{background:linear-gradient(180deg,#fffefa,#dcecc9)}.mini[data-theme="garden"] .mEnv{background:#fffefa;border:2px solid #bcd6a8;border-radius:24px}.mini[data-theme="garden"] .mSeal{background:radial-gradient(circle at 35% 30%,#ffd9e4,#e7a6b7)}.mini[data-theme="garden"] .mCount i{border-color:#bcd6a8;border-radius:50%;background:#fff}
 .mini[data-theme="egyptian"]{background:repeating-linear-gradient(90deg,#1f3a93 0 30px,#c0392b 30px 42px,#d4a017 42px 54px,#fdf6e3 54px 84px)}.mini[data-theme="egyptian"] .mEnv{background:#1f3a93;border:3px solid #d4a017;border-radius:5px}.mini[data-theme="egyptian"] .mSeal{background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4a017);color:#5e2608}.mini[data-theme="egyptian"] .mNames{color:#fdf6e3;background:rgba(21,42,110,.75);padding:1px 10px;border-radius:6px}.mini[data-theme="egyptian"] .mCount i{border-color:#d4a017;border-radius:3px;background:#1f3a93}
 .mini[data-theme="sudanese"]{background:linear-gradient(180deg,#fdf3e7,#f0cda0)}.mini[data-theme="sudanese"] .mEnv{background:#f7e3c2;border:3px solid #c05621;border-radius:4px}.mini[data-theme="sudanese"] .mSeal{background:radial-gradient(circle at 35% 30%,#f6c97b,#b34a1e)}.mini[data-theme="sudanese"] .mCount i{border-color:#c05621;border-radius:2px;background:#7a3b12}
+.mini[data-theme="saudi"]{background:url("assets/saudi-gate.jpg") center/cover}.mini[data-theme="saudi"] .mEnv{background:rgba(255,251,240,.88);border:2px solid #c9a227;border-radius:16px}.mini[data-theme="saudi"] .mSeal{background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227)}.mini[data-theme="saudi"] .mCount i{border-color:#c9a227;border-radius:6px;background:rgba(255,251,240,.9)}
 .tpl .desc{font-size:.78rem;color:#8a7a4a;padding:0 8px 10px;line-height:1.6}
 
 /* wizard */
@@ -388,10 +389,11 @@ var TEMPLATES=[
  {id:'casual-modern',name:'الكاجول العصري',cat:'عصري وحدائق',theme:'casual',occasion:'دعوة زفاف',img:'assets/casual.jpg',sw:'linear-gradient(90deg,#c9b896,#2b2926)'},
  {id:'garden-wedding',name:'أعراس الحدائق',cat:'عصري وحدائق',theme:'garden',occasion:'دعوة زفاف',img:'assets/garden.jpg',sw:'linear-gradient(90deg,#e7a6b7,#5d8a4e)'},
  {id:'egyptian-shaabi',name:'الفرح المصري الشعبي',cat:'أفراح شعبية',theme:'egyptian',occasion:'دعوة فرح',img:'assets/egyptian.jpg',sw:'linear-gradient(90deg,#c0392b,#1f3a93)'},
+ {id:'saudi-hall',name:'القاعة السعودية',cat:'زفاف وخطوبة',theme:'saudi',occasion:'دعوة زفاف',img:'assets/saudi-hall.jpg',sw:'linear-gradient(90deg,#e8cf8a,#a97c2f)'},
  {id:'sudanese-shaabi',name:'الفرح السوداني الشعبي',cat:'أفراح شعبية',theme:'sudanese',occasion:'دعوة فرح',img:'assets/sudanese.jpg',sw:'linear-gradient(90deg,#d9a441,#c05621)'}
 ];
 
-var TPL_DESC={'rose-arch':'عاجي وذهبي فاخر بنقشة أرابيسك','royal-burgundy':'عنابي رومانسي بقلوب وعدّاد دائري','gold-seal':'عاجي ذهبي بختم ذهبي','olive-night':'زيتي ملكي بأوراق زيتون','jirtig-joy':'أحمر وذهب وخرز وهلال تراثي','toub-gold':'جرتق أحمر مذهّب','henna-gold':'ماندالا حنة وعنابي وأخضر','grad-success':'زيتي بأوراق زيتون','grad-gold':'عاجي ذهبي فاخر','special-evening':'عنابي رومانسي','grand-opening':'عاجي ذهبي فاخر','casual-modern':'أبيض وبيج نظيف بلا زخارف','garden-wedding':'أخضر باستيل وزهور ودوائر ناعمة','egyptian-shaabi':'أزرق ملكي ونجوم وأشرطة ملونة','sudanese-shaabi':'ترابي بمثلثات تراثية'};
+var TPL_DESC={'rose-arch':'عاجي وذهبي فاخر بنقشة أرابيسك','royal-burgundy':'عنابي رومانسي بقلوب وعدّاد دائري','gold-seal':'عاجي ذهبي بختم ذهبي','olive-night':'زيتي ملكي بأوراق زيتون','jirtig-joy':'أحمر وذهب وخرز وهلال تراثي','toub-gold':'جرتق أحمر مذهّب','henna-gold':'ماندالا حنة وعنابي وأخضر','grad-success':'زيتي بأوراق زيتون','grad-gold':'عاجي ذهبي فاخر','special-evening':'عنابي رومانسي','grand-opening':'عاجي ذهبي فاخر','casual-modern':'أبيض وبيج نظيف بلا زخارف','garden-wedding':'أخضر باستيل وزهور ودوائر ناعمة','egyptian-shaabi':'أزرق ملكي ونجوم وأشرطة ملونة','sudanese-shaabi':'ترابي بمثلثات تراثية','saudi-hall':'بوابة عاجية بزخارف ذهبية تنفتح على قاعة سعودية فاخرة'};
 var selectedTpl=TEMPLATES[0];
 var CATS=['الكل','زفاف وخطوبة','جرتق وحنة','عصري وحدائق','أفراح شعبية','تخرج','فعاليات'];
 var activeCat='الكل';
@@ -413,6 +415,7 @@ function renderTpls(){
   Array.prototype.forEach.call($('tplGrid').querySelectorAll('.tpl'),function(el){
     el.addEventListener('click',function(){
       selectedTpl=TEMPLATES.filter(function(t){return t.id===el.dataset.id;})[0];
+      if(selectedTpl.theme==='saudi'){coverType='doors';document.querySelectorAll('.coverCard').forEach(function(c){c.classList.toggle('sel',c.dataset.cover==='doors');});}
       renderTpls();updateSize();});});
 }
 /* section pills */
@@ -615,7 +618,9 @@ $('downloadBtn').addEventListener('click',async function(){
       hall:await fetchAsDataURL('assets/hall.jpg'),
       bouquet:await fetchAsDataURL('assets/bouquet.jpg'),
       couple:await fetchAsDataURL('assets/couple.jpg'),
-      themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg')};
+      themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
+      saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
+      saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):''};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});
@@ -732,7 +737,7 @@ var THEME_COLORS={ivory:['#fdfaf2','#b8912f','#556b2f'],burgundy:['#fdf6f4','#7b
  olive:['#f7f8ef','#6b7f3e','#45552a'],jirtig:['#8f1d16','#e0a32e','#ffe9bd'],
  henna:['#fdf4ec','#7b1e3a','#5c4a12'],casual:['#faf8f4','#2b2926','#22201d'],
  garden:['#f6faf1','#5d8a4e','#3d5c34'],egyptian:['#1f3a93','#d4a017','#fdf6e3'],
- sudanese:['#fdf3e7','#c05621','#7a3b12']};
+ saudi:['#f7efe0','#a97c2f','#6e5220'],sudanese:['#fdf3e7','#c05621','#7a3b12']};
 function drawCard(ctx,W,H,d,progress){
   var c=THEME_COLORS[d.theme]||THEME_COLORS.ivory;
   ctx.fillStyle=c[0];ctx.fillRect(0,0,W,H);
