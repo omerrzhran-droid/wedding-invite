@@ -116,15 +116,8 @@ footer .logo{justify-content:center}
 footer .links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 footer .links a{color:var(--mut);font-weight:700;transition:color .25s}
 footer .links a:hover{color:var(--pink)}
-.createWrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;text-align:right;margin-top:34px}
-@media(max-width:900px){.createWrap{grid-template-columns:1fr}}
 .frameBox{background:#fff;border:2px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 24px 54px rgba(210,110,140,.18)}
 .frameBox iframe{width:100%;height:980px;border:0;display:block}
-.previewCol{position:sticky;top:92px}
-.phone{width:min(320px,84vw);margin:0 auto;background:#241a1e;border-radius:46px;padding:12px;box-shadow:0 40px 90px rgba(160,70,100,.45)}
-.phone .screen{border-radius:36px;overflow:hidden;position:relative;background:#000;aspect-ratio:9/18.5}
-.phone iframe{width:100%;height:100%;border:0;display:block}
-.previewNote{text-align:center;color:var(--mut);line-height:1.9;margin-top:14px}
 #sellerSection .frameBox iframe{height:900px}
 .sellerBtn{background:none;border:none;color:var(--mut);font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:underline}
 .petal{position:fixed;top:-34px;z-index:0;pointer-events:none;border-radius:85% 0 85% 0;opacity:.8;animation:fall linear infinite}
@@ -162,8 +155,6 @@ section.blk .sub{margin:0 auto}
 .faq{margin-top:40px}
 .faq summary{gap:16px;text-align:right}
 .cta{margin-top:var(--sec-pad);padding:60px 28px}
-.createWrap{margin-top:40px;gap:26px}
-.previewCol{top:calc(var(--header-h) + 18px)}
 footer{max-width:calc(var(--container) + var(--gutter)*2);margin:0 auto;padding:56px var(--gutter) 64px}
 footer .links{row-gap:8px}
 @media(max-width:1023px){
@@ -190,8 +181,7 @@ footer .links{row-gap:8px}
  .priceCard{padding:38px 22px 32px;border-radius:32px}
  .frameBox iframe{height:860px}
  #sellerSection .frameBox iframe{height:820px}
- .previewCol{position:static}
-}
+ }
 @media(max-width:520px){
  .catCards,.grid{grid-template-columns:1fr}
  .catCard,.feat{max-width:440px;width:100%;margin:0 auto}
@@ -200,6 +190,19 @@ footer .links{row-gap:8px}
  .cta{padding:48px 20px;border-radius:32px}.cta h2{font-size:2.1rem}
  .faq details{padding-inline:18px}
 }
+
+/* ===== Professional icon system (inline SVG, no emoji) ===== */
+.svgic{width:1.18em;height:1.18em;vertical-align:-.24em;display:inline-block;flex:none}
+button .svgic,a .svgic,h2 .svgic,label .svgic{margin-inline-end:.35em}
+.feat .ic{color:#c2185b}
+.feat .ic .svgic{width:52px;height:52px;stroke-width:1.55}
+#bottomNav .ic .svgic{width:23px;height:23px;vertical-align:middle}
+.pin .svgic{width:30px;height:30px;color:#c2185b;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.gbBow .svgic{width:44px;height:44px;color:var(--accent,#c9a227)}
+:focus-visible{outline:3px solid rgba(233,30,99,.45);outline-offset:2px}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
@@ -217,7 +220,7 @@ footer .links{row-gap:8px}
     <a class="btn" href="create.html">ابدأ دعوتك الآن</a>
     <a class="btn ghost" href="invite.html">شاهد مثال حي ←</a>
   </div>
-  <div><a class="videoLink" href="#how">▶ شاهد كيف تصنع دعوتك (دقيقة)</a></div>
+  <div><a class="videoLink" href="#how"><svg class="svgic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg> شاهد كيف تصنع دعوتك (دقيقة)</a></div>
   <p class="priceLine">سعر واحد شامل كل شيء — <a href="#price" style="color:inherit;text-decoration:underline">شوف التفاصيل</a></p>
 </div>
 
@@ -247,15 +250,15 @@ footer .links{row-gap:8px}
   <h2 class="reveal">كل اللي تحتاجه في <span class="gradText">دعوة وحدة</span></h2>
   <p class="sub reveal">مصممة للجوال، وتفتح في ثوانٍ بدون أي تطبيق.</p>
   <div class="grid">
-    <div class="feat reveal"><div class="ic">🏛️</div><h3>بوابة تنفتح</h3><p>ضيفك يضغط الختم ويدخل أجواء مناسبتكم: ظرف أو صندوق هدية أو بابان مخمليان.</p></div>
-    <div class="feat reveal d1"><div class="ic">🎵</div><h3>موسيقى</h3><p>لحن يشتغل مع فتح الدعوة، ومعرض صور وفيديو وقصة حبكما.</p></div>
-    <div class="feat reveal d2"><div class="ic">✅</div><h3>تأكيد الحضور</h3><p>تعرف مين جاي وكم عدد المرافقين، ويصلك التأكيد واتساب.</p></div>
-    <div class="feat reveal"><div class="ic">💌</div><h3>دفتر التهاني</h3><p>ضيوفك يكتبون لكم أجمل الكلمات داخل الدعوة.</p></div>
-    <div class="feat reveal d1"><div class="ic">📍</div><h3>الموقع</h3><p>زر مباشر لخرائط جوجل للقاعة وبرنامج الحفل خطوة بخطوة.</p></div>
-    <div class="feat reveal d2"><div class="ic">🗓️</div><h3>تقويم وعدّاد</h3><p>عدّ تنازلي حي وبطاقة تقويم وإضافة الموعد لتقويم الضيف.</p></div>
-    <div class="feat reveal"><div class="ic">🔒</div><h3>خصوصيتكم</h3><p>ما نطلب ولا نحفظ أي صور شخصية عندنا، بياناتك عندك.</p></div>
-    <div class="feat reveal d1"><div class="ic">👥</div><h3>رجال ونساء</h3><p>قالب خاص لحفل الرجال وقالب لحفل النساء بصيغة مناسبة.</p></div>
-    <div class="feat reveal d2"><div class="ic">📊</div><h3>لوحة تحكم</h3><p>كل الردود والتهاني في مكان واحد، وبطاقة وفيديو للمشاركة.</p></div>
+    <div class="feat reveal"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M2.5 21h19"/><path d="M12 3.5V21"/><circle cx="9.6" cy="13" r=".6" fill="currentColor"/><circle cx="14.4" cy="13" r=".6" fill="currentColor"/></svg></div><h3>بوابة تنفتح</h3><p>ضيفك يضغط الختم ويدخل أجواء مناسبتكم: ظرف أو صندوق هدية أو بابان مخمليان.</p></div>
+    <div class="feat reveal d1"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></div><h3>موسيقى</h3><p>لحن يشتغل مع فتح الدعوة، ومعرض صور وفيديو وقصة حبكما.</p></div>
+    <div class="feat reveal d2"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></div><h3>تأكيد الحضور</h3><p>تعرف مين جاي وكم عدد المرافقين، ويصلك التأكيد واتساب.</p></div>
+    <div class="feat reveal"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div><h3>دفتر التهاني</h3><p>ضيوفك يكتبون لكم أجمل الكلمات داخل الدعوة.</p></div>
+    <div class="feat reveal d1"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg></div><h3>الموقع</h3><p>زر مباشر لخرائط جوجل للقاعة وبرنامج الحفل خطوة بخطوة.</p></div>
+    <div class="feat reveal d2"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.2"/></svg></div><h3>تقويم وعدّاد</h3><p>عدّ تنازلي حي وبطاقة تقويم وإضافة الموعد لتقويم الضيف.</p></div>
+    <div class="feat reveal"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4"/></svg></div><h3>خصوصيتكم</h3><p>ما نطلب ولا نحفظ أي صور شخصية عندنا، بياناتك عندك.</p></div>
+    <div class="feat reveal d1"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.6.7 2.5 2.2 2.8 4.7"/></svg></div><h3>رجال ونساء</h3><p>قالب خاص لحفل الرجال وقالب لحفل النساء بصيغة مناسبة.</p></div>
+    <div class="feat reveal d2"><div class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-4M12.5 16V8.5M16.5 16v-6.5"/></svg></div><h3>لوحة تحكم</h3><p>كل الردود والتهاني في مكان واحد، وبطاقة وفيديو للمشاركة.</p></div>
   </div>
 </section>
 
@@ -308,879 +311,6 @@ footer .links{row-gap:8px}
   </div>
 </section>
 
-<section class="blk" id="create">
-  <div class="dots">● ● ● ● ● ● ● ●</div>
-  <h2>أنشئ دعوتك هنا</h2>
-  <p class="sub">كل شيء في صفحة واحدة: اختر القالب والغلاف، املأ بياناتكما خطوة بخطوة، وشاهد المعاينة الحية تتحدث فورياً بجانب النموذج. الإنشاء يفتح برابط العميل الخاص وكلمة سره (تعمل مرتين).</p>
-  <div class="createWrap">
-    <div class="frameBox"><iframe id="adminFrame" title="إنشاء الدعوة" srcdoc="&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
-&lt;title&gt;دعوة السعد — إنشاء الدعوة&lt;/title&gt;
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cairo:wght@400;600;800&amp;family=Tajawal:wght@400;500;700;800&amp;family=Cinzel:wght@700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
-&lt;style&gt;
-*{box-sizing:border-box}
-body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:#fdfaf2;color:#2e2a1c;padding-bottom:96px}
-h1,h2{font-family:Amiri,Cairo,serif}
-.hidden{display:none!important}
-header{background:linear-gradient(rgba(40,36,16,.55),rgba(40,36,16,.55)),url(&#x27;assets/rings.jpg&#x27;) center/cover;color:#fff;padding:30px 20px;text-align:center}
-main{max-width:900px;margin:0 auto;padding:18px}
-.panel{background:#fffdf6;border:2px solid #ecdfb8;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(90,82,40,.1);margin-bottom:18px}
-label{display:block;font-weight:700;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:2px solid #e3d3a3;border-radius:12px;font-size:1rem;font-family:inherit;background:#fff}
-textarea{min-height:86px;line-height:1.9}
-button{background:linear-gradient(135deg,#d9bc6a,#b8912f);color:#2e2a12;border:none;padding:12px 22px;border-radius:999px;font-size:1rem;font-weight:800;cursor:pointer;margin:8px 4px;font-family:inherit}
-button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
-.note{line-height:1.9;color:#6b5d33;font-size:.95rem}
-.warn{color:#b26a00;font-weight:700}.ok{color:#1b7a43;font-weight:700}
-.mono{direction:ltr;text-align:left;word-break:break-all;background:#faf3dd;border-radius:10px;padding:10px 12px;font-size:.85rem;margin:8px 0}
-.heroImg{width:130px;height:130px;object-fit:cover;border-radius:50%;border:4px solid rgba(217,188,106,.8)}
-#usesBanner{background:#faf3dd;border:2px solid #e3d3a3;border-radius:14px;padding:14px;line-height:1.9}
-/* sticky top bar */
-#topBar{position:sticky;top:0;z-index:50;background:rgba(255,253,246,.96);backdrop-filter:blur(6px);border-bottom:2px solid #ecdfb8;padding:10px 14px;display:flex;align-items:center;gap:10px}
-#topBar .ttl{font-family:Amiri,serif;font-size:1.25rem;font-weight:700;color:#556b2f;flex:1}
-#previewBtn{background:linear-gradient(135deg,#7b1e2b,#a52a3c);color:#fff;margin:0}
-.pills{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;background:#fff;border:2px solid #e3d3a3;color:#8a6d1f;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:.92rem}
-.pill.on{background:#7b1e2b;border-color:#7b1e2b;color:#fff}
-.secHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.secNum{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#d9bc6a,#b8912f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex:0 0 auto}
-.secHead h2{margin:0;font-size:1.5rem}
-/* templates */
-.tplGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
-.tpl{position:relative;border:3px solid #ecdfb8;border-radius:16px;overflow:hidden;cursor:pointer;background:#fff;text-align:center;transition:transform .2s}
-.tpl:hover{transform:translateY(-3px)}
-.tpl img{width:100%;height:120px;object-fit:cover;display:block}
-.tpl .nm{padding:10px 6px;font-weight:800;font-family:Amiri,serif;font-size:1.05rem}
-.tpl .sw{height:8px}
-.tpl.sel{border-color:#7b1e2b;box-shadow:0 10px 26px rgba(123,30,43,.3)}
-.tpl .check{position:absolute;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;background:#7b1e2b;color:#fff;display:none;align-items:center;justify-content:center;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.tpl.sel .check{display:flex}
-/* program rows */
-.progRow{display:flex;gap:8px;margin-top:8px}
-.progRow input.t{flex:0 0 130px}.progRow input.x{flex:1}
-.progRow button{flex:0 0 auto;margin:0;padding:10px 14px;background:#fff;color:#b3231b;border:2px solid #e5b4b4}
-/* music cards */
-.musGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
-.musCard{border:3px solid #ecdfb8;border-radius:16px;padding:16px 12px;background:#fff;cursor:pointer;text-align:center}
-.musCard.sel{border-color:#7b1e2b;box-shadow:0 10px 24px rgba(123,30,43,.22)}
-.musCard .ic{font-size:1.9rem;color:#b8912f}
-.musCard b{display:block;margin:6px 0 2px}
-.musCard small{color:#8a7a4a}
-.musCard button{padding:7px 16px;font-size:.88rem}
-.thumbs{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
-.thumb{width:130px;text-align:center}
-.thumb img{width:130px;height:100px;object-fit:cover;border-radius:12px}
-.thumb input{padding:7px;font-size:.85rem;margin-top:5px}
-.aiBox{background:linear-gradient(135deg,#faf3dd,#f3e8c8);border:2px solid #e3d3a3;border-radius:18px;padding:16px}
-.aiGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.aiGrid{grid-template-columns:1fr}}
-.aiCard{background:#fff;border-radius:14px;padding:12px;line-height:1.9;white-space:pre-wrap}
-.switchRow{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:800}
-.switchRow input{width:24px;height:24px;accent-color:#7b1e2b}
-/* sticky bottom bar */
-#bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,253,246,.97);border-top:2px solid #ecdfb8;padding:12px 14px;display:flex;gap:10px;justify-content:center}
-#bottomBar button{margin:0;flex:1;max-width:420px;padding:15px;font-size:1.08rem}
-#downloadBtn{background:linear-gradient(135deg,#7b1e2b,#a52a3c);color:#fff}
-
-/* mini theme previews */
-.mini{height:118px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.mini .mEnv{width:74%;height:56px;position:relative;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.mini .mSeal{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-size:.62rem;font-weight:700;color:#fff8e1;z-index:2}
-.mini .mNames{font-size:.72rem;font-weight:800}
-.mini .mCount{display:flex;gap:4px}.mini .mCount i{width:20px;height:20px;display:block;border:2px solid}
-.mini[data-theme=&quot;ivory&quot;]{background:linear-gradient(180deg,#fffdf4,#efe0ba)}.mini[data-theme=&quot;ivory&quot;] .mEnv{background:#fffef9;border:2px solid #d9bc6a}.mini[data-theme=&quot;ivory&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227)}.mini[data-theme=&quot;ivory&quot;] .mCount i{border-color:#d9bc6a;border-radius:6px;background:#fffdf6}
-.mini[data-theme=&quot;burgundy&quot;]{background:linear-gradient(180deg,#fffafa,#eed0d6);border-radius:0}.mini[data-theme=&quot;burgundy&quot;] .mEnv{background:#fffafa;border:2px solid #c46a7a;border-radius:18px}.mini[data-theme=&quot;burgundy&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#e79aa8,#8e2434)}.mini[data-theme=&quot;burgundy&quot;] .mCount i{border-color:#c46a7a;border-radius:50%;background:#fff}
-.mini[data-theme=&quot;olive&quot;]{background:linear-gradient(180deg,#fefff6,#dbe5bd)}.mini[data-theme=&quot;olive&quot;] .mEnv{background:#fefff8;border:3px double #a9bd7a}.mini[data-theme=&quot;olive&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#d7e6ae,#77894a)}.mini[data-theme=&quot;olive&quot;] .mCount i{border-color:#a9bd7a;border-radius:6px;background:#fff}
-.mini[data-theme=&quot;jirtig&quot;]{background:linear-gradient(180deg,#8f1d16,#4d0805)}.mini[data-theme=&quot;jirtig&quot;] .mEnv{background:#a51f16;border:3px solid #e0a32e;border-radius:6px}.mini[data-theme=&quot;jirtig&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a32e);color:#5e2608}.mini[data-theme=&quot;jirtig&quot;] .mNames{color:#ffe9bd}.mini[data-theme=&quot;jirtig&quot;] .mCount i{border-color:#e0a32e;border-radius:3px;background:#8f1d16}
-.mini[data-theme=&quot;henna&quot;]{background:radial-gradient(circle at 50% 40%,#fdf4ec,#eccdaf)}.mini[data-theme=&quot;henna&quot;] .mEnv{background:#fffaf2;border:2px dashed #7b1e3a;border-radius:16px}.mini[data-theme=&quot;henna&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#f2d492,#c99a3c)}.mini[data-theme=&quot;henna&quot;] .mCount i{border-color:#7b1e3a;border-style:dashed;border-radius:50%;background:#fff}
-.mini[data-theme=&quot;casual&quot;]{background:#faf8f4}.mini[data-theme=&quot;casual&quot;] .mEnv{background:#fff;border:1px solid #d8d0bd;border-radius:2px}.mini[data-theme=&quot;casual&quot;] .mSeal{background:#22201d}.mini[data-theme=&quot;casual&quot;] .mCount i{border-color:#c9b896;border-radius:1px;background:#fff}
-.mini[data-theme=&quot;garden&quot;]{background:linear-gradient(180deg,#fffefa,#dcecc9)}.mini[data-theme=&quot;garden&quot;] .mEnv{background:#fffefa;border:2px solid #bcd6a8;border-radius:24px}.mini[data-theme=&quot;garden&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffd9e4,#e7a6b7)}.mini[data-theme=&quot;garden&quot;] .mCount i{border-color:#bcd6a8;border-radius:50%;background:#fff}
-.mini[data-theme=&quot;egyptian&quot;]{background:repeating-linear-gradient(90deg,#1f3a93 0 30px,#c0392b 30px 42px,#d4a017 42px 54px,#fdf6e3 54px 84px)}.mini[data-theme=&quot;egyptian&quot;] .mEnv{background:#1f3a93;border:3px solid #d4a017;border-radius:5px}.mini[data-theme=&quot;egyptian&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4a017);color:#5e2608}.mini[data-theme=&quot;egyptian&quot;] .mNames{color:#fdf6e3;background:rgba(21,42,110,.75);padding:1px 10px;border-radius:6px}.mini[data-theme=&quot;egyptian&quot;] .mCount i{border-color:#d4a017;border-radius:3px;background:#1f3a93}
-.mini[data-theme=&quot;sudanese&quot;]{background:linear-gradient(180deg,#fdf3e7,#f0cda0)}.mini[data-theme=&quot;sudanese&quot;] .mEnv{background:#f7e3c2;border:3px solid #c05621;border-radius:4px}.mini[data-theme=&quot;sudanese&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#f6c97b,#b34a1e)}.mini[data-theme=&quot;sudanese&quot;] .mCount i{border-color:#c05621;border-radius:2px;background:#7a3b12}
-.mini[data-theme=&quot;saudi&quot;]{background:url(&quot;assets/saudi-gate.jpg&quot;) center/cover}.mini[data-theme=&quot;saudi&quot;] .mEnv{background:rgba(255,251,240,.88);border:2px solid #c9a227;border-radius:16px}.mini[data-theme=&quot;saudi&quot;] .mSeal{background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227)}.mini[data-theme=&quot;saudi&quot;] .mCount i{border-color:#c9a227;border-radius:6px;background:rgba(255,251,240,.9)}
-.tpl .desc{font-size:.78rem;color:#8a7a4a;padding:0 8px 10px;line-height:1.6}
-
-/* wizard */
-#progressWrap{background:#f3e8c8;border-radius:999px;height:14px;overflow:hidden;margin:10px 0 4px}
-#progressBar{height:100%;width:14%;background:linear-gradient(90deg,#d9bc6a,#7b1e2b);border-radius:999px;transition:width .5s}
-#stepLabel{font-weight:800;color:#7b1e2b}
-#wizardNav{display:flex;gap:10px;justify-content:space-between;margin:4px 0 18px}
-#wizardNav button{flex:1;padding:15px}
-#wizardNav button:disabled{opacity:.45;cursor:default}
-.coverGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
-.coverCard{border:3px solid #ecdfb8;border-radius:16px;padding:18px 10px;background:#fff;cursor:pointer;text-align:center}
-.coverCard.sel{border-color:#7b1e2b;box-shadow:0 10px 24px rgba(123,30,43,.22)}
-.coverCard .ic{font-size:2.6rem}
-.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:14px 0}
-.stat{background:#fff;border:2px solid #ecdfb8;border-radius:16px;padding:16px;text-align:center}
-.stat b{display:block;font-size:2rem;color:#7b1e2b}
-.replyRow{border-bottom:1px dashed #e3d3a3;padding:10px 2px;line-height:1.8}
-.tabs{display:flex;gap:8px;margin-top:14px}
-#cardCanvas{max-width:100%;border-radius:16px;border:2px solid #ecdfb8;margin-top:12px}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;header&gt;&lt;h1&gt;دعوة السعد — إنشاء الدعوة&lt;/h1&gt;&lt;p&gt;اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.&lt;/p&gt;&lt;/header&gt;
-&lt;main&gt;
-&lt;section class=&quot;panel&quot; id=&quot;adminGate&quot; style=&quot;text-align:center&quot;&gt;
-  &lt;img class=&quot;heroImg&quot; src=&quot;assets/bouquet.jpg&quot; alt=&quot;باقة ورد&quot;&gt;
-  &lt;h2 id=&quot;gateTitle&quot;&gt;أدمن دعوة الزواج&lt;/h2&gt;
-  &lt;p class=&quot;note&quot; id=&quot;gateText&quot;&gt;&lt;/p&gt;
-  &lt;div id=&quot;loginBox&quot; class=&quot;hidden&quot;&gt;
-    &lt;label&gt;كلمة سر الأدمن&lt;/label&gt;
-    &lt;input id=&quot;loginPass&quot; type=&quot;password&quot; autocomplete=&quot;current-password&quot; placeholder=&quot;كلمة السر الاستلمتها من البائع&quot;&gt;
-    &lt;button id=&quot;loginBtn&quot; style=&quot;width:100%&quot;&gt;فتح الأدمن 🔓&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;p id=&quot;gateStatus&quot;&gt;&lt;/p&gt;
-&lt;/section&gt;
-
-&lt;div id=&quot;adminMain&quot; class=&quot;hidden&quot;&gt;
-&lt;div id=&quot;topBar&quot;&gt;&lt;span class=&quot;ttl&quot;&gt;دعوتك الفاخرة 💌&lt;/span&gt;&lt;button id=&quot;previewBtn&quot;&gt;👁 معاينة حية&lt;/button&gt;&lt;/div&gt;
-&lt;p id=&quot;usesBanner&quot;&gt;&lt;/p&gt;
-&lt;nav class=&quot;pills&quot; id=&quot;secPills&quot;&gt;&lt;/nav&gt;
-&lt;div id=&quot;progressWrap&quot;&gt;&lt;div id=&quot;progressBar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;p id=&quot;stepLabel&quot;&gt;&lt;/p&gt;
-
-&lt;section class=&quot;panel&quot; id=&quot;sec1&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;١&lt;/span&gt;&lt;h2&gt;استايل الدعوة&lt;/h2&gt;&lt;/div&gt;
-  &lt;div class=&quot;pills&quot; id=&quot;catPills&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;tplGrid&quot; id=&quot;tplGrid&quot;&gt;&lt;/div&gt;
-  &lt;label&gt;غلاف الدعوة&lt;/label&gt;
-  &lt;div class=&quot;coverGrid&quot; id=&quot;coverGrid&quot;&gt;
-    &lt;div class=&quot;coverCard sel&quot; data-cover=&quot;envelope&quot;&gt;&lt;div class=&quot;ic&quot;&gt;✉️&lt;/div&gt;&lt;b&gt;ظرف بختم&lt;/b&gt;&lt;br&gt;&lt;small&gt;يضغط الضيف الختم الذهبي فينفتح الظرف&lt;/small&gt;&lt;/div&gt;
-    &lt;div class=&quot;coverCard&quot; data-cover=&quot;giftbox&quot;&gt;&lt;div class=&quot;ic&quot;&gt;🎁&lt;/div&gt;&lt;b&gt;صندوق هدية&lt;/b&gt;&lt;br&gt;&lt;small&gt;صندوق ثلاثي الأبعاد يفتح بحركة وتوهج&lt;/small&gt;&lt;/div&gt;
-    &lt;div class=&quot;coverCard&quot; data-cover=&quot;doors&quot;&gt;&lt;div class=&quot;ic&quot;&gt;🚪&lt;/div&gt;&lt;b&gt;بابان مخمليان&lt;/b&gt;&lt;br&gt;&lt;small&gt;بابان عنابيان بإطار ذهبي مقوّس وختم نابض ينفتحان على الدعوة&lt;/small&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;p class=&quot;note&quot;&gt;كل استايل ثيم كامل مختلف: ألوانه ونقوشه وغلاف ظرفه وختمه وبطاقاته وعدّاده وخطه، ويظهر في المعاينة والدعوة النهائية كما في المعاينة المصغرة.&lt;/p&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot; id=&quot;sec2&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;٢&lt;/span&gt;&lt;h2&gt;بيانات العروسين والأهل&lt;/h2&gt;&lt;/div&gt;
-  &lt;label&gt;اسم العريس&lt;/label&gt;&lt;input id=&quot;groom&quot; placeholder=&quot;مثال: محمد أحمد&quot;&gt;
-  &lt;label&gt;اسم العروس&lt;/label&gt;&lt;input id=&quot;bride&quot; placeholder=&quot;مثال: فاطمة علي&quot;&gt;
-  &lt;label&gt;أحرف الختم بالإنجليزية (تظهر على ختم الظرف الذهبي)&lt;/label&gt;
-  &lt;div style=&quot;display:flex;gap:10px&quot;&gt;
-    &lt;input id=&quot;sealGroom&quot; maxlength=&quot;2&quot; dir=&quot;ltr&quot; style=&quot;text-align:center&quot; placeholder=&quot;حرف العريس — مثال O&quot;&gt;
-    &lt;input id=&quot;sealBride&quot; maxlength=&quot;2&quot; dir=&quot;ltr&quot; style=&quot;text-align:center&quot; placeholder=&quot;حرف العروس — مثال D&quot;&gt;
-  &lt;/div&gt;
-  &lt;p class=&quot;note&quot;&gt;إن كان الاسمان بالإنجليزية تُشتق الأحرف تلقائياً؛ وإن كانا بالعربية اكتب الحرفين هنا (الافتراضي A ✦ B).&lt;/p&gt;
-  &lt;label&gt;أسماء الأهل والداعين (كل سطر اسم)&lt;/label&gt;
-  &lt;textarea id=&quot;family&quot; placeholder=&quot;آل أحمد وآل علي يتشرفون بدعوتكم&quot;&gt;&lt;/textarea&gt;
-  &lt;label&gt;قصة الحب / محطات (اختياري)&lt;/label&gt;
-  &lt;textarea id=&quot;story&quot; placeholder=&quot;اكتب قصتكما باختصار...&quot;&gt;&lt;/textarea&gt;
-  &lt;label&gt;ملاحظات للضيوف (لباس / أطفال / غيره)&lt;/label&gt;
-  &lt;textarea id=&quot;notes&quot; placeholder=&quot;مثال: نرجو عدم اصطحاب الأطفال، واللباس رسمي&quot;&gt;&lt;/textarea&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot; id=&quot;sec3&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;٣&lt;/span&gt;&lt;h2&gt;التاريخ والمكان والصورة&lt;/h2&gt;&lt;/div&gt;
-  &lt;label&gt;تاريخ الاحتفال&lt;/label&gt;&lt;input id=&quot;date&quot; type=&quot;date&quot;&gt;
-  &lt;label&gt;وقت الحفل&lt;/label&gt;&lt;input id=&quot;time&quot; type=&quot;time&quot;&gt;
-  &lt;label&gt;اسم القاعة / المكان&lt;/label&gt;&lt;input id=&quot;hall&quot; placeholder=&quot;مثال: قاعة النيل للاحتفالات&quot;&gt;
-  &lt;label&gt;المدينة / العنوان&lt;/label&gt;&lt;input id=&quot;city&quot; placeholder=&quot;مثال: أم درمان — شارع النيل&quot;&gt;
-  &lt;label&gt;رابط موقع القاعة (خرائط جوجل) — اختياري&lt;/label&gt;&lt;input id=&quot;map&quot; placeholder=&quot;الصق رابط الموقع، أو اتركه وسيُبحث باسم القاعة&quot;&gt;
-  &lt;label&gt;صورة الغلاف الرئيسية (صورة العروسين)&lt;/label&gt;
-  &lt;input id=&quot;coverFile&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;
-  &lt;p class=&quot;note&quot;&gt;إن لم ترفع صورة ستظهر صورة عروسين فاخرة جاهزة. الصورة الطولية أجمل للغلاف.&lt;/p&gt;
-  &lt;label&gt;صور إضافية للمعرض&lt;/label&gt;
-  &lt;input id=&quot;photoFiles&quot; type=&quot;file&quot; accept=&quot;image/*&quot; multiple&gt;
-  &lt;div class=&quot;thumbs&quot; id=&quot;thumbs&quot;&gt;&lt;/div&gt;
-  &lt;label&gt;فيديو (رفع ملف)&lt;/label&gt;
-  &lt;input id=&quot;videoFile&quot; type=&quot;file&quot; accept=&quot;video/*&quot;&gt;
-  &lt;label&gt;أو رابط فيديو مباشر&lt;/label&gt;
-  &lt;input id=&quot;videoLink&quot; placeholder=&quot;رابط MP4 مباشر&quot;&gt;
-  &lt;p class=&quot;note&quot; id=&quot;sizeNote&quot;&gt;&lt;/p&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot; id=&quot;sec4&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;٤&lt;/span&gt;&lt;h2&gt;رسالة الترحيب&lt;/h2&gt;&lt;/div&gt;
-  &lt;label&gt;آية / عبارة ترحيبية&lt;/label&gt;
-  &lt;textarea id=&quot;verse&quot;&gt;وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً&lt;/textarea&gt;
-  &lt;label&gt;رسالة الترحيب بالضيوف&lt;/label&gt;
-  &lt;textarea id=&quot;welcome&quot;&gt;بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.&lt;/textarea&gt;
-  &lt;div class=&quot;aiBox&quot; style=&quot;margin-top:16px&quot;&gt;
-    &lt;h2 style=&quot;margin-top:0;font-size:1.3rem&quot;&gt;✨ حسّن نصوص الدعوة بالذكاء الاصطناعي&lt;/h2&gt;
-    &lt;p class=&quot;note&quot;&gt;يصيغ العبارة والترحيب والقصة والملاحظات بصياغة أفخم مع الحفاظ على كلامك، ويعرض قبل/بعد للقبول أو التراجع.&lt;/p&gt;
-    &lt;button id=&quot;aiBtn&quot;&gt;✨ حسّن نصوصي&lt;/button&gt;
-    &lt;div id=&quot;aiResult&quot; class=&quot;hidden&quot;&gt;
-      &lt;div class=&quot;aiGrid&quot;&gt;
-        &lt;div&gt;&lt;b&gt;قبل&lt;/b&gt;&lt;div class=&quot;aiCard&quot; id=&quot;aiBefore&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div&gt;&lt;b&gt;بعد التحسين&lt;/b&gt;&lt;div class=&quot;aiCard&quot; id=&quot;aiAfter&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;button id=&quot;aiAccept&quot;&gt;قبول التحسين ✅&lt;/button&gt;
-      &lt;button id=&quot;aiReject&quot; class=&quot;alt&quot;&gt;تراجع&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot; id=&quot;sec5&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;٥&lt;/span&gt;&lt;h2&gt;برنامج الحفل&lt;/h2&gt;&lt;/div&gt;
-  &lt;div id=&quot;progRows&quot;&gt;&lt;/div&gt;
-  &lt;button id=&quot;addProg&quot; class=&quot;alt&quot;&gt;+ إضافة فقرة&lt;/button&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot; id=&quot;sec6&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;٦&lt;/span&gt;&lt;h2&gt;موسيقى الدعوة&lt;/h2&gt;&lt;/div&gt;
-  &lt;div class=&quot;musGrid&quot; id=&quot;musGrid&quot;&gt;&lt;/div&gt;
-  &lt;div id=&quot;uploadMusicBox&quot; class=&quot;hidden&quot;&gt;
-    &lt;label&gt;ارفع موسيقاك (MP3)&lt;/label&gt;
-    &lt;input id=&quot;musicFile&quot; type=&quot;file&quot; accept=&quot;audio/*&quot;&gt;
-    &lt;label&gt;أو رابط موسيقى مباشر&lt;/label&gt;
-    &lt;input id=&quot;musicLink&quot; placeholder=&quot;رابط MP3 مباشر&quot;&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot; id=&quot;sec7&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;٧&lt;/span&gt;&lt;h2&gt;التواصل وتأكيد الحضور&lt;/h2&gt;&lt;/div&gt;
-  &lt;div class=&quot;switchRow&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;rsvpEnabled&quot; checked&gt;&lt;span&gt;تفعيل تأكيد الحضور والتهنئة&lt;/span&gt;&lt;/div&gt;
-  &lt;label&gt;رقم واتساب استلام التأكيدات (بالصيغة الدولية)&lt;/label&gt;
-  &lt;input id=&quot;rsvpPhone&quot; placeholder=&quot;مثال: 2499xxxxxxxx&quot;&gt;
-  &lt;label&gt;أقصى عدد أشخاص في التأكيد الواحد&lt;/label&gt;
-  &lt;input id=&quot;rsvpMax&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;20&quot; value=&quot;10&quot;&gt;
-  &lt;label&gt;آخر موعد لتأكيد الحضور (اختياري)&lt;/label&gt;
-  &lt;input id=&quot;rsvpDeadline&quot; type=&quot;date&quot;&gt;
-  &lt;label&gt;رقم واتساب للتواصل يظهر للضيوف (اختياري)&lt;/label&gt;
-  &lt;input id=&quot;contactWhats&quot; placeholder=&quot;مثال: 2499xxxxxxxx&quot;&gt;
-  &lt;label&gt;بريدك الإلكتروني (للحفظ والمتابعة، لا يظهر للضيوف)&lt;/label&gt;
-  &lt;input id=&quot;clientEmail&quot; type=&quot;email&quot; placeholder=&quot;you@email.com&quot;&gt;
-  &lt;p class=&quot;note&quot;&gt;يصل التأكيد والتهنئة إلى واتساب الرقم أعلاه مباشرة من الضيف. رقم التواصل يظهر للضيوف في قسم «للتواصل»، وبريدك لا يظهر في الدعوة.&lt;/p&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot;&gt;
-  &lt;h2&gt;رابط سريع (اختياري)&lt;/h2&gt;
-  &lt;button id=&quot;linkBtn&quot; class=&quot;alt&quot; style=&quot;width:100%&quot;&gt;إنشاء رابط دعوة سريع 🔗&lt;/button&gt;
-  &lt;div id=&quot;quickLink&quot; class=&quot;hidden&quot;&gt;
-    &lt;div class=&quot;mono&quot; id=&quot;quickLinkText&quot;&gt;&lt;/div&gt;
-    &lt;button id=&quot;copyLinkBtn&quot;&gt;نسخ الرابط 📋&lt;/button&gt;
-    &lt;p class=&quot;note&quot;&gt;الرابط السريع مناسب للنصوص والصور الصغيرة؛ للفيديو والموسيقى المرفوعة استخدم زر توليد الدعوة بالأسفل.&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;p id=&quot;genStatus&quot;&gt;&lt;/p&gt;
-&lt;/section&gt;
-
-&lt;div id=&quot;wizardNav&quot;&gt;
-  &lt;button id=&quot;prevStep&quot; class=&quot;alt&quot;&gt;⬅ السابق&lt;/button&gt;
-  &lt;button id=&quot;nextStep&quot;&gt;التالي ➡&lt;/button&gt;
-&lt;/div&gt;
-
-&lt;section class=&quot;panel hidden&quot; id=&quot;resultPanel&quot;&gt;
-  &lt;div class=&quot;secHead&quot;&gt;&lt;span class=&quot;secNum&quot;&gt;✓&lt;/span&gt;&lt;h2&gt;دعوتك جاهزة&lt;/h2&gt;&lt;/div&gt;
-  &lt;p class=&quot;note&quot;&gt;رابط الدعوة للضيوف (ارسله واتساب)، أو نزّل ملف الدعوة من الزر بالأسفل. احتفظ بالرابط والملف عندك.&lt;/p&gt;
-  &lt;div class=&quot;mono&quot; id=&quot;resultLink&quot;&gt;&lt;/div&gt;
-  &lt;div&gt;
-    &lt;button id=&quot;resCopy&quot;&gt;نسخ الرابط 📋&lt;/button&gt;
-    &lt;button id=&quot;resOpen&quot; class=&quot;alt&quot;&gt;فتح الدعوة 👁&lt;/button&gt;
-    &lt;button id=&quot;resCard&quot; class=&quot;alt&quot;&gt;بطاقة دعوة 🖼&lt;/button&gt;
-    &lt;button id=&quot;resVideo&quot; class=&quot;alt&quot;&gt;فيديو معاينة 🎬&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;p id=&quot;resStatus&quot;&gt;&lt;/p&gt;
-  &lt;canvas id=&quot;cardCanvas&quot; width=&quot;1080&quot; height=&quot;1350&quot; class=&quot;hidden&quot;&gt;&lt;/canvas&gt;
-
-  &lt;h2 style=&quot;margin-top:28px&quot;&gt;لوحة متابعة الردود&lt;/h2&gt;
-  &lt;p class=&quot;note&quot;&gt;الردود الحقيقية تصلك واتساب من الضيوف. اللوحة دي تجمع الردود المسجلة على &lt;b&gt;نفس الجهاز والمتصفح&lt;/b&gt; (لو جرّبت التأكيد من جهازك) أو التي تستوردها يدوياً من رسائل واتساب — ما في خادم يجمع ردود الضيوف تلقائياً.&lt;/p&gt;
-  &lt;div class=&quot;statGrid&quot;&gt;
-    &lt;div class=&quot;stat&quot;&gt;&lt;b id=&quot;stConfirmed&quot;&gt;0&lt;/b&gt;أكّدوا الحضور&lt;/div&gt;
-    &lt;div class=&quot;stat&quot;&gt;&lt;b id=&quot;stPeople&quot;&gt;0&lt;/b&gt;إجمالي الأشخاص&lt;/div&gt;
-    &lt;div class=&quot;stat&quot;&gt;&lt;b id=&quot;stDeclined&quot;&gt;0&lt;/b&gt;اعتذروا&lt;/div&gt;
-    &lt;div class=&quot;stat&quot;&gt;&lt;b id=&quot;stCongrats&quot;&gt;0&lt;/b&gt;تهنئة&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;tabs&quot;&gt;
-    &lt;button class=&quot;pill on&quot; id=&quot;tabReplies&quot;&gt;ردود الحضور&lt;/button&gt;
-    &lt;button class=&quot;pill&quot; id=&quot;tabCongrats&quot;&gt;التهاني&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;div id=&quot;repliesList&quot;&gt;&lt;/div&gt;
-  &lt;label&gt;استيراد ردود يدوياً (كل سطر: الاسم | حاضر أو أعتذر | العدد | التهنئة)&lt;/label&gt;
-  &lt;textarea id=&quot;importText&quot; placeholder=&quot;أحمد محمد | حاضر | 3 | ألف مبروك&amp;#10;سارة علي | أعتذر | 1 | بالتوفيق&quot;&gt;&lt;/textarea&gt;
-  &lt;button id=&quot;importBtn&quot; class=&quot;alt&quot;&gt;استيراد الردود&lt;/button&gt;
-  &lt;button id=&quot;clearReplies&quot; class=&quot;alt&quot;&gt;مسح الردود المحلية&lt;/button&gt;
-&lt;/section&gt;
-&lt;/div&gt;
-&lt;/main&gt;
-&lt;div id=&quot;bottomBar&quot; class=&quot;hidden&quot;&gt;
-  &lt;button id=&quot;downloadBtn&quot;&gt;توليد الدعوة 💌&lt;/button&gt;
-&lt;/div&gt;
-
-&lt;script&gt;
-&#x27;use strict&#x27;;
-var photos=[];var videoData=&#x27;&#x27;;var musicData=&#x27;&#x27;;var coverData=&#x27;&#x27;;
-function $(id){return document.getElementById(id);}
-
-/*CLIENT-PASS-LOGIC-START*/
-function fallbackHash(str){var h1=0xdeadbeef,h2=0x41c6ce57;
-  for(var i=0,ch;i&lt;str.length;i++){ch=str.charCodeAt(i);
-    h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
-  h1=Math.imul(h1^(h1&gt;&gt;&gt;16),2246822507)^Math.imul(h2^(h2&gt;&gt;&gt;13),3266489909);
-  h2=Math.imul(h2^(h2&gt;&gt;&gt;16),2246822507)^Math.imul(h1^(h1&gt;&gt;&gt;13),3266489909);
-  return (h2&gt;&gt;&gt;0).toString(16).padStart(8,&#x27;0&#x27;)+(h1&gt;&gt;&gt;0).toString(16).padStart(8,&#x27;0&#x27;);}
-async function fingerprintPassword(pw){
-  var input=&#x27;wedding-admin-client:&#x27;+String(pw).trim();
-  if(typeof crypto!==&#x27;undefined&#x27;&amp;&amp;crypto.subtle&amp;&amp;crypto.subtle.digest){
-    var buf=await crypto.subtle.digest(&#x27;SHA-256&#x27;,new TextEncoder().encode(input));
-    return Array.prototype.map.call(new Uint8Array(buf),
-      function(b){return (&#x27;0&#x27;+b.toString(16)).slice(-2);}).join(&#x27;&#x27;);
-  }
-  return fallbackHash(input)+fallbackHash(&#x27;x:&#x27;+input);
-}
-function parseAdminFragment(hash){
-  var m=String(hash||&#x27;&#x27;).match(/[#&amp;]k=([0-9a-f]{16,64})/i);
-  return m?m[1].toLowerCase():null;
-}
-function parseAdminUses(hash){
-  var m=String(hash||&#x27;&#x27;).match(/[#&amp;]u=(\d{1,3})/);
-  var u=m?parseInt(m[1],10):2;
-  return Math.max(1,Math.min(100,u||2));
-}
-/*USAGE-LOGIC-START*/
-function usageKey(fingerprint){return &#x27;weddingAdminUses:&#x27;+fingerprint;}
-function getUsedCount(storage,fingerprint){
-  var v=parseInt(storage.getItem(usageKey(fingerprint))||&#x27;0&#x27;,10);
-  return isNaN(v)||v&lt;0?0:v;
-}
-function remainingUses(storage,fingerprint,total){
-  return Math.max(0,total-getUsedCount(storage,fingerprint));
-}
-function consumeUse(storage,fingerprint,total){
-  var used=getUsedCount(storage,fingerprint);
-  if(used&gt;=total)return {ok:false,used:used,remaining:0};
-  used+=1;storage.setItem(usageKey(fingerprint),String(used));
-  return {ok:true,used:used,remaining:total-used};
-}
-/*USAGE-LOGIC-END*/
-async function verifyClientPassword(pw,fingerprint){
-  if(!fingerprint)return false;
-  return (await fingerprintPassword(pw))===String(fingerprint).toLowerCase();
-}
-/*CLIENT-PASS-LOGIC-END*/
-
-var ADMIN_HASH=(typeof window!==&#x27;undefined&#x27;&amp;&amp;window.__ADMIN_HASH__)?window.__ADMIN_HASH__:location.hash;
-var clientFingerprint=parseAdminFragment(ADMIN_HASH);
-var clientTotalUses=parseAdminUses(ADMIN_HASH);
-function initGate(){
-  if(!clientFingerprint){
-    $(&#x27;gateTitle&#x27;).textContent=&#x27;⚠️ الرابط ناقص&#x27;;
-    $(&#x27;gateText&#x27;).innerHTML=&#x27;رابط الأدمن دا ما فيهو بصمة عميل، فما بيفتح.&lt;br&gt;اطلب من البائع &lt;b&gt;رابط الأدمن الخاص بيك&lt;/b&gt; وكلمة سرك، وافتح الرابط زي ما وصلك بالضبط.&#x27;;
-    return;
-  }
-  var rem=remainingUses(localStorage,clientFingerprint,clientTotalUses);
-  if(rem&lt;=0){
-    $(&#x27;gateTitle&#x27;).textContent=&#x27;🔒 انتهت مرات الاستخدام&#x27;;
-    $(&#x27;gateText&#x27;).textContent=&#x27;انتهت مرات استخدام كلمة السر، تواصل مع البائع عشان يديك كلمة سر جديدة.&#x27;;
-    return;
-  }
-  $(&#x27;gateTitle&#x27;).textContent=&#x27;🔐 ادخل كلمة سر الأدمن&#x27;;
-  $(&#x27;gateText&#x27;).textContent=&#x27;ادخل كلمة السر الاستلمتها من البائع مع الرابط دا. كلمة السر دي بتشتغل &#x27;+clientTotalUses+&#x27; مرة بس، والمتبقي ليك هسه &#x27;+rem+&#x27; مرة. كل دخول ناجح بيستهلك مرة، فجهّز صورك وبيانات العرس قبل ما تدخل.&#x27;;
-  $(&#x27;loginBox&#x27;).classList.remove(&#x27;hidden&#x27;);
-}
-$(&#x27;loginBtn&#x27;).addEventListener(&#x27;click&#x27;,async function(){
-  if(remainingUses(localStorage,clientFingerprint,clientTotalUses)&lt;=0){
-    $(&#x27;gateStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;انتهت مرات استخدام كلمة السر، تواصل مع البائع.&lt;/span&gt;&#x27;;return;}
-  if(await verifyClientPassword($(&#x27;loginPass&#x27;).value,clientFingerprint)){
-    var r=consumeUse(localStorage,clientFingerprint,clientTotalUses);
-    if(!r.ok){$(&#x27;gateStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;انتهت مرات استخدام كلمة السر، تواصل مع البائع.&lt;/span&gt;&#x27;;return;}
-    $(&#x27;adminGate&#x27;).classList.add(&#x27;hidden&#x27;);$(&#x27;adminMain&#x27;).classList.remove(&#x27;hidden&#x27;);
-    $(&#x27;bottomBar&#x27;).classList.remove(&#x27;hidden&#x27;);
-    $(&#x27;usesBanner&#x27;).innerHTML=&#x27;🔐 دخلت بكلمة سرك الخاصة. استخدمت &#x27;+r.used+&#x27; من &#x27;+clientTotalUses+&#x27; مرة، والمتبقي ليك &lt;b&gt;&#x27;+r.remaining+&#x27; مرة&lt;/b&gt; بعد الجلسة دي.&#x27;
-      +(r.remaining===0?&#x27; &lt;span class=&quot;warn&quot;&gt;دي آخر مرة — كمّل دعوتك وولّدها قبل ما تقفل الصفحة، لأن الأدمن ما حيفتح تاني بنفس كلمة السر.&lt;/span&gt;&#x27;:&#x27;&#x27;);
-  }else{$(&#x27;gateStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;كلمة السر ما صح (المحاولة الغلط ما بتستهلك مرة).&lt;/span&gt;&#x27;;}
-});
-$(&#x27;loginPass&#x27;).addEventListener(&#x27;keydown&#x27;,function(e){if(e.key===&#x27;Enter&#x27;)$(&#x27;loginBtn&#x27;).click();});
-
-/* ===== Templates ===== */
-var TEMPLATES=[
- {id:&#x27;rose-arch&#x27;,name:&#x27;قوس الورود&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;ivory&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/couple.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#d9bc6a,#b8912f)&#x27;},
- {id:&#x27;royal-burgundy&#x27;,name:&#x27;العنابي الملكي&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;burgundy&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/bouquet.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c46a7a,#7b1e2b)&#x27;},
- {id:&#x27;gold-seal&#x27;,name:&#x27;ختم الذهب&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;ivory&#x27;,occasion:&#x27;دعوة عقد قران&#x27;,img:&#x27;assets/rings.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e8cf8a,#a8821f)&#x27;},
- {id:&#x27;olive-night&#x27;,name:&#x27;ليلة زيتية&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;olive&#x27;,occasion:&#x27;دعوة خطوبة&#x27;,img:&#x27;assets/hall.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#a9bd7a,#556b2f)&#x27;},
- {id:&#x27;jirtig-joy&#x27;,name:&#x27;جرتق الفرح&#x27;,cat:&#x27;جرتق وحنة&#x27;,theme:&#x27;jirtig&#x27;,occasion:&#x27;دعوة جرتق&#x27;,img:&#x27;assets/jirtig.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e0a32e,#b3231b)&#x27;},
- {id:&#x27;toub-gold&#x27;,name:&#x27;توب ودهب&#x27;,cat:&#x27;جرتق وحنة&#x27;,theme:&#x27;jirtig&#x27;,occasion:&#x27;ليلة الجرتق&#x27;,img:&#x27;assets/jirtig.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#f0c75e,#9c1f16)&#x27;},
- {id:&#x27;henna-gold&#x27;,name:&#x27;الحنة السودانية&#x27;,cat:&#x27;جرتق وحنة&#x27;,theme:&#x27;henna&#x27;,occasion:&#x27;دعوة حنة&#x27;,img:&#x27;assets/henna.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c99a3c,#7b1e3a)&#x27;},
- {id:&#x27;grad-success&#x27;,name:&#x27;نجاح وتفوق&#x27;,cat:&#x27;تخرج&#x27;,theme:&#x27;olive&#x27;,occasion:&#x27;دعوة حفل تخرج&#x27;,img:&#x27;assets/hall.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#a9bd7a,#45552a)&#x27;},
- {id:&#x27;grad-gold&#x27;,name:&#x27;تخرج ذهبي&#x27;,cat:&#x27;تخرج&#x27;,theme:&#x27;ivory&#x27;,occasion:&#x27;دعوة حفل تخرج&#x27;,img:&#x27;assets/rings.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#d9bc6a,#8a6d1f)&#x27;},
- {id:&#x27;special-evening&#x27;,name:&#x27;أمسية خاصة&#x27;,cat:&#x27;فعاليات&#x27;,theme:&#x27;burgundy&#x27;,occasion:&#x27;دعوة أمسية&#x27;,img:&#x27;assets/hall.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#a52a3c,#5e1420)&#x27;},
- {id:&#x27;grand-opening&#x27;,name:&#x27;افتتاح كبير&#x27;,cat:&#x27;فعاليات&#x27;,theme:&#x27;ivory&#x27;,occasion:&#x27;دعوة افتتاح&#x27;,img:&#x27;assets/bouquet.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e8cf8a,#b8912f)&#x27;},
- {id:&#x27;casual-modern&#x27;,name:&#x27;الكاجول العصري&#x27;,cat:&#x27;عصري وحدائق&#x27;,theme:&#x27;casual&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/casual.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c9b896,#2b2926)&#x27;},
- {id:&#x27;garden-wedding&#x27;,name:&#x27;أعراس الحدائق&#x27;,cat:&#x27;عصري وحدائق&#x27;,theme:&#x27;garden&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/garden.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e7a6b7,#5d8a4e)&#x27;},
- {id:&#x27;egyptian-shaabi&#x27;,name:&#x27;الفرح المصري الشعبي&#x27;,cat:&#x27;أفراح شعبية&#x27;,theme:&#x27;egyptian&#x27;,occasion:&#x27;دعوة فرح&#x27;,img:&#x27;assets/egyptian.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c0392b,#1f3a93)&#x27;},
- {id:&#x27;saudi-hall&#x27;,name:&#x27;القاعة السعودية&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;saudi&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/saudi-hall.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e8cf8a,#a97c2f)&#x27;},
- {id:&#x27;crystal-hall&#x27;,name:&#x27;قاعة الكريستال&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;crystal&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/crystal.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#d9c48a,#9a7b2d)&#x27;},
- {id:&#x27;aqd-doc&#x27;,name:&#x27;عقد قران&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;aqd&#x27;,occasion:&#x27;دعوة عقد قران&#x27;,img:&#x27;assets/aqd.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c9a86a,#8a6d2f)&#x27;},
- {id:&#x27;aqd-sudanese&#x27;,name:&#x27;عقد قران سوداني&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;aqd-sd&#x27;,occasion:&#x27;دعوة عقد قران&#x27;,img:&#x27;assets/aqd-sudanese.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e0a32e,#b3231b)&#x27;},
- {id:&#x27;engagement-party&#x27;,name:&#x27;حفل خطوبة&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;engagement&#x27;,occasion:&#x27;دعوة خطوبة&#x27;,img:&#x27;assets/engagement.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e7a6b7,#c46a7a)&#x27;},
- {id:&#x27;engagement-burgundy&#x27;,name:&#x27;خطوبة عنابي&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;engagement-burgundy&#x27;,occasion:&#x27;دعوة خطوبة&#x27;,img:&#x27;assets/engagement-burgundy.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c46a7a,#7b1e2b)&#x27;},
- {id:&#x27;eternal-ar&#x27;,name:&#x27;حب أبدي — بالعربي&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;eternal-ar&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/eternal-ar.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#d9b96a,#a97c2f)&#x27;},
- {id:&#x27;eternal-en&#x27;,name:&#x27;Eternal Love — بالإنجليزي&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;eternal-en&#x27;,occasion:&#x27;Wedding Invitation&#x27;,img:&#x27;assets/eternal-en.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#d9b96a,#a97c2f)&#x27;},
- {id:&#x27;men-party&#x27;,name:&#x27;حفل الرجال&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;men&#x27;,occasion:&#x27;دعوة حفل رجال&#x27;,img:&#x27;assets/men.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c9a86a,#4a3a1c)&#x27;},
- {id:&#x27;women-party&#x27;,name:&#x27;حفل النساء&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;women&#x27;,occasion:&#x27;دعوة حفل نساء&#x27;,img:&#x27;assets/women.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#eda9bf,#c25e7e)&#x27;},
- {id:&#x27;moroccan-wedding&#x27;,name:&#x27;العرس المغربي&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;moroccan&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/moroccan.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#c9a227,#1f6f5b)&#x27;},
- {id:&#x27;bakhoor-jirtig&#x27;,name:&#x27;بخور الجرتق&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;bakhoor&#x27;,occasion:&#x27;دعوة جرتق&#x27;,img:&#x27;assets/bakhoor.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e0a32e,#a52a1c)&#x27;},
- {id:&#x27;rose-garden&#x27;,name:&#x27;حديقة الورود&#x27;,cat:&#x27;زفاف وخطوبة&#x27;,theme:&#x27;rose-garden&#x27;,occasion:&#x27;دعوة زفاف&#x27;,img:&#x27;assets/rose-garden.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#e7a6b7,#5d8a4e)&#x27;},
- {id:&#x27;sudanese-shaabi&#x27;,name:&#x27;الفرح السوداني الشعبي&#x27;,cat:&#x27;أفراح شعبية&#x27;,theme:&#x27;sudanese&#x27;,occasion:&#x27;دعوة فرح&#x27;,img:&#x27;assets/sudanese.jpg&#x27;,sw:&#x27;linear-gradient(90deg,#d9a441,#c05621)&#x27;}
-];
-
-var TPL_DESC={&#x27;rose-arch&#x27;:&#x27;عاجي وذهبي فاخر بنقشة أرابيسك&#x27;,&#x27;royal-burgundy&#x27;:&#x27;عنابي رومانسي بقلوب وعدّاد دائري&#x27;,&#x27;gold-seal&#x27;:&#x27;عاجي ذهبي بختم ذهبي&#x27;,&#x27;olive-night&#x27;:&#x27;زيتي ملكي بأوراق زيتون&#x27;,&#x27;jirtig-joy&#x27;:&#x27;أحمر وذهب وخرز وهلال تراثي&#x27;,&#x27;toub-gold&#x27;:&#x27;جرتق أحمر مذهّب&#x27;,&#x27;henna-gold&#x27;:&#x27;ماندالا حنة وعنابي وأخضر&#x27;,&#x27;grad-success&#x27;:&#x27;زيتي بأوراق زيتون&#x27;,&#x27;grad-gold&#x27;:&#x27;عاجي ذهبي فاخر&#x27;,&#x27;special-evening&#x27;:&#x27;عنابي رومانسي&#x27;,&#x27;grand-opening&#x27;:&#x27;عاجي ذهبي فاخر&#x27;,&#x27;casual-modern&#x27;:&#x27;أبيض وبيج نظيف بلا زخارف&#x27;,&#x27;garden-wedding&#x27;:&#x27;أخضر باستيل وزهور ودوائر ناعمة&#x27;,&#x27;egyptian-shaabi&#x27;:&#x27;أزرق ملكي ونجوم وأشرطة ملونة&#x27;,&#x27;sudanese-shaabi&#x27;:&#x27;ترابي بمثلثات تراثية&#x27;,&#x27;crystal-hall&#x27;:&#x27;ثريات كريستال وقاعة بيضاء راقية&#x27;,&#x27;aqd-doc&#x27;:&#x27;وثيقة عقد بختم ذهبي تنفتح بهدوء&#x27;,&#x27;aqd-sudanese&#x27;:&#x27;جلابية وعمة ووثيقة بختم أحمر&#x27;,&#x27;engagement-party&#x27;:&#x27;علبة خاتم ولحظة تلبيس الدبلة&#x27;,&#x27;engagement-burgundy&#x27;:&#x27;ستارة مخملية عنابية وخاتمان&#x27;,&#x27;eternal-ar&#x27;:&#x27;رقصة العروسين تحت قوس الورود&#x27;,&#x27;eternal-en&#x27;:&#x27;دعوة إنجليزية كاملة من اليسار لليمين&#x27;,&#x27;men-party&#x27;:&#x27;دعوة باسم العريس بفخامة المجلس&#x27;,&#x27;women-party&#x27;:&#x27;دعوة باسم العروس بصيغة المؤنث&#x27;,&#x27;moroccan-wedding&#x27;:&#x27;عمارية ذهبية وزليج وفوانيس مغربية&#x27;,&#x27;bakhoor-jirtig&#x27;:&#x27;مبخرة وبخور يتصاعد حول العروسين&#x27;,&#x27;rose-garden&#x27;:&#x27;ممر ورود ونافورة في حديقة رومانسية&#x27;,&#x27;saudi-hall&#x27;:&#x27;بوابة عاجية بزخارف ذهبية تنفتح على قاعة سعودية فاخرة&#x27;};
-var selectedTpl=TEMPLATES[0];
-var CATS=[&#x27;الكل&#x27;,&#x27;زفاف وخطوبة&#x27;,&#x27;جرتق وحنة&#x27;,&#x27;عصري وحدائق&#x27;,&#x27;أفراح شعبية&#x27;,&#x27;تخرج&#x27;,&#x27;فعاليات&#x27;];
-var activeCat=&#x27;الكل&#x27;;
-function renderCats(){
-  $(&#x27;catPills&#x27;).innerHTML=CATS.map(function(c){
-    return &#x27;&lt;button class=&quot;pill&#x27;+(c===activeCat?&#x27; on&#x27;:&#x27;&#x27;)+&#x27;&quot; data-cat=&quot;&#x27;+c+&#x27;&quot;&gt;&#x27;+c+&#x27;&lt;/button&gt;&#x27;;}).join(&#x27;&#x27;);
-  Array.prototype.forEach.call($(&#x27;catPills&#x27;).querySelectorAll(&#x27;.pill&#x27;),function(b){
-    b.addEventListener(&#x27;click&#x27;,function(){activeCat=b.dataset.cat;renderCats();renderTpls();});});
-}
-function renderTpls(){
-  var list=TEMPLATES.filter(function(t){return activeCat===&#x27;الكل&#x27;||t.cat===activeCat;});
-  $(&#x27;tplGrid&#x27;).innerHTML=list.map(function(t){
-    return &#x27;&lt;div class=&quot;tpl&#x27;+(t.id===selectedTpl.id?&#x27; sel&#x27;:&#x27;&#x27;)+&#x27;&quot; data-id=&quot;&#x27;+t.id+&#x27;&quot;&gt;&#x27;+
-      &#x27;&lt;span class=&quot;check&quot;&gt;✓&lt;/span&gt;&#x27;+
-      &#x27;&lt;div class=&quot;mini&quot; data-theme=&quot;&#x27;+t.theme+&#x27;&quot;&gt;&lt;div class=&quot;mEnv&quot;&gt;&lt;span class=&quot;mSeal&quot;&gt;A ✦ B&lt;/span&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;mNames&quot;&gt;العريس &amp;amp; العروس&lt;/div&gt;&lt;div class=&quot;mCount&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;img src=&quot;&#x27;+t.img+&#x27;&quot; alt=&quot;&quot; style=&quot;height:74px&quot;&gt;&lt;div class=&quot;sw&quot; style=&quot;background:&#x27;+t.sw+&#x27;&quot;&gt;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;nm&quot;&gt;&#x27;+t.name+&#x27;&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;&#x27;+(TPL_DESC[t.id]||&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;}).join(&#x27;&#x27;);
-  Array.prototype.forEach.call($(&#x27;tplGrid&#x27;).querySelectorAll(&#x27;.tpl&#x27;),function(el){
-    el.addEventListener(&#x27;click&#x27;,function(){
-      selectedTpl=TEMPLATES.filter(function(t){return t.id===el.dataset.id;})[0];
-      var autoCover={saudi:&#x27;doors&#x27;,crystal:&#x27;doors&#x27;,&#x27;engagement-burgundy&#x27;:&#x27;doors&#x27;,men:&#x27;doors&#x27;,women:&#x27;doors&#x27;,moroccan:&#x27;doors&#x27;,engagement:&#x27;giftbox&#x27;}[selectedTpl.theme];if(autoCover){coverType=autoCover;document.querySelectorAll(&#x27;.coverCard&#x27;).forEach(function(c){c.classList.toggle(&#x27;sel&#x27;,c.dataset.cover===autoCover);});}
-      renderTpls();updateSize();});});
-}
-/* section pills */
-var SECTIONS=[[&#x27;sec1&#x27;,&#x27;١ الاستايل&#x27;],[&#x27;sec2&#x27;,&#x27;٢ العروسين&#x27;],[&#x27;sec3&#x27;,&#x27;٣ التاريخ والمكان&#x27;],[&#x27;sec4&#x27;,&#x27;٤ الترحيب&#x27;],[&#x27;sec5&#x27;,&#x27;٥ البرنامج&#x27;],[&#x27;sec6&#x27;,&#x27;٦ الموسيقى&#x27;],[&#x27;sec7&#x27;,&#x27;٧ تأكيد الحضور&#x27;]];
-$(&#x27;secPills&#x27;).innerHTML=SECTIONS.map(function(s){
-  return &#x27;&lt;button class=&quot;pill&quot; data-sec=&quot;&#x27;+s[0]+&#x27;&quot;&gt;&#x27;+s[1]+&#x27;&lt;/button&gt;&#x27;;}).join(&#x27;&#x27;);
-Array.prototype.forEach.call($(&#x27;secPills&#x27;).querySelectorAll(&#x27;.pill&#x27;),function(b){
-  b.addEventListener(&#x27;click&#x27;,function(){
-    document.getElementById(b.dataset.sec).scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;});});});
-
-/* ===== Program rows ===== */
-function addProgRow(t,x){
-  var row=document.createElement(&#x27;div&#x27;);row.className=&#x27;progRow&#x27;;
-  row.innerHTML=&#x27;&lt;input class=&quot;t&quot; placeholder=&quot;7:00 مساءً&quot; value=&quot;&#x27;+String(t||&#x27;&#x27;).replace(/&quot;/g,&#x27;&amp;quot;&#x27;)+&#x27;&quot;&gt;&#x27;+
-    &#x27;&lt;input class=&quot;x&quot; placeholder=&quot;استقبال الضيوف&quot; value=&quot;&#x27;+String(x||&#x27;&#x27;).replace(/&quot;/g,&#x27;&amp;quot;&#x27;)+&#x27;&quot;&gt;&#x27;+
-    &#x27;&lt;button type=&quot;button&quot; title=&quot;حذف&quot;&gt;✕&lt;/button&gt;&#x27;;
-  row.querySelector(&#x27;button&#x27;).addEventListener(&#x27;click&#x27;,function(){row.remove();updateSize();});
-  $(&#x27;progRows&#x27;).appendChild(row);
-}
-addProgRow(&#x27;7:00 مساءً&#x27;,&#x27;استقبال الضيوف&#x27;);
-addProgRow(&#x27;8:00 مساءً&#x27;,&#x27;زفة العروسين&#x27;);
-addProgRow(&#x27;9:00 مساءً&#x27;,&#x27;العشاء&#x27;);
-$(&#x27;addProg&#x27;).addEventListener(&#x27;click&#x27;,function(){addProgRow(&#x27;&#x27;,&#x27;&#x27;);});
-function collectProgram(){
-  return Array.prototype.map.call($(&#x27;progRows&#x27;).querySelectorAll(&#x27;.progRow&#x27;),function(r){
-    return {t:r.querySelector(&#x27;.t&#x27;).value.trim(),x:r.querySelector(&#x27;.x&#x27;).value.trim()};})
-    .filter(function(e){return e.t||e.x;});
-}
-
-/* ===== Music choices ===== */
-var MUSIC_OPTS=[
- {id:&#x27;oud&#x27;,name:&#x27;عود شرقي&#x27;,desc:&#x27;نغمة عود هادئة&#x27;,icon:&#x27;♪&#x27;},
- {id:&#x27;piano&#x27;,name:&#x27;بيانو رومانسي&#x27;,desc:&#x27;بيانو ناعم&#x27;,icon:&#x27;♫&#x27;},
- {id:&#x27;strings&#x27;,name:&#x27;وتريات فاخرة&#x27;,desc:&#x27;كمانات ملكية&#x27;,icon:&#x27;𝄞&#x27;},
- {id:&#x27;upload&#x27;,name:&#x27;موسيقاي الخاصة&#x27;,desc:&#x27;ارفع MP3 أو رابط&#x27;,icon:&#x27;⬆&#x27;},
- {id:&#x27;none&#x27;,name:&#x27;بدون موسيقى&#x27;,desc:&#x27;دعوة هادئة&#x27;,icon:&#x27;✕&#x27;}
-];
-var musicChoice=&#x27;oud&#x27;;
-function renderMusic(){
-  $(&#x27;musGrid&#x27;).innerHTML=MUSIC_OPTS.map(function(m){
-    var preview=(m.id===&#x27;oud&#x27;||m.id===&#x27;piano&#x27;||m.id===&#x27;strings&#x27;)
-      ?&#x27;&lt;button type=&quot;button&quot; data-prev=&quot;&#x27;+m.id+&#x27;&quot;&gt;▶ معاينة&lt;/button&gt;&#x27;:&#x27;&#x27;;
-    return &#x27;&lt;div class=&quot;musCard&#x27;+(m.id===musicChoice?&#x27; sel&#x27;:&#x27;&#x27;)+&#x27;&quot; data-id=&quot;&#x27;+m.id+&#x27;&quot;&gt;&#x27;+
-      &#x27;&lt;div class=&quot;ic&quot;&gt;&#x27;+m.icon+&#x27;&lt;/div&gt;&lt;b&gt;&#x27;+m.name+&#x27;&lt;/b&gt;&lt;small&gt;&#x27;+m.desc+&#x27;&lt;/small&gt;&lt;br&gt;&#x27;+preview+&#x27;&lt;/div&gt;&#x27;;}).join(&#x27;&#x27;);
-  Array.prototype.forEach.call($(&#x27;musGrid&#x27;).querySelectorAll(&#x27;.musCard&#x27;),function(el){
-    el.addEventListener(&#x27;click&#x27;,function(e){
-      musicChoice=el.dataset.id;
-      $(&#x27;uploadMusicBox&#x27;).classList.toggle(&#x27;hidden&#x27;,musicChoice!==&#x27;upload&#x27;);
-      renderMusic();updateSize();
-      if(e.target.dataset&amp;&amp;e.target.dataset.prev)previewMelody(e.target.dataset.prev);
-    });});
-}
-var MELODIES={
-  oud:{type:&#x27;triangle&#x27;,tempo:420,notes:[293.66,0,349.23,392,440,392,349.23,329.63,293.66,0,261.63,293.66,349.23,293.66,0,0]},
-  piano:{type:&#x27;sine&#x27;,tempo:480,notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,0,587.33,659.25,587.33,523.25,0,0]},
-  strings:{type:&#x27;sawtooth&#x27;,tempo:620,notes:[392,440,493.88,587.33,493.88,440,392,329.63,392,0,440,493.88,440,392,0,0]}
-};
-var audioCtx=null,previewTimer=null,previewing=&#x27;&#x27;;
-function previewMelody(name){
-  if(previewing===name){stopPreview();return;}
-  stopPreview();previewing=name;
-  var m=MELODIES[name];
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state===&#x27;suspended&#x27;)audioCtx.resume();
-  var i=0;
-  (function step(){
-    if(previewing!==name)return;
-    var f=m.notes[i%m.notes.length];i++;
-    if(f){
-      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type=m.type;o.frequency.value=f;
-      g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.14,audioCtx.currentTime+0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+m.tempo/1000*0.95);
-      var flt=audioCtx.createBiquadFilter();flt.type=&#x27;lowpass&#x27;;flt.frequency.value=1800;
-      o.connect(flt);flt.connect(g);g.connect(audioCtx.destination);
-      o.start();o.stop(audioCtx.currentTime+m.tempo/1000);
-    }
-    previewTimer=setTimeout(step,m.tempo);
-  })();
-  setTimeout(function(){if(previewing===name)stopPreview();},9000);
-}
-function stopPreview(){previewing=&#x27;&#x27;;if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}}
-
-/* ===== Files ===== */
-function readFile(file){return new Promise(function(res,rej){
-  var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(file);});}
-function compressImage(file,max){return new Promise(function(res){
-  var img=new Image();var url=URL.createObjectURL(file);
-  img.onload=function(){
-    var scale=Math.min(1,(max||1000)/Math.max(img.width,img.height));
-    var c=document.createElement(&#x27;canvas&#x27;);
-    c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-    c.getContext(&#x27;2d&#x27;).drawImage(img,0,0,c.width,c.height);
-    URL.revokeObjectURL(url);res(c.toDataURL(&#x27;image/jpeg&#x27;,.82));};
-  img.onerror=function(){readFile(file).then(res);};
-  img.src=url;});}
-function renderThumbs(){
-  $(&#x27;thumbs&#x27;).innerHTML=photos.map(function(p,i){
-    return &#x27;&lt;div class=&quot;thumb&quot;&gt;&lt;img src=&quot;&#x27;+p.src+&#x27;&quot;&gt;&lt;input data-i=&quot;&#x27;+i+&#x27;&quot; placeholder=&quot;تعليق الصورة&quot; value=&quot;&#x27;+
-      String(p.caption||&#x27;&#x27;).replace(/&quot;/g,&#x27;&amp;quot;&#x27;)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;;}).join(&#x27;&#x27;);
-  Array.prototype.forEach.call($(&#x27;thumbs&#x27;).querySelectorAll(&#x27;input&#x27;),function(inp){
-    inp.addEventListener(&#x27;input&#x27;,function(){photos[+inp.dataset.i].caption=inp.value;updateSize();});});
-  updateSize();
-}
-function updateSize(){
-  var mb=(JSON.stringify(collect()).length/1048576).toFixed(1);
-  $(&#x27;sizeNote&#x27;).textContent=&#x27;الحجم التقريبي لملف الدعوة: &#x27;+mb+&#x27; ميجا&#x27;+(mb&gt;15?&#x27; — كبير على واتساب، قلّل الفيديو أو استخدم روابط.&#x27;:&#x27;&#x27;);
-}
-$(&#x27;coverFile&#x27;).addEventListener(&#x27;change&#x27;,async function(){
-  if(this.files[0]){coverData=await compressImage(this.files[0],1200);updateSize();}});
-$(&#x27;photoFiles&#x27;).addEventListener(&#x27;change&#x27;,async function(){
-  for(var i=0;i&lt;this.files.length;i++)
-    photos.push({src:await compressImage(this.files[i]),caption:&#x27;&#x27;});
-  renderThumbs();});
-$(&#x27;videoFile&#x27;).addEventListener(&#x27;change&#x27;,async function(){
-  if(this.files[0]){videoData=await readFile(this.files[0]);updateSize();}});
-$(&#x27;musicFile&#x27;).addEventListener(&#x27;change&#x27;,async function(){
-  if(this.files[0]){musicData=await readFile(this.files[0]);updateSize();}});
-
-function collect(){
-  var videos=[];
-  if(videoData)videos.push({src:videoData});
-  else if($(&#x27;videoLink&#x27;).value.trim())videos.push({src:$(&#x27;videoLink&#x27;).value.trim()});
-  return{groom:$(&#x27;groom&#x27;).value.trim()||&#x27;العريس&#x27;,bride:$(&#x27;bride&#x27;).value.trim()||&#x27;العروس&#x27;,
-    template:selectedTpl.id,theme:selectedTpl.theme,themeImg:selectedTpl.img,occasion:selectedTpl.occasion,
-    sealGroom:$(&#x27;sealGroom&#x27;).value.replace(/[^A-Za-z]/g,&#x27;&#x27;).charAt(0).toUpperCase(),
-    sealBride:$(&#x27;sealBride&#x27;).value.replace(/[^A-Za-z]/g,&#x27;&#x27;).charAt(0).toUpperCase(),
-    verse:$(&#x27;verse&#x27;).value.trim(),welcome:$(&#x27;welcome&#x27;).value.trim(),
-    date:$(&#x27;date&#x27;).value,time:$(&#x27;time&#x27;).value,
-    hall:$(&#x27;hall&#x27;).value.trim(),city:$(&#x27;city&#x27;).value.trim(),map:$(&#x27;map&#x27;).value.trim(),
-    program:collectProgram(),family:$(&#x27;family&#x27;).value.trim(),story:$(&#x27;story&#x27;).value.trim(),
-    notes:$(&#x27;notes&#x27;).value.trim(),
-    rsvpEnabled:$(&#x27;rsvpEnabled&#x27;).checked,rsvpPhone:$(&#x27;rsvpPhone&#x27;).value.trim(),
-    rsvpMax:Math.max(1,Math.min(20,parseInt($(&#x27;rsvpMax&#x27;).value||&#x27;10&#x27;,10)||10)),
-    coverType:coverType,contactWhats:$(&#x27;contactWhats&#x27;).value.trim(),
-    clientEmail:$(&#x27;clientEmail&#x27;).value.trim(),rsvpDeadline:$(&#x27;rsvpDeadline&#x27;).value,
-    coverPhoto:coverData,photos:photos,videos:videos,
-    musicChoice:musicChoice,
-    music:musicChoice===&#x27;upload&#x27;?(musicData||$(&#x27;musicLink&#x27;).value.trim()):&#x27;&#x27;};
-}
-
-/*AI-IMPROVE-START*/
-function improveTexts(d){
-  var verse=d.verse;
-  if(!verse)verse=&#x27;وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً&#x27;;
-  var welcome=d.welcome;
-  if(welcome&amp;&amp;welcome.indexOf(&#x27;أهلاً&#x27;)!==0)
-    welcome=&#x27;أهلاً وسهلاً بكم في فرحتنا…\n&#x27;+welcome+&#x27;\nنتشرف بحضوركم وننتظركم بكل شوق.&#x27;;
-  var story=d.story;
-  if(story&amp;&amp;story.indexOf(&#x27;بسم الله&#x27;)!==0)
-    story=&#x27;بسم الله نبدأ حكايتنا…\n&#x27;+story+&#x27;\nواليوم، وبفضل الله، نكتب معاً أجمل فصولها، ويسعدنا أن تكونوا شهوداً على بداية عمرنا الجديد.&#x27;;
-  var notes=d.notes;
-  if(notes)notes=&#x27;لأحبابنا الضيوف:\n&#x27;+notes+&#x27;\nنشكر لكم تفهّمكم، وحضوركم هو أجمل هدية.&#x27;;
-  var family=d.family;
-  if(family&amp;&amp;family.indexOf(&#x27;يتشرف&#x27;)&lt;0)
-    family=family+&#x27;\nيتشرفون بدعوتكم لحضور &#x27;+d.occasion+&#x27; &#x27;+d.groom+&#x27; و&#x27;+d.bride+&#x27;، سائلين الله أن يتمم لهم بالخير والبركة.&#x27;;
-  return{verse:verse,welcome:welcome,story:story,notes:notes,family:family};
-}
-/*AI-IMPROVE-END*/
-var aiOriginal=null,aiImproved=null;
-function aiText(o){return &#x27;العبارة: &#x27;+o.verse+&#x27;\n\nالترحيب: &#x27;+(o.welcome||&#x27;—&#x27;)+&#x27;\n\nالقصة: &#x27;+(o.story||&#x27;—&#x27;)+&#x27;\n\nالأهل: &#x27;+(o.family||&#x27;—&#x27;)+&#x27;\n\nالملاحظات: &#x27;+(o.notes||&#x27;—&#x27;);}
-$(&#x27;aiBtn&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  var d=collect();
-  aiOriginal={verse:d.verse,welcome:d.welcome,story:d.story,notes:d.notes,family:d.family};
-  aiImproved=improveTexts(d);
-  $(&#x27;aiBefore&#x27;).textContent=aiText(aiOriginal);
-  $(&#x27;aiAfter&#x27;).textContent=aiText(aiImproved);
-  $(&#x27;aiResult&#x27;).classList.remove(&#x27;hidden&#x27;);
-});
-function applyAi(o){$(&#x27;verse&#x27;).value=o.verse;$(&#x27;welcome&#x27;).value=o.welcome;$(&#x27;story&#x27;).value=o.story;
-  $(&#x27;notes&#x27;).value=o.notes;$(&#x27;family&#x27;).value=o.family;$(&#x27;aiResult&#x27;).classList.add(&#x27;hidden&#x27;);updateSize();}
-$(&#x27;aiAccept&#x27;).addEventListener(&#x27;click&#x27;,function(){if(aiImproved)applyAi(aiImproved);});
-$(&#x27;aiReject&#x27;).addEventListener(&#x27;click&#x27;,function(){if(aiOriginal)applyAi(aiOriginal);});
-
-/* ===== Preview / generate ===== */
-function quickLinkFor(d){
-  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(d))))
-    .replace(/\+/g,&#x27;-&#x27;).replace(/\//g,&#x27;_&#x27;).replace(/=+$/,&#x27;&#x27;);
-  var here=(window.parent&amp;&amp;window.parent!==window)?window.parent.location.href:location.href;
-  var base=here.replace(/(admin|index)\.html.*$/,&#x27;invite.html&#x27;).replace(/#.*$/,&#x27;&#x27;);
-  if(base.indexOf(&#x27;invite.html&#x27;)&lt;0)base=base.replace(/\/?$/,&#x27;/&#x27;)+&#x27;invite.html&#x27;;
-  return base+&#x27;#d=&#x27;+b64;
-}
-$(&#x27;previewBtn&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  stopPreview();
-  window.open(quickLinkFor(collect()),&#x27;_blank&#x27;);
-});
-async function fetchAsDataURL(url){
-  try{var r=await fetch(url);if(!r.ok)return &#x27;&#x27;;
-    var b=await r.blob();return await readFile(b);}catch(e){return &#x27;&#x27;;}
-}
-$(&#x27;downloadBtn&#x27;).addEventListener(&#x27;click&#x27;,async function(){
-  stopPreview();
-  $(&#x27;genStatus&#x27;).textContent=&#x27;جارٍ تجهيز ملف الدعوة...&#x27;;
-  try{
-    var tpl=await (await fetch(&#x27;invite.html&#x27;)).text();
-    var d=collect();
-    d.assets={rings:await fetchAsDataURL(&#x27;assets/rings.jpg&#x27;),
-      hall:await fetchAsDataURL(&#x27;assets/hall.jpg&#x27;),
-      bouquet:await fetchAsDataURL(&#x27;assets/bouquet.jpg&#x27;),
-      couple:await fetchAsDataURL(&#x27;assets/couple.jpg&#x27;),
-      themeImg:await fetchAsDataURL(d.themeImg||&#x27;assets/couple.jpg&#x27;),
-      saudiGate:d.theme===&#x27;saudi&#x27;?await fetchAsDataURL(&#x27;assets/saudi-gate.jpg&#x27;):&#x27;&#x27;,
-      saudiHall:d.theme===&#x27;saudi&#x27;?await fetchAsDataURL(&#x27;assets/saudi-hall.jpg&#x27;):&#x27;&#x27;};
-    var html=tpl.replace(&#x27;var EMBEDDED=null;/*EMBEDDED-DATA*/&#x27;,
-      &#x27;var EMBEDDED=&#x27;+JSON.stringify(d).replace(/&lt;/g,&#x27;\\u003c&#x27;)+&#x27;;&#x27;);
-    var blob=new Blob([html],{type:&#x27;text/html&#x27;});
-    var a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(blob);
-    a.download=&#x27;دعوة-&#x27;+d.groom+&#x27;-و-&#x27;+d.bride+&#x27;.html&#x27;;a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    $(&#x27;genStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتولّد ملف الدعوة ✅ ارسله للضيوف واتساب أو ارفعه لرابط دائم.&lt;/span&gt;&#x27;;showResult();
-  }catch(e){$(&#x27;genStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;ما قدرنا نجهّز الملف، جرّب تاني.&lt;/span&gt;&#x27;;}
-});
-$(&#x27;linkBtn&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  var link=quickLinkFor(collect());
-  $(&#x27;quickLinkText&#x27;).textContent=link;
-  $(&#x27;quickLink&#x27;).classList.remove(&#x27;hidden&#x27;);showResult();
-  if(link.length&gt;60000)$(&#x27;genStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;الرابط طويل جداً بسبب الصور/الوسائط — استخدم زر توليد الدعوة بدلاً عنه.&lt;/span&gt;&#x27;;
-});
-$(&#x27;copyLinkBtn&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  var t=$(&#x27;quickLinkText&#x27;).textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){
-    $(&#x27;genStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتنسخ الرابط ✅&lt;/span&gt;&#x27;;});
-});
-
-/* ===== Cover choice ===== */
-var coverType=&#x27;envelope&#x27;;
-Array.prototype.forEach.call($(&#x27;coverGrid&#x27;).querySelectorAll(&#x27;.coverCard&#x27;),function(el){
-  el.addEventListener(&#x27;click&#x27;,function(){
-    coverType=el.dataset.cover;
-    Array.prototype.forEach.call($(&#x27;coverGrid&#x27;).querySelectorAll(&#x27;.coverCard&#x27;),function(x){
-      x.classList.toggle(&#x27;sel&#x27;,x===el);});
-    updateSize();
-  });});
-
-/* ===== Wizard steps ===== */
-/*WIZARD-LOGIC-START*/
-function clampStep(n,total){return Math.max(1,Math.min(total,parseInt(n,10)||1));}
-/*WIZARD-LOGIC-END*/
-var STEP_TITLES=[&#x27;١ القالب والغلاف&#x27;,&#x27;٢ بيانات العروسين&#x27;,&#x27;٣ التاريخ والمكان والخريطة&#x27;,&#x27;٤ رسالة الترحيب&#x27;,&#x27;٥ برنامج الحفل&#x27;,&#x27;٦ الموسيقى&#x27;,&#x27;٧ التواصل وتأكيد الحضور&#x27;];
-var currentStep=1;
-function showStep(n){
-  currentStep=clampStep(n,7);
-  for(var i=1;i&lt;=7;i++)$(&#x27;sec&#x27;+i).classList.toggle(&#x27;hidden&#x27;,i!==currentStep);
-  $(&#x27;progressBar&#x27;).style.width=Math.round(currentStep/7*100)+&#x27;%&#x27;;
-  $(&#x27;stepLabel&#x27;).textContent=&#x27;الخطوة &#x27;+currentStep+&#x27; من ٧ — &#x27;+STEP_TITLES[currentStep-1];
-  $(&#x27;prevStep&#x27;).disabled=currentStep===1;
-  $(&#x27;nextStep&#x27;).textContent=currentStep===7?&#x27;توليد الدعوة 💌&#x27;:&#x27;التالي ➡&#x27;;
-  Array.prototype.forEach.call($(&#x27;secPills&#x27;).querySelectorAll(&#x27;.pill&#x27;),function(b,i){
-    b.classList.toggle(&#x27;on&#x27;,i===currentStep-1);});
-}
-$(&#x27;prevStep&#x27;).addEventListener(&#x27;click&#x27;,function(){showStep(currentStep-1);
-  $(&#x27;secPills&#x27;).scrollIntoView({behavior:&#x27;smooth&#x27;});});
-$(&#x27;nextStep&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  if(currentStep===7){$(&#x27;downloadBtn&#x27;).click();return;}
-  showStep(currentStep+1);$(&#x27;secPills&#x27;).scrollIntoView({behavior:&#x27;smooth&#x27;});});
-Array.prototype.forEach.call($(&#x27;secPills&#x27;).querySelectorAll(&#x27;.pill&#x27;),function(b,i){
-  b.addEventListener(&#x27;click&#x27;,function(){showStep(i+1);});});
-
-/* ===== Replies dashboard ===== */
-/*REPLIES-LOGIC-START*/
-function repliesKey(d){return &#x27;weddingRepliesV1:&#x27;+String(d.groom||&#x27;&#x27;)+&#x27;|&#x27;+String(d.bride||&#x27;&#x27;)+&#x27;|&#x27;+String(d.date||&#x27;&#x27;);}
-function summarizeReplies(list){
-  var r={confirmed:0,declined:0,people:0,congrats:0,total:0};
-  (list||[]).forEach(function(x){r.total++;
-    if(x.attend&amp;&amp;String(x.attend).indexOf(&#x27;أعتذر&#x27;)&lt;0){r.confirmed++;r.people+=Math.max(1,parseInt(x.count,10)||1);}
-    else r.declined++;
-    if(x.congrats&amp;&amp;String(x.congrats).trim())r.congrats++;});
-  return r;
-}
-function parseImportedReplies(text){
-  var out=[];var t=String(text||&#x27;&#x27;).trim();if(!t)return out;
-  try{var j=JSON.parse(t);if(Array.isArray(j))return j.filter(function(x){return x&amp;&amp;x.name;});}catch(e){}
-  t.split(/\n+/).forEach(function(line){
-    var parts=line.split(&#x27;|&#x27;).map(function(x){return x.trim();});
-    if(!parts[0])return;
-    var attend=(parts[1]&amp;&amp;parts[1].indexOf(&#x27;أعتذر&#x27;)&gt;=0)?&#x27;أعتذر عن الحضور&#x27;:&#x27;حاضر بإذن الله&#x27;;
-    out.push({name:parts[0],attend:attend,count:Math.max(1,parseInt(parts[2],10)||1),
-      congrats:parts[3]||&#x27;&#x27;,at:new Date().toISOString()});
-  });
-  return out;
-}
-/*REPLIES-LOGIC-END*/
-function loadReplies(){
-  try{var v=JSON.parse(localStorage.getItem(repliesKey(collect()))||&#x27;[]&#x27;);
-    return Array.isArray(v)?v:[];}catch(e){return [];}
-}
-function saveReplies(list){localStorage.setItem(repliesKey(collect()),JSON.stringify(list));}
-var repliesTab=&#x27;replies&#x27;;
-function escHtml(s){return String(s==null?&#x27;&#x27;:s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,function(c){
-  return {&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c];});}
-function renderReplies(){
-  var list=loadReplies(),sum=summarizeReplies(list);
-  $(&#x27;stConfirmed&#x27;).textContent=sum.confirmed;$(&#x27;stPeople&#x27;).textContent=sum.people;
-  $(&#x27;stDeclined&#x27;).textContent=sum.declined;$(&#x27;stCongrats&#x27;).textContent=sum.congrats;
-  $(&#x27;tabReplies&#x27;).classList.toggle(&#x27;on&#x27;,repliesTab===&#x27;replies&#x27;);
-  $(&#x27;tabCongrats&#x27;).classList.toggle(&#x27;on&#x27;,repliesTab===&#x27;congrats&#x27;);
-  var rows=repliesTab===&#x27;congrats&#x27;?list.filter(function(x){return x.congrats;}):list;
-  $(&#x27;repliesList&#x27;).innerHTML=rows.length?rows.map(function(x){
-    return &#x27;&lt;div class=&quot;replyRow&quot;&gt;&lt;b&gt;&#x27;+escHtml(x.name)+&#x27;&lt;/b&gt; — &#x27;+escHtml(x.attend||&#x27;&#x27;)+
-      &#x27; — &#x27;+escHtml(x.count||1)+&#x27; شخص&#x27;+(x.congrats?&#x27;&lt;br&gt;💌 &#x27;+escHtml(x.congrats):&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
-  }).join(&#x27;&#x27;):&#x27;&lt;p class=&quot;note&quot;&gt;لسه ما في ردود مسجلة هنا. الردود تصلك واتساب، واستوردها يدوياً من تحت لو عايز تتابعها هنا.&lt;/p&gt;&#x27;;
-}
-$(&#x27;tabReplies&#x27;).addEventListener(&#x27;click&#x27;,function(){repliesTab=&#x27;replies&#x27;;renderReplies();});
-$(&#x27;tabCongrats&#x27;).addEventListener(&#x27;click&#x27;,function(){repliesTab=&#x27;congrats&#x27;;renderReplies();});
-$(&#x27;importBtn&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  var added=parseImportedReplies($(&#x27;importText&#x27;).value);
-  if(!added.length){$(&#x27;resStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;اكتب الردود بالصيغة الموضحة أولاً.&lt;/span&gt;&#x27;;return;}
-  saveReplies(loadReplies().concat(added));$(&#x27;importText&#x27;).value=&#x27;&#x27;;renderReplies();
-  $(&#x27;resStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتستورد &#x27;+added.length+&#x27; رد ✅&lt;/span&gt;&#x27;;
-});
-$(&#x27;clearReplies&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  if(confirm(&#x27;تمسح الردود المحلية المسجلة على الجهاز دا؟&#x27;)){saveReplies([]);renderReplies();}
-});
-
-/* ===== Result panel, card, video ===== */
-var THEME_COLORS={ivory:[&#x27;#fdfaf2&#x27;,&#x27;#b8912f&#x27;,&#x27;#556b2f&#x27;],burgundy:[&#x27;#fdf6f4&#x27;,&#x27;#7b1e2b&#x27;,&#x27;#7b1e2b&#x27;],
- olive:[&#x27;#f7f8ef&#x27;,&#x27;#6b7f3e&#x27;,&#x27;#45552a&#x27;],jirtig:[&#x27;#8f1d16&#x27;,&#x27;#e0a32e&#x27;,&#x27;#ffe9bd&#x27;],
- henna:[&#x27;#fdf4ec&#x27;,&#x27;#7b1e3a&#x27;,&#x27;#5c4a12&#x27;],casual:[&#x27;#faf8f4&#x27;,&#x27;#2b2926&#x27;,&#x27;#22201d&#x27;],
- garden:[&#x27;#f6faf1&#x27;,&#x27;#5d8a4e&#x27;,&#x27;#3d5c34&#x27;],egyptian:[&#x27;#1f3a93&#x27;,&#x27;#d4a017&#x27;,&#x27;#fdf6e3&#x27;],
- saudi:[&#x27;#f7efe0&#x27;,&#x27;#a97c2f&#x27;,&#x27;#6e5220&#x27;],sudanese:[&#x27;#fdf3e7&#x27;,&#x27;#c05621&#x27;,&#x27;#7a3b12&#x27;]};
-function drawCard(ctx,W,H,d,progress){
-  var c=THEME_COLORS[d.theme]||THEME_COLORS.ivory;
-  ctx.fillStyle=c[0];ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle=c[1];ctx.lineWidth=10;ctx.strokeRect(36,36,W-72,H-72);
-  ctx.lineWidth=3;ctx.strokeRect(58,58,W-116,H-116);
-  ctx.textAlign=&#x27;center&#x27;;ctx.fillStyle=c[1];
-  ctx.font=&#x27;700 54px Amiri, serif&#x27;;
-  ctx.globalAlpha=Math.min(1,progress*2);
-  ctx.fillText(d.occasion||&#x27;دعوة زفاف&#x27;,W/2,H*0.18);
-  ctx.fillStyle=c[2];ctx.font=&#x27;700 92px Amiri, serif&#x27;;
-  ctx.globalAlpha=Math.min(1,Math.max(0,(progress-0.15)*2));
-  ctx.fillText(d.groom,W/2,H*0.34);
-  ctx.fillStyle=c[1];ctx.font=&#x27;700 64px Amiri, serif&#x27;;
-  ctx.fillText(&#x27;&amp;&#x27;,W/2,H*0.43);
-  ctx.fillStyle=c[2];ctx.font=&#x27;700 92px Amiri, serif&#x27;;
-  ctx.fillText(d.bride,W/2,H*0.54);
-  ctx.globalAlpha=Math.min(1,Math.max(0,(progress-0.4)*2));
-  ctx.fillStyle=c[1];ctx.font=&#x27;600 44px Tajawal, sans-serif&#x27;;
-  var when=d.date?new Date(d.date+(d.time?&#x27;T&#x27;+d.time:&#x27;T00:00&#x27;))
-    .toLocaleDateString(&#x27;ar&#x27;,{weekday:&#x27;long&#x27;,day:&#x27;numeric&#x27;,month:&#x27;long&#x27;,year:&#x27;numeric&#x27;}):&#x27;&#x27;;
-  ctx.fillText(when,W/2,H*0.68);
-  ctx.font=&#x27;500 40px Tajawal, sans-serif&#x27;;
-  ctx.fillText(((d.hall||&#x27;&#x27;)+(d.city?&#x27; — &#x27;+d.city:&#x27;&#x27;)).trim(),W/2,H*0.75);
-  ctx.globalAlpha=1;
-  ctx.beginPath();ctx.arc(W/2,H*0.87,64,0,Math.PI*2);
-  ctx.fillStyle=c[1];ctx.fill();
-  ctx.fillStyle=&#x27;#fff8e1&#x27;;ctx.font=&#x27;700 40px Cinzel, Georgia, serif&#x27;;ctx.direction=&#x27;ltr&#x27;;
-  var ig=(d.sealGroom||(d.groom.match(/[A-Za-z]/)||[&#x27;A&#x27;])[0]).toUpperCase();
-  var ib=(d.sealBride||(d.bride.match(/[A-Za-z]/)||[&#x27;B&#x27;])[0]).toUpperCase();
-  ctx.fillText(ig+&#x27; ✦ &#x27;+ib,W/2,H*0.87+14);ctx.direction=&#x27;rtl&#x27;;
-}
-function showResult(){
-  var d=collect(),link=quickLinkFor(d);
-  $(&#x27;resultPanel&#x27;).classList.remove(&#x27;hidden&#x27;);
-  $(&#x27;resultLink&#x27;).textContent=link.length&gt;60000
-    ?&#x27;الرابط طويل بسبب الوسائط — استخدم ملف الدعوة المنزّل بدلاً عنه.&#x27;:link;
-  renderReplies();
-  $(&#x27;resultPanel&#x27;).scrollIntoView({behavior:&#x27;smooth&#x27;});
-}
-$(&#x27;resCopy&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  var t=$(&#x27;resultLink&#x27;).textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){
-    $(&#x27;resStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتنسخ رابط الدعوة ✅&lt;/span&gt;&#x27;;});
-});
-$(&#x27;resOpen&#x27;).addEventListener(&#x27;click&#x27;,function(){window.open(quickLinkFor(collect()),&#x27;_blank&#x27;);});
-$(&#x27;resCard&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  var cv=$(&#x27;cardCanvas&#x27;);cv.classList.remove(&#x27;hidden&#x27;);
-  drawCard(cv.getContext(&#x27;2d&#x27;),cv.width,cv.height,collect(),1);
-  var a=document.createElement(&#x27;a&#x27;);a.href=cv.toDataURL(&#x27;image/png&#x27;);
-  var d=collect();a.download=&#x27;بطاقة-دعوة-&#x27;+d.groom+&#x27;-و-&#x27;+d.bride+&#x27;.png&#x27;;a.click();
-  $(&#x27;resStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتنزّلت بطاقة الدعوة صورة ✅ ارسلها حالة أو مع الرابط.&lt;/span&gt;&#x27;;
-});
-$(&#x27;resVideo&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  var cv=document.createElement(&#x27;canvas&#x27;);cv.width=720;cv.height=1280;
-  var ctx=cv.getContext(&#x27;2d&#x27;),d=collect();
-  if(!cv.captureStream||typeof MediaRecorder===&#x27;undefined&#x27;){
-    $(&#x27;resStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;المتصفح دا ما بيدعم تسجيل فيديو — نزّل البطاقة الصورة بدلاً عنه.&lt;/span&gt;&#x27;;return;}
-  var stream=cv.captureStream(30),chunks=[],mime=&#x27;&#x27;;
-  [&#x27;video/webm;codecs=vp9&#x27;,&#x27;video/webm;codecs=vp8&#x27;,&#x27;video/webm&#x27;].forEach(function(m){
-    if(!mime&amp;&amp;MediaRecorder.isTypeSupported&amp;&amp;MediaRecorder.isTypeSupported(m))mime=m;});
-  var rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
-  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
-  rec.onstop=function(){
-    var blob=new Blob(chunks,{type:&#x27;video/webm&#x27;});
-    var a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(blob);
-    a.download=&#x27;معاينة-دعوة-&#x27;+d.groom+&#x27;-و-&#x27;+d.bride+&#x27;.webm&#x27;;a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    $(&#x27;resStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتنزّل فيديو المعاينة ✅&lt;/span&gt;&#x27;;};
-  $(&#x27;resStatus&#x27;).textContent=&#x27;جارٍ تسجيل فيديو المعاينة (٥ ثوانٍ)...&#x27;;
-  rec.start();
-  var start=performance.now();
-  (function frame(now){
-    var p=Math.min(1,(now-start)/5000);
-    drawCard(ctx,cv.width,cv.height,d,p);
-    if(p&lt;1)requestAnimationFrame(frame);else rec.stop();
-  })(start);
-});
-
-renderCats();renderTpls();renderMusic();showStep(1);
-initGate();
-
-/* ===== Single-page bridge (parent index.html) ===== */
-(function(){
-  var timer=null;
-  function post(){
-    if(!window.parent||window.parent===window)return;
-    try{window.parent.postMessage({type:&#x27;invite-data&#x27;,data:collect()},&#x27;*&#x27;);}catch(e){}
-  }
-  function schedule(){clearTimeout(timer);timer=setTimeout(post,600);}
-  document.addEventListener(&#x27;input&#x27;,schedule);
-  document.addEventListener(&#x27;change&#x27;,schedule);
-  document.addEventListener(&#x27;click&#x27;,function(){setTimeout(post,350);});
-  window.addEventListener(&#x27;message&#x27;,function(ev){
-    var m=ev.data||{};
-    if(m.type===&#x27;select-theme&#x27;&amp;&amp;m.theme){
-      var t=TEMPLATES.filter(function(x){return x.theme===m.theme;})[0];
-      if(t){selectedTpl=t;renderTpls();updateSize();post();}
-    }
-    if(m.type===&#x27;request-data&#x27;)post();
-  });
-  var origShow=showResult;
-  showResult=function(){origShow();
-    if(window.parent&amp;&amp;window.parent!==window)
-      window.parent.postMessage({type:&#x27;invite-result&#x27;},&#x27;*&#x27;);};
-})();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-"></iframe></div>
-    <div class="previewCol">
-      <div class="phone"><div class="screen"><iframe id="livePreview" title="معاينة حية" src="invite.html"></iframe></div></div>
-      <p class="previewNote">معاينة حية لدعوتك أثناء التعبئة<br>اضغط الختم داخل المعاينة لفتحها</p>
-    </div>
-  </div>
-  <p class="sub" id="resultNote" style="margin-top:22px">بعد التوليد تظهر نتيجتك هنا في نفس الصفحة: رابط الدعوة، بطاقة صورة، فيديو معاينة، ولوحة متابعة ردود الحضور والتهاني.</p>
-</section>
 
 <section class="blk hidden" id="sellerSection">
   <h2>لوحة البائع</h2>
@@ -1221,6 +351,19 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
 .aiBox{background:linear-gradient(135deg,#faf3dd,#f3e8c8);border:2px solid #e3d3a3;border-radius:18px;padding:16px;margin-top:18px}
 .aiGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.aiGrid{grid-template-columns:1fr}}
 .aiCard{background:#fff;border-radius:14px;padding:12px;line-height:1.9;white-space:pre-wrap}
+
+/* ===== Professional icon system (inline SVG, no emoji) ===== */
+.svgic{width:1.18em;height:1.18em;vertical-align:-.24em;display:inline-block;flex:none}
+button .svgic,a .svgic,h2 .svgic,label .svgic{margin-inline-end:.35em}
+.feat .ic{color:#c2185b}
+.feat .ic .svgic{width:52px;height:52px;stroke-width:1.55}
+#bottomNav .ic .svgic{width:23px;height:23px;vertical-align:middle}
+.pin .svgic{width:30px;height:30px;color:#c2185b;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.gbBow .svgic{width:44px;height:44px;color:var(--accent,#c9a227)}
+:focus-visible{outline:3px solid rgba(233,30,99,.45);outline-offset:2px}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1235,12 +378,12 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
     &lt;input id=&quot;setupPass&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot; placeholder=&quot;كلمة سرك الخاصة&quot;&gt;
     &lt;label&gt;أكّد كلمة السر&lt;/label&gt;
     &lt;input id=&quot;setupPass2&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot; placeholder=&quot;اكتبها مرة تانية&quot;&gt;
-    &lt;button id=&quot;setupBtn&quot;&gt;حفظ وفتح لوحة البائع 🔓&lt;/button&gt;
+    &lt;button id=&quot;setupBtn&quot;&gt;حفظ وفتح لوحة البائع &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;10.5&quot; width=&quot;14&quot; height=&quot;9.5&quot; rx=&quot;2.5&quot;/&gt;&lt;path d=&quot;M8 10.5V8a4 4 0 0 1 7.8-1.2&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;15.2&quot; r=&quot;1.4&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;div id=&quot;loginBox&quot; class=&quot;hidden&quot;&gt;
     &lt;label&gt;كلمة سر البائع&lt;/label&gt;
     &lt;input id=&quot;loginPass&quot; type=&quot;password&quot; autocomplete=&quot;current-password&quot; placeholder=&quot;كلمة سرك&quot;&gt;
-    &lt;button id=&quot;loginBtn&quot;&gt;فتح لوحة البائع 🔓&lt;/button&gt;
+    &lt;button id=&quot;loginBtn&quot;&gt;فتح لوحة البائع &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;10.5&quot; width=&quot;14&quot; height=&quot;9.5&quot; rx=&quot;2.5&quot;/&gt;&lt;path d=&quot;M8 10.5V8a4 4 0 0 1 7.8-1.2&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;15.2&quot; r=&quot;1.4&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;p id=&quot;gateStatus&quot;&gt;&lt;/p&gt;
   &lt;p class=&quot;note&quot;&gt;قائمة العملاء وكلمات سرهم محفوظة على جهازك إنت بس (في متصفحك). ما تشارك رابط الصفحة دي مع العملاء.&lt;/p&gt;
@@ -1248,22 +391,24 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
 
 &lt;div id=&quot;sellerMain&quot; class=&quot;hidden&quot;&gt;
 &lt;section class=&quot;panel&quot;&gt;
-  &lt;h2&gt;➕ عميل جديد&lt;/h2&gt;
+  &lt;h2&gt;&lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;M12 8v8M8 12h8&quot;/&gt;&lt;/svg&gt; عميل جديد&lt;/h2&gt;
   &lt;p class=&quot;note&quot;&gt;اكتب اسم العميل واضغط الزر: حتتولد ليهو &lt;b&gt;كلمة سر عشوائية فريدة&lt;/b&gt; و&lt;b&gt;رابط أدمن خاص بيهو&lt;/b&gt;. ارسل ليهو الرابط وكلمة السر، وهو يدخل بياناتو ورسالتو لحبيبتو ويصنع دعوة الزواج بنفسو.&lt;/p&gt;
   &lt;label&gt;اسم العميل&lt;/label&gt;
   &lt;input id=&quot;clientName&quot; placeholder=&quot;مثال: أحمد — طلب دعوة زواج&quot;&gt;
   &lt;label&gt;عدد مرات استخدام كلمة السر&lt;/label&gt;
   &lt;input id=&quot;clientUses&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;100&quot; value=&quot;2&quot;&gt;
   &lt;p class=&quot;note&quot;&gt;العميل يقدر يفتح الأدمن بكلمة السر دي العدد دا من المرات بس، وبعدها تتقفل عندو نهائياً. الافتراضي مرتين.&lt;/p&gt;
-  &lt;button id=&quot;createClient&quot; style=&quot;width:100%;font-size:1.15rem;padding:16px&quot;&gt;إنشاء عميل جديد 🔑&lt;/button&gt;
+  &lt;button id=&quot;createClient&quot; style=&quot;width:100%;font-size:1.15rem;padding:16px&quot;&gt;إنشاء عميل جديد &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;15.5&quot; r=&quot;4.5&quot;/&gt;&lt;path d=&quot;m11.3 12.2 8.2-8.2M16 7.5l3 3M13.5 10l2.2 2.2&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
   &lt;p id=&quot;createStatus&quot;&gt;&lt;/p&gt;
 &lt;/section&gt;
 
 &lt;section class=&quot;panel&quot;&gt;
-  &lt;h2&gt;💰 سعر الدعوة والدفع اليدوي&lt;/h2&gt;
+  &lt;h2&gt;&lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;2.8&quot; y=&quot;6.5&quot; width=&quot;18.4&quot; height=&quot;11&quot; rx=&quot;2.5&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;2.8&quot;/&gt;&lt;path d=&quot;M6 9.5h.01M18 14.5h.01&quot;/&gt;&lt;/svg&gt; سعر الدعوة والدفع اليدوي&lt;/h2&gt;
   &lt;p class=&quot;note&quot;&gt;املأ السعر وطريقة الدفع اليدوية (بنكك / فوري) ورقم الحساب ورقم واتساب الطلبات، وحتظهر في صفحة البيع &lt;b&gt;على نفس الجهاز والمتصفح دا&lt;/b&gt;. الدفع يدوي: العميل يحوّل ويرسل ليك الإيصال واتساب، وإنت بعدها تنشئ ليهو عميل وكلمة سر. ما في بوابة دفع تلقائية.&lt;/p&gt;
-  &lt;label&gt;سعر الدعوة (جنيه)&lt;/label&gt;
+  &lt;label&gt;سعر الدعوة بعد العرض (جنيه)&lt;/label&gt;
   &lt;input id=&quot;shopPrice&quot; type=&quot;number&quot; min=&quot;0&quot; placeholder=&quot;مثال: 10000&quot;&gt;
+  &lt;label&gt;السعر قبل العرض (جنيه) — اختياري&lt;/label&gt;
+  &lt;input id=&quot;shopOldPrice&quot; type=&quot;number&quot; min=&quot;0&quot; placeholder=&quot;مثال: 20000&quot;&gt;
   &lt;label&gt;طريقة الدفع&lt;/label&gt;
   &lt;input id=&quot;shopMethod&quot; placeholder=&quot;مثال: بنكك — بنك الخرطوم / فوري — فيصل الإسلامي&quot;&gt;
   &lt;label&gt;رقم الحساب / رقم التحويل&lt;/label&gt;
@@ -1272,16 +417,16 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
   &lt;input id=&quot;shopAccountName&quot; placeholder=&quot;الاسم الظاهر عند التحويل&quot;&gt;
   &lt;label&gt;رقم واتساب الطلبات (بالصيغة الدولية)&lt;/label&gt;
   &lt;input id=&quot;shopWhats&quot; placeholder=&quot;مثال: 2499xxxxxxxx&quot;&gt;
-  &lt;button id=&quot;saveShop&quot; style=&quot;width:100%&quot;&gt;حفظ بيانات البيع 💾&lt;/button&gt;
+  &lt;button id=&quot;saveShop&quot; style=&quot;width:100%&quot;&gt;حفظ بيانات البيع &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 3.5h11L20.5 8v12.5h-15.5Z&quot;/&gt;&lt;path d=&quot;M8 3.5v5h8v-5M8 20.5v-7h8v7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
   &lt;p id=&quot;shopStatus&quot;&gt;&lt;/p&gt;
 &lt;/section&gt;
 
 &lt;section class=&quot;panel&quot;&gt;
-  &lt;h2&gt;👥 عملائي وكلمات سرهم (&lt;span id=&quot;count&quot;&gt;0&lt;/span&gt;)&lt;/h2&gt;
+  &lt;h2&gt;&lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;9&quot; cy=&quot;8.5&quot; r=&quot;3.2&quot;/&gt;&lt;path d=&quot;M3.5 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5&quot;/&gt;&lt;path d=&quot;M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.6.7 2.5 2.2 2.8 4.7&quot;/&gt;&lt;/svg&gt; عملائي وكلمات سرهم (&lt;span id=&quot;count&quot;&gt;0&lt;/span&gt;)&lt;/h2&gt;
   &lt;p class=&quot;note&quot;&gt;دي قائمتك الخاصة: كل عميل، كلمة سره، ورابط الأدمن حقو. انسخ وارسل للعميل، واحذف العميل لما تخلص معاهو.&lt;/p&gt;
   &lt;div id=&quot;clients&quot;&gt;&lt;/div&gt;
-  &lt;p id=&quot;empty&quot; class=&quot;note&quot;&gt;لسه ما عندك عملاء. أنشئ أول عميل من فوق 👆&lt;/p&gt;
-  &lt;button id=&quot;changeSellerPass&quot; class=&quot;alt&quot;&gt;🔑 تغيير كلمة سر لوحة البائع&lt;/button&gt;
+  &lt;p id=&quot;empty&quot; class=&quot;note&quot;&gt;لسه ما عندك عملاء. أنشئ أول عميل من فوق &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 20V5M6 10.5 12 4.5l6 6&quot;/&gt;&lt;/svg&gt;&lt;/p&gt;
+  &lt;button id=&quot;changeSellerPass&quot; class=&quot;alt&quot;&gt;&lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;15.5&quot; r=&quot;4.5&quot;/&gt;&lt;path d=&quot;m11.3 12.2 8.2-8.2M16 7.5l3 3M13.5 10l2.2 2.2&quot;/&gt;&lt;/svg&gt; تغيير كلمة سر لوحة البائع&lt;/button&gt;
 &lt;/section&gt;
 &lt;/div&gt;
 &lt;/main&gt;
@@ -1359,14 +504,14 @@ function saveClients(storage,clients){storage.setItem(CLIENTS_LS_KEY,JSON.string
 
 function adminBaseUrl(){
   var here=(window.parent&amp;&amp;window.parent!==window)?window.parent.location.href:location.href;
-  var base=here.replace(/(seller|admin|index)\.html.*$/,&#x27;index.html&#x27;).replace(/#.*$/,&#x27;&#x27;);
-  if(base.indexOf(&#x27;index.html&#x27;)&lt;0)base=base.replace(/\/?$/,&#x27;/&#x27;)+&#x27;index.html&#x27;;
+  var base=here.replace(/(seller|admin|index|create)\.html.*$/,&#x27;create.html&#x27;).replace(/#.*$/,&#x27;&#x27;);
+  if(base.indexOf(&#x27;create.html&#x27;)&lt;0)base=base.replace(/\/?$/,&#x27;/&#x27;)+&#x27;create.html&#x27;;
   return base;
 }
 function esc(s){return String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,function(c){
   return {&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c];});}
 function copyText(text,el){
-  function done(){el.innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتنسخ ✅&lt;/span&gt;&#x27;;}
+  function done(){el.innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتنسخ &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;m8.2 12.4 2.6 2.6 5-5.4&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&#x27;;}
   if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){el.innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;انسخو يدوياً من الصندوق&lt;/span&gt;&#x27;;});
   }else{el.innerHTML=&#x27;&lt;span class=&quot;warn&quot;&gt;انسخو يدوياً من الصندوق&lt;/span&gt;&#x27;;}
@@ -1379,13 +524,13 @@ function renderClients(){
     var when=new Date(c.createdAt).toLocaleString(&#x27;ar&#x27;);
     return &#x27;&lt;div class=&quot;client&quot;&gt;&lt;h3&gt;&#x27;+esc(c.name)+&#x27;&lt;/h3&gt;&#x27;
       +&#x27;&lt;p class=&quot;note&quot;&gt;اتعمل: &#x27;+esc(when)+&#x27; — مرات الاستخدام: &#x27;+(c.uses||2)+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;div&gt;🔑 كلمة سر العميل:&lt;/div&gt;&lt;div class=&quot;mono pass&quot;&gt;&#x27;+esc(c.password)+&#x27;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div&gt;🔗 رابط الأدمن الخاص بيهو:&lt;/div&gt;&lt;div class=&quot;mono&quot;&gt;&#x27;+esc(c.link)+&#x27;&lt;/div&gt;&#x27;
+      +&#x27;&lt;div&gt;&lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;15.5&quot; r=&quot;4.5&quot;/&gt;&lt;path d=&quot;m11.3 12.2 8.2-8.2M16 7.5l3 3M13.5 10l2.2 2.2&quot;/&gt;&lt;/svg&gt; كلمة سر العميل:&lt;/div&gt;&lt;div class=&quot;mono pass&quot;&gt;&#x27;+esc(c.password)+&#x27;&lt;/div&gt;&#x27;
+      +&#x27;&lt;div&gt;&lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 14.5a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 1 0-6-6l-1.4 1.4&quot;/&gt;&lt;path d=&quot;M14 9.5a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 1 0 6 6l1.4-1.4&quot;/&gt;&lt;/svg&gt; رابط الأدمن الخاص بيهو:&lt;/div&gt;&lt;div class=&quot;mono&quot;&gt;&#x27;+esc(c.link)+&#x27;&lt;/div&gt;&#x27;
       +&#x27;&lt;div class=&quot;row&quot;&gt;&#x27;
-      +&#x27;&lt;button data-act=&quot;copyBoth&quot; data-i=&quot;&#x27;+i+&#x27;&quot;&gt;نسخ الرابط + كلمة السر 📋&lt;/button&gt;&#x27;
+      +&#x27;&lt;button data-act=&quot;copyBoth&quot; data-i=&quot;&#x27;+i+&#x27;&quot;&gt;نسخ الرابط + كلمة السر &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;4.5&quot; width=&quot;12&quot; height=&quot;16.5&quot; rx=&quot;2.5&quot;/&gt;&lt;path d=&quot;M9.5 4.5V3h5v1.5M9.5 11h5M9.5 15h5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&#x27;
       +&#x27;&lt;button class=&quot;alt&quot; data-act=&quot;copyLink&quot; data-i=&quot;&#x27;+i+&#x27;&quot;&gt;نسخ الرابط&lt;/button&gt;&#x27;
       +&#x27;&lt;button class=&quot;alt&quot; data-act=&quot;copyPass&quot; data-i=&quot;&#x27;+i+&#x27;&quot;&gt;نسخ كلمة السر&lt;/button&gt;&#x27;
-      +&#x27;&lt;button class=&quot;danger&quot; data-act=&quot;del&quot; data-i=&quot;&#x27;+i+&#x27;&quot;&gt;حذف العميل 🗑️&lt;/button&gt;&#x27;
+      +&#x27;&lt;button class=&quot;danger&quot; data-act=&quot;del&quot; data-i=&quot;&#x27;+i+&#x27;&quot;&gt;حذف العميل &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 14h9l1-14M10 10.5v6M14 10.5v6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&#x27;
       +&#x27;&lt;/div&gt;&lt;p id=&quot;st-&#x27;+i+&#x27;&quot;&gt;&lt;/p&gt;&lt;/div&gt;&#x27;;
   }).join(&#x27;&#x27;);
   Array.prototype.forEach.call($(&#x27;clients&#x27;).querySelectorAll(&#x27;button&#x27;),function(b){
@@ -1396,7 +541,7 @@ function renderClients(){
       if(b.dataset.act===&#x27;copyLink&#x27;)copyText(c.link,st);
       else if(b.dataset.act===&#x27;copyPass&#x27;)copyText(c.password,st);
       else if(b.dataset.act===&#x27;copyBoth&#x27;)copyText(
-        &#x27;رابط موقع الأدمن الخاص بيك:\n&#x27;+c.link+&#x27;\nكلمة السر: &#x27;+c.password+
+        &#x27;رابط صفحة إنشاء دعوتك الخاص بيك:\n&#x27;+c.link+&#x27;\nكلمة السر: &#x27;+c.password+
         &#x27;\nكلمة السر دي بتشتغل &#x27;+(c.uses||2)+&#x27; مرة بس وبعدها تتقفل، فجهّز صورك وفيديوهاتك قبل ما تدخل.&#x27;+
         &#x27;\nافتح الرابط، ادخل كلمة السر، عبّي بيانات العرس وصورك، واضغط تنزيل ملف الدعوة.&#x27;,st);
       else if(b.dataset.act===&#x27;del&#x27;){
@@ -1417,15 +562,15 @@ function saveShop(storage,shop){storage.setItem(SHOP_LS_KEY,JSON.stringify(shop|
 /*SHOP-SETTINGS-END*/
 function fillShop(){
   var shop=loadShop(localStorage);
-  $(&#x27;shopPrice&#x27;).value=shop.price||&#x27;&#x27;;$(&#x27;shopMethod&#x27;).value=shop.method||&#x27;&#x27;;
+  $(&#x27;shopPrice&#x27;).value=shop.price||&#x27;&#x27;;$(&#x27;shopOldPrice&#x27;).value=shop.oldPrice||&#x27;&#x27;;$(&#x27;shopMethod&#x27;).value=shop.method||&#x27;&#x27;;
   $(&#x27;shopAccount&#x27;).value=shop.account||&#x27;&#x27;;$(&#x27;shopAccountName&#x27;).value=shop.accountName||&#x27;&#x27;;
   $(&#x27;shopWhats&#x27;).value=shop.whats||&#x27;&#x27;;
 }
 $(&#x27;saveShop&#x27;).addEventListener(&#x27;click&#x27;,function(){
-  saveShop(localStorage,{price:$(&#x27;shopPrice&#x27;).value.trim(),method:$(&#x27;shopMethod&#x27;).value.trim(),
+  saveShop(localStorage,{price:$(&#x27;shopPrice&#x27;).value.trim(),oldPrice:$(&#x27;shopOldPrice&#x27;).value.trim(),method:$(&#x27;shopMethod&#x27;).value.trim(),
     account:$(&#x27;shopAccount&#x27;).value.trim(),accountName:$(&#x27;shopAccountName&#x27;).value.trim(),
     whats:$(&#x27;shopWhats&#x27;).value.trim()});
-  $(&#x27;shopStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتحفظت ✅ حتظهر في صفحة البيع على الجهاز دا.&lt;/span&gt;&#x27;;
+  $(&#x27;shopStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتحفظت &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;m8.2 12.4 2.6 2.6 5-5.4&quot;/&gt;&lt;/svg&gt; حتظهر في صفحة البيع على الجهاز دا.&lt;/span&gt;&#x27;;
 });
 function unlockSeller(){
   $(&#x27;sellerGate&#x27;).classList.add(&#x27;hidden&#x27;);
@@ -1434,11 +579,11 @@ function unlockSeller(){
 }
 function initGate(){
   if(localStorage.getItem(SELLER_LS_KEY)){
-    $(&#x27;gateTitle&#x27;).textContent=&#x27;🔐 ادخل كلمة سر البائع&#x27;;
+    $(&#x27;gateTitle&#x27;).innerHTML=&#x27;ادخل كلمة سر البائع&#x27;;
     $(&#x27;gateText&#x27;).textContent=&#x27;دي لوحتك الخاصة. ادخل كلمة سرك عشان تشوف عملاءك وكلمات سرهم.&#x27;;
     $(&#x27;loginBox&#x27;).classList.remove(&#x27;hidden&#x27;);
   }else{
-    $(&#x27;gateTitle&#x27;).textContent=&#x27;🔐 ضع كلمة سر للوحة البائع&#x27;;
+    $(&#x27;gateTitle&#x27;).innerHTML=&#x27;ضع كلمة سر للوحة البائع&#x27;;
     $(&#x27;gateText&#x27;).textContent=&#x27;أول مرة: اختار كلمة سر خاصة بيك إنت بس، بيها حتفتح لوحة البائع كل مرة.&#x27;;
     $(&#x27;setupBox&#x27;).classList.remove(&#x27;hidden&#x27;);
   }
@@ -1459,7 +604,7 @@ $(&#x27;createClient&#x27;).addEventListener(&#x27;click&#x27;,async function(){
   var clients=loadClients(localStorage);
   clients.unshift(client);saveClients(localStorage,clients);
   $(&#x27;clientName&#x27;).value=&#x27;&#x27;;
-  $(&#x27;createStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتعمل العميل ✅ كلمة سره ورابطو في القائمة تحت — انسخهم وارسلهم ليهو.&lt;/span&gt;&#x27;;
+  $(&#x27;createStatus&#x27;).innerHTML=&#x27;&lt;span class=&quot;ok&quot;&gt;اتعمل العميل &lt;svg class=&quot;svgic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;m8.2 12.4 2.6 2.6 5-5.4&quot;/&gt;&lt;/svg&gt; كلمة سره ورابطو في القائمة تحت — انسخهم وارسلهم ليهو.&lt;/span&gt;&#x27;;
   renderClients();
 });
 $(&#x27;changeSellerPass&#x27;).addEventListener(&#x27;click&#x27;,async function(){
@@ -1469,7 +614,7 @@ $(&#x27;changeSellerPass&#x27;).addEventListener(&#x27;click&#x27;,async functio
   var b=prompt(&#x27;أكّد كلمة السر الجديدة:&#x27;);
   if(a!==b){alert(&#x27;ما متطابقتين، ما اتغيرت.&#x27;);return;}
   await saveSellerPassword(localStorage,a);
-  alert(&#x27;اتغيرت كلمة سر لوحة البائع ✅&#x27;);
+  alert(&#x27;اتغيرت كلمة سر لوحة البائع &#x27;);
 });
 initGate();
 &lt;/script&gt;
@@ -1573,42 +718,10 @@ function previewLink(theme){
     catsEl.appendChild(b);
   });
   render('wedding');
-  /* ===== Single-page wiring ===== */
-  var adminFrame=document.getElementById('adminFrame');
-  var livePreview=document.getElementById('livePreview');
-  var pendingTheme=null,previewTimer=null;
-  function sendTheme(theme){
-    pendingTheme=theme;
-    if(adminFrame.contentWindow)
-      adminFrame.contentWindow.postMessage({type:'select-theme',theme:theme},'*');
-  }
-  adminFrame.addEventListener('load',function(){
-    if(pendingTheme)sendTheme(pendingTheme);
-    if(adminFrame.contentWindow)
-      adminFrame.contentWindow.postMessage({type:'request-data'},'*');
-  });
   document.getElementById('tpls').addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button[data-theme]'):null;
     if(!b)return;
     location.href='create.html?theme='+encodeURIComponent(b.dataset.theme);
-  });
-  function encodeData(d){
-    return btoa(unescape(encodeURIComponent(JSON.stringify(d))))
-      .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  }
-  window.addEventListener('message',function(ev){
-    var m=ev.data||{};
-    if(m.type==='invite-data'&&m.data){
-      var d=m.data;
-      if(JSON.stringify(d).length>250000){d=Object.assign({},d,{photos:[],videos:[],music:'',coverPhoto:''});}
-      clearTimeout(previewTimer);
-      previewTimer=setTimeout(function(){
-        livePreview.src='invite.html#d='+encodeData(d);
-      },500);
-    }
-    if(m.type==='invite-result'){
-      document.getElementById('resultNote').scrollIntoView({behavior:'smooth',block:'center'});
-    }
   });
   document.getElementById('sellerBtn').addEventListener('click',function(){
     var s=document.getElementById('sellerSection');
@@ -1637,16 +750,6 @@ function previewLink(theme){
 })();
 </script>
 
-<script>
-(function(){
-  if(/[#&]k=[0-9a-f]{16,64}/i.test(location.hash)){
-    var f=document.getElementById('adminFrame');
-    var doc=f.getAttribute('srcdoc');
-    var inject='<scr'+'ipt>window.__ADMIN_HASH__='+JSON.stringify(location.hash)+';</scr'+'ipt>';
-    f.setAttribute('srcdoc',doc.replace('<script>',inject+'<script>'));
-  }
-})();
-</script>
 
 <script>
 (function(){

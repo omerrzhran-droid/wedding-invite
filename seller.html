@@ -34,6 +34,19 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
 .aiBox{background:linear-gradient(135deg,#faf3dd,#f3e8c8);border:2px solid #e3d3a3;border-radius:18px;padding:16px;margin-top:18px}
 .aiGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.aiGrid{grid-template-columns:1fr}}
 .aiCard{background:#fff;border-radius:14px;padding:12px;line-height:1.9;white-space:pre-wrap}
+
+/* ===== Professional icon system (inline SVG, no emoji) ===== */
+.svgic{width:1.18em;height:1.18em;vertical-align:-.24em;display:inline-block;flex:none}
+button .svgic,a .svgic,h2 .svgic,label .svgic{margin-inline-end:.35em}
+.feat .ic{color:#c2185b}
+.feat .ic .svgic{width:52px;height:52px;stroke-width:1.55}
+#bottomNav .ic .svgic{width:23px;height:23px;vertical-align:middle}
+.pin .svgic{width:30px;height:30px;color:#c2185b;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.gbBow .svgic{width:44px;height:44px;color:var(--accent,#c9a227)}
+:focus-visible{outline:3px solid rgba(233,30,99,.45);outline-offset:2px}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
@@ -48,12 +61,12 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
     <input id="setupPass" type="password" autocomplete="new-password" placeholder="كلمة سرك الخاصة">
     <label>أكّد كلمة السر</label>
     <input id="setupPass2" type="password" autocomplete="new-password" placeholder="اكتبها مرة تانية">
-    <button id="setupBtn">حفظ وفتح لوحة البائع 🔓</button>
+    <button id="setupBtn">حفظ وفتح لوحة البائع <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4"/></svg></button>
   </div>
   <div id="loginBox" class="hidden">
     <label>كلمة سر البائع</label>
     <input id="loginPass" type="password" autocomplete="current-password" placeholder="كلمة سرك">
-    <button id="loginBtn">فتح لوحة البائع 🔓</button>
+    <button id="loginBtn">فتح لوحة البائع <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4"/></svg></button>
   </div>
   <p id="gateStatus"></p>
   <p class="note">قائمة العملاء وكلمات سرهم محفوظة على جهازك إنت بس (في متصفحك). ما تشارك رابط الصفحة دي مع العملاء.</p>
@@ -61,19 +74,19 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
 
 <div id="sellerMain" class="hidden">
 <section class="panel">
-  <h2>➕ عميل جديد</h2>
+  <h2><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> عميل جديد</h2>
   <p class="note">اكتب اسم العميل واضغط الزر: حتتولد ليهو <b>كلمة سر عشوائية فريدة</b> و<b>رابط أدمن خاص بيهو</b>. ارسل ليهو الرابط وكلمة السر، وهو يدخل بياناتو ورسالتو لحبيبتو ويصنع دعوة الزواج بنفسو.</p>
   <label>اسم العميل</label>
   <input id="clientName" placeholder="مثال: أحمد — طلب دعوة زواج">
   <label>عدد مرات استخدام كلمة السر</label>
   <input id="clientUses" type="number" min="1" max="100" value="2">
   <p class="note">العميل يقدر يفتح الأدمن بكلمة السر دي العدد دا من المرات بس، وبعدها تتقفل عندو نهائياً. الافتراضي مرتين.</p>
-  <button id="createClient" style="width:100%;font-size:1.15rem;padding:16px">إنشاء عميل جديد 🔑</button>
+  <button id="createClient" style="width:100%;font-size:1.15rem;padding:16px">إنشاء عميل جديد <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.2-8.2M16 7.5l3 3M13.5 10l2.2 2.2"/></svg></button>
   <p id="createStatus"></p>
 </section>
 
 <section class="panel">
-  <h2>💰 سعر الدعوة والدفع اليدوي</h2>
+  <h2><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6.5" width="18.4" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg> سعر الدعوة والدفع اليدوي</h2>
   <p class="note">املأ السعر وطريقة الدفع اليدوية (بنكك / فوري) ورقم الحساب ورقم واتساب الطلبات، وحتظهر في صفحة البيع <b>على نفس الجهاز والمتصفح دا</b>. الدفع يدوي: العميل يحوّل ويرسل ليك الإيصال واتساب، وإنت بعدها تنشئ ليهو عميل وكلمة سر. ما في بوابة دفع تلقائية.</p>
   <label>سعر الدعوة بعد العرض (جنيه)</label>
   <input id="shopPrice" type="number" min="0" placeholder="مثال: 10000">
@@ -87,16 +100,16 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
   <input id="shopAccountName" placeholder="الاسم الظاهر عند التحويل">
   <label>رقم واتساب الطلبات (بالصيغة الدولية)</label>
   <input id="shopWhats" placeholder="مثال: 2499xxxxxxxx">
-  <button id="saveShop" style="width:100%">حفظ بيانات البيع 💾</button>
+  <button id="saveShop" style="width:100%">حفظ بيانات البيع <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11L20.5 8v12.5h-15.5Z"/><path d="M8 3.5v5h8v-5M8 20.5v-7h8v7"/></svg></button>
   <p id="shopStatus"></p>
 </section>
 
 <section class="panel">
-  <h2>👥 عملائي وكلمات سرهم (<span id="count">0</span>)</h2>
+  <h2><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.6.7 2.5 2.2 2.8 4.7"/></svg> عملائي وكلمات سرهم (<span id="count">0</span>)</h2>
   <p class="note">دي قائمتك الخاصة: كل عميل، كلمة سره، ورابط الأدمن حقو. انسخ وارسل للعميل، واحذف العميل لما تخلص معاهو.</p>
   <div id="clients"></div>
-  <p id="empty" class="note">لسه ما عندك عملاء. أنشئ أول عميل من فوق 👆</p>
-  <button id="changeSellerPass" class="alt">🔑 تغيير كلمة سر لوحة البائع</button>
+  <p id="empty" class="note">لسه ما عندك عملاء. أنشئ أول عميل من فوق <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 10.5 12 4.5l6 6"/></svg></p>
+  <button id="changeSellerPass" class="alt"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.2-8.2M16 7.5l3 3M13.5 10l2.2 2.2"/></svg> تغيير كلمة سر لوحة البائع</button>
 </section>
 </div>
 </main>
@@ -181,7 +194,7 @@ function adminBaseUrl(){
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function copyText(text,el){
-  function done(){el.innerHTML='<span class="ok">اتنسخ ✅</span>';}
+  function done(){el.innerHTML='<span class="ok">اتنسخ <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span>';}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){el.innerHTML='<span class="warn">انسخو يدوياً من الصندوق</span>';});
   }else{el.innerHTML='<span class="warn">انسخو يدوياً من الصندوق</span>';}
@@ -194,13 +207,13 @@ function renderClients(){
     var when=new Date(c.createdAt).toLocaleString('ar');
     return '<div class="client"><h3>'+esc(c.name)+'</h3>'
       +'<p class="note">اتعمل: '+esc(when)+' — مرات الاستخدام: '+(c.uses||2)+'</p>'
-      +'<div>🔑 كلمة سر العميل:</div><div class="mono pass">'+esc(c.password)+'</div>'
-      +'<div>🔗 رابط الأدمن الخاص بيهو:</div><div class="mono">'+esc(c.link)+'</div>'
+      +'<div><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.2-8.2M16 7.5l3 3M13.5 10l2.2 2.2"/></svg> كلمة سر العميل:</div><div class="mono pass">'+esc(c.password)+'</div>'
+      +'<div><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.5a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 1 0-6-6l-1.4 1.4"/><path d="M14 9.5a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 1 0 6 6l1.4-1.4"/></svg> رابط الأدمن الخاص بيهو:</div><div class="mono">'+esc(c.link)+'</div>'
       +'<div class="row">'
-      +'<button data-act="copyBoth" data-i="'+i+'">نسخ الرابط + كلمة السر 📋</button>'
+      +'<button data-act="copyBoth" data-i="'+i+'">نسخ الرابط + كلمة السر <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16.5" rx="2.5"/><path d="M9.5 4.5V3h5v1.5M9.5 11h5M9.5 15h5"/></svg></button>'
       +'<button class="alt" data-act="copyLink" data-i="'+i+'">نسخ الرابط</button>'
       +'<button class="alt" data-act="copyPass" data-i="'+i+'">نسخ كلمة السر</button>'
-      +'<button class="danger" data-act="del" data-i="'+i+'">حذف العميل 🗑️</button>'
+      +'<button class="danger" data-act="del" data-i="'+i+'">حذف العميل <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 14h9l1-14M10 10.5v6M14 10.5v6"/></svg></button>'
       +'</div><p id="st-'+i+'"></p></div>';
   }).join('');
   Array.prototype.forEach.call($('clients').querySelectorAll('button'),function(b){
@@ -240,7 +253,7 @@ $('saveShop').addEventListener('click',function(){
   saveShop(localStorage,{price:$('shopPrice').value.trim(),oldPrice:$('shopOldPrice').value.trim(),method:$('shopMethod').value.trim(),
     account:$('shopAccount').value.trim(),accountName:$('shopAccountName').value.trim(),
     whats:$('shopWhats').value.trim()});
-  $('shopStatus').innerHTML='<span class="ok">اتحفظت ✅ حتظهر في صفحة البيع على الجهاز دا.</span>';
+  $('shopStatus').innerHTML='<span class="ok">اتحفظت <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> حتظهر في صفحة البيع على الجهاز دا.</span>';
 });
 function unlockSeller(){
   $('sellerGate').classList.add('hidden');
@@ -249,11 +262,11 @@ function unlockSeller(){
 }
 function initGate(){
   if(localStorage.getItem(SELLER_LS_KEY)){
-    $('gateTitle').textContent='🔐 ادخل كلمة سر البائع';
+    $('gateTitle').innerHTML='ادخل كلمة سر البائع';
     $('gateText').textContent='دي لوحتك الخاصة. ادخل كلمة سرك عشان تشوف عملاءك وكلمات سرهم.';
     $('loginBox').classList.remove('hidden');
   }else{
-    $('gateTitle').textContent='🔐 ضع كلمة سر للوحة البائع';
+    $('gateTitle').innerHTML='ضع كلمة سر للوحة البائع';
     $('gateText').textContent='أول مرة: اختار كلمة سر خاصة بيك إنت بس، بيها حتفتح لوحة البائع كل مرة.';
     $('setupBox').classList.remove('hidden');
   }
@@ -274,7 +287,7 @@ $('createClient').addEventListener('click',async function(){
   var clients=loadClients(localStorage);
   clients.unshift(client);saveClients(localStorage,clients);
   $('clientName').value='';
-  $('createStatus').innerHTML='<span class="ok">اتعمل العميل ✅ كلمة سره ورابطو في القائمة تحت — انسخهم وارسلهم ليهو.</span>';
+  $('createStatus').innerHTML='<span class="ok">اتعمل العميل <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> كلمة سره ورابطو في القائمة تحت — انسخهم وارسلهم ليهو.</span>';
   renderClients();
 });
 $('changeSellerPass').addEventListener('click',async function(){
@@ -284,7 +297,7 @@ $('changeSellerPass').addEventListener('click',async function(){
   var b=prompt('أكّد كلمة السر الجديدة:');
   if(a!==b){alert('ما متطابقتين، ما اتغيرت.');return;}
   await saveSellerPassword(localStorage,a);
-  alert('اتغيرت كلمة سر لوحة البائع ✅');
+  alert('اتغيرت كلمة سر لوحة البائع ');
 });
 initGate();
 </script>

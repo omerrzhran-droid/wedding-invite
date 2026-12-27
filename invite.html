@@ -360,6 +360,19 @@ section{padding:56px 20px;scroll-margin-top:20px}
  .card{padding:24px 16px}
  #envelope{margin-top:56px}
 }
+
+/* ===== Professional icon system (inline SVG, no emoji) ===== */
+.svgic{width:1.18em;height:1.18em;vertical-align:-.24em;display:inline-block;flex:none}
+button .svgic,a .svgic,h2 .svgic,label .svgic{margin-inline-end:.35em}
+.feat .ic{color:#c2185b}
+.feat .ic .svgic{width:52px;height:52px;stroke-width:1.55}
+#bottomNav .ic .svgic{width:23px;height:23px;vertical-align:middle}
+.pin .svgic{width:30px;height:30px;color:#c2185b;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.gbBow .svgic{width:44px;height:44px;color:var(--accent,#c9a227)}
+:focus-visible{outline:3px solid rgba(233,30,99,.45);outline-offset:2px}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body data-theme="ivory">
@@ -392,7 +405,7 @@ section{padding:56px 20px;scroll-margin-top:20px}
     <div class="gbGlow"></div>
     <div class="gbBody"></div>
     <div class="gbLid"></div>
-    <div class="gbBow">🎀</div>
+    <div class="gbBow"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12 5.5 7.5a2.4 2.4 0 1 0 0 9Z"/><path d="m12 12 6.5-4.5a2.4 2.4 0 1 1 0 9Z"/><circle cx="12" cy="12" r="1.6"/><path d="m10.8 13.4-1.6 6M13.2 13.4l1.6 6"/></svg></div>
     <div class="gbTag" id="gbTag"></div>
     <div class="gbNames"><span id="gbGroom"></span> &amp; <span id="gbBride"></span></div>
   </div>
@@ -438,7 +451,7 @@ section{padding:56px 20px;scroll-margin-top:20px}
   <div class="calCard">
     <div class="calMonth" id="calMonth"></div>
     <div class="calGrid" id="calGrid"></div>
-    <button class="btn" id="calBtn2">إضافة للتقويم 🗓</button>
+    <button class="btn" id="calBtn2">إضافة للتقويم <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.2"/></svg></button>
   </div>
 </section>
 
@@ -448,9 +461,9 @@ section{padding:56px 20px;scroll-margin-top:20px}
   <div class="card">
     <div class="big" id="dWhen"></div>
     <div id="dWhere"></div>
-    <div class="mapBox" id="mapBox"><div class="road r1"></div><div class="road r2"></div><div class="pin">📍</div><div class="pinLabel" id="pinLabel"></div></div>
-    <a class="btn" id="mapBtn" target="_blank" rel="noopener">موقع الاحتفال 📍</a>
-    <button class="btn alt" id="calBtn">إضافة للتقويم 🗓</button>
+    <div class="mapBox" id="mapBox"><div class="road r1"></div><div class="road r2"></div><div class="pin"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg></div><div class="pinLabel" id="pinLabel"></div></div>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">موقع الاحتفال <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg></a>
+    <button class="btn alt" id="calBtn">إضافة للتقويم <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.2"/></svg></button>
   </div>
 </section>
 
@@ -501,14 +514,14 @@ section{padding:56px 20px;scroll-margin-top:20px}
     <input id="rsvpCount" type="hidden" value="1">
     <label>الحضور</label>
     <select id="rsvpAttend">
-      <option value="حاضر بإذن الله">حاضر بإذن الله ✅</option>
+      <option value="حاضر بإذن الله">حاضر بإذن الله</option>
       <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
     </select>
     <label>ملاحظة (اختياري)</label>
     <input id="rsvpNote" placeholder="مثال: حنصل متأخرين شوية">
     <label>تهنئة للعروسين (اختياري)</label>
     <textarea id="congrats" placeholder="اكتب تهنئتك الجميلة..."></textarea>
-    <button class="btn" id="rsvpBtn" style="width:100%">إرسال عبر واتساب 💌</button>
+    <button class="btn" id="rsvpBtn" style="width:100%">إرسال عبر واتساب <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></button>
     <p id="rsvpStatus" style="text-align:center"></p>
   </div>
 </section>
@@ -521,7 +534,7 @@ section{padding:56px 20px;scroll-margin-top:20px}
     <input id="gbName" placeholder="اسمك">
     <label>تهنئتك</label>
     <textarea id="gbText" placeholder="ألف مبروك، بارك الله لكما وجمع بينكما في خير..."></textarea>
-    <button class="btn" id="gbBtn" style="width:100%">إرسال التهنئة 💌</button>
+    <button class="btn" id="gbBtn" style="width:100%">إرسال التهنئة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></button>
     <p id="gbStatus" style="text-align:center"></p>
   </div>
   <div class="gbList" id="gbList"></div>
@@ -549,7 +562,7 @@ section{padding:56px 20px;scroll-margin-top:20px}
 </footer>
 </main>
 <button id="musicBtn" class="hidden" title="الموسيقى"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
-<nav id="bottomNav" class="hidden"><button data-target="hero"><span class="ic">🏠</span>الرئيسية</button><button data-target="detailsSec"><span class="ic">📍</span>التفاصيل</button><button data-target="programSec"><span class="ic">🕐</span>البرنامج</button><button data-target="gallerySec"><span class="ic">🖼️</span>الصور</button><button data-target="rsvpSec"><span class="ic">✅</span>التأكيد</button></nav>
+<nav id="bottomNav" class="hidden"><button data-target="hero"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg></span>الرئيسية</button><button data-target="detailsSec"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span>التفاصيل</button><button data-target="programSec"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>البرنامج</button><button data-target="gallerySec"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.5-4.5 3 3 3-3 3.5 3.5"/></svg></span>الصور</button><button data-target="rsvpSec"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span>التأكيد</button></nav>
 <audio id="music" loop></audio>
 
 <script>
@@ -635,7 +648,7 @@ if(D.coverPhoto)$('closingImg').src=D.coverPhoto;
 
 function applyEnglish(){
   document.documentElement.lang='en';document.documentElement.dir='ltr';document.body.dir='ltr';
-  var M={'دعوة زفاف':'Wedding Invitation','اضغط الختم لفتح الدعوة':'Tap the seal to open','اضغط لفتح البوابة ✦':'Tap to open ✦','أهلاً وسهلاً بكم':'Welcome','من كتاب الله':'From the Holy Quran','دعاؤنا لكم':'Our Prayer','تفاصيل الاحتفال':'Celebration Details','يوم الفرح':'The Wedding Day','إضافة للتقويم 🗓':'Add to Calendar','باقي على ليلة العمر':'Counting down to our day','يوم':'Days','ساعة':'Hours','دقيقة':'Minutes','ثانية':'Seconds','برنامج الحفل':'Program','موقع الاحتفال 📍':'Venue Location','تأكيد الحضور والتهنئة':'RSVP & Wishes','حاضر بإذن الله ✅':'Joyfully Accept','أعتذر عن الحضور':'Regretfully Decline','عدد الأشخاص (أنت ومرافقوك)':'Number of guests','إرسال عبر واتساب 💌':'Send via WhatsApp','دفتر التهانٍ':'Guestbook','إرسال التهنئة 💌':'Send Wish','قصتنا':'Our Story','صورنا':'Our Photos','الداعون':'Hosted by','ملاحظات':'Notes','للتواصل':'Contact','تواصل واتساب':'WhatsApp','الرئيسية':'Home','التفاصيل':'Details','البرنامج':'Program','الصور':'Photos','الحضور':'RSVP','ننتظركم بكل الشوق في ليلة العمر':'We cannot wait to celebrate with you','دعوة خاصة وصلتك بمحبة':'A special invitation, sent with love'};
+  var M={'دعوة زفاف':'Wedding Invitation','اضغط الختم لفتح الدعوة':'Tap the seal to open','اضغط لفتح البوابة ✦':'Tap to open ✦','أهلاً وسهلاً بكم':'Welcome','من كتاب الله':'From the Holy Quran','دعاؤنا لكم':'Our Prayer','تفاصيل الاحتفال':'Celebration Details','يوم الفرح':'The Wedding Day','إضافة للتقويم <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.2"/></svg>':'Add to Calendar','باقي على ليلة العمر':'Counting down to our day','يوم':'Days','ساعة':'Hours','دقيقة':'Minutes','ثانية':'Seconds','برنامج الحفل':'Program','موقع الاحتفال <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>':'Venue Location','تأكيد الحضور والتهنئة':'RSVP & Wishes','حاضر بإذن الله':'Joyfully Accept','أعتذر عن الحضور':'Regretfully Decline','عدد الأشخاص (أنت ومرافقوك)':'Number of guests','إرسال عبر واتساب <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>':'Send via WhatsApp','دفتر التهانٍ':'Guestbook','إرسال التهنئة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>':'Send Wish','قصتنا':'Our Story','صورنا':'Our Photos','الداعون':'Hosted by','ملاحظات':'Notes','للتواصل':'Contact','تواصل واتساب':'WhatsApp','الرئيسية':'Home','التفاصيل':'Details','البرنامج':'Program','الصور':'Photos','الحضور':'RSVP','ننتظركم بكل الشوق في ليلة العمر':'We cannot wait to celebrate with you','دعوة خاصة وصلتك بمحبة':'A special invitation, sent with love'};
   document.querySelectorAll('body *').forEach(function(el){
     if(el.children.length===0&&M[el.textContent.trim()])el.textContent=M[el.textContent.trim()];
     if(el.placeholder&&M[el.placeholder.trim()])el.placeholder=M[el.placeholder.trim()];
@@ -825,7 +838,7 @@ $('rsvpBtn').addEventListener('click',function(){
   if(c)msg+='\nالتهنئة: '+c;
   saveLocalReply({name:name,attend:$('rsvpAttend').value,count:count,congrats:c,at:new Date().toISOString()});
   window.open('https://wa.me/'+String(D.rsvpPhone).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');
-  $('rsvpStatus').textContent='اتفتح واتساب، اضغط إرسال لإتمام التأكيد ✅';
+  $('rsvpStatus').textContent='';
 });
 
 /* ===== Glass intro slider ===== */
@@ -918,8 +931,8 @@ $('gbBtn').addEventListener('click',function(){
   if(D.rsvpPhone){
     var msg='تهنئة '+occasion+' '+D.groom+' و'+D.bride+'\nمن: '+name+'\n'+text;
     window.open('https://wa.me/'+String(D.rsvpPhone).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');
-    $('gbStatus').textContent='اتسجلت تهنئتك واتفتح واتساب لإرسالها ✅';
-  }else{$('gbStatus').textContent='اتسجلت تهنئتك في دفتر التهانٍ ✅';}
+    $('gbStatus').textContent='';
+  }else{$('gbStatus').textContent='';}
   $('gbText').value='';
 });
 /* ===== Bottom nav ===== */
