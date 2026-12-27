@@ -142,7 +142,7 @@ button:active{transform:scale(.97)}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="شعار دعوة فرح" width="52" height="52"><span>دعوات فرح<small>DAWAT FARAH</small></span></a>
+  <a class="logo" href="index.html"><span>دعوات فرح<small>DAWAT FARAH</small></span></a>
   <button class="previewBtn" id="previewBtn" type="button"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3"/></svg> معاينة</button>
 </header>
 
@@ -305,7 +305,7 @@ button:active{transform:scale(.97)}
     <b style="font-size:1.15rem"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3"/></svg> معاينة حية — تتحدث مع تعديلاتك</b>
     <button class="closeBtn" data-close="previewModal" type="button">إغلاق</button>
   </div>
-  <iframe id="previewFrame" title="معاينة الدعوة"></iframe>
+  <iframe id="previewFrame" title="معاينة الدعوة" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div></div>
 
 <div class="modal hidden" id="payModal"><div class="modalBox">
@@ -742,7 +742,7 @@ $('resFile').addEventListener('click',async function(){
       themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
       saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
       saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
-      heroVideo:await fetchAsDataURL('assets/hero.mp4'),logo:await fetchAsDataURL('assets/logo.png')};
+      heroVideo:await fetchAsDataURL('assets/hero.mp4')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});

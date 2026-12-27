@@ -74,8 +74,7 @@ body[data-theme="casual"] section h2{font-family:Cairo,sans-serif;font-weight:80
 /* ===== Hero reveal ===== */
 #hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;overflow:hidden}
 #hero img.bg,#hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
-#hero video.bg{opacity:0;transition:opacity 1.2s ease}
-#hero video.bg.playing{opacity:1}
+#hero video.bg{opacity:1}
 .heroTint{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.20;mix-blend-mode:soft-light;background:linear-gradient(180deg,var(--accent2),var(--accent) 55%,var(--deep))}
 body[data-theme="burgundy"] #hero video.bg,body[data-theme="engagement-burgundy"] #hero video.bg{filter:hue-rotate(-22deg) saturate(1.25)}
 body[data-theme="jirtig"] #hero video.bg,body[data-theme="bakhoor"] #hero video.bg,body[data-theme="aqd-sd"] #hero video.bg{filter:hue-rotate(-12deg) saturate(1.35) contrast(1.05)}
@@ -438,10 +437,10 @@ button:active{transform:scale(.97)}
 <main id="main" class="hidden">
 <header id="hero">
   <img loading="lazy" decoding="async" class="bg" id="heroImg" src="assets/couple.jpg" alt="">
-  <video class="bg" id="heroVideo" muted loop playsinline preload="metadata" poster="assets/saudi-hall.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <video class="bg" id="heroVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/saudi-hall.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
   <div class="heroTint"></div>
   <div class="heroInner">
-    <img class="brandLogo" id="brandLogo" src="assets/logo.png" alt="شعار دعوة فرح" width="58" height="58">
+    
     <div class="small" id="hOccasion">دعوة زفاف</div>
     <h1><span id="hGroom"></span> <span class="amp">&amp;</span> <span id="hBride"></span></h1>
     <div class="date" id="hDate"></div>
@@ -617,7 +616,6 @@ var THEME_ORN={ivory:'✦ ❧ ✦',burgundy:'♥ ❀ ♥',olive:'❦ ✦ ❦',ji
 document.querySelectorAll('.orn').forEach(function(o){o.textContent=THEME_ORN[D.theme]||THEME_ORN.ivory;});
 var THEME_PETAL={ivory:'#ecd9ae',burgundy:'#f3b8c4',olive:'#c9d69a',jirtig:'#e0a32e',henna:'#d98aa5',casual:'#e7e0d2',garden:'#f6c6d4',egyptian:'#f2c94c',sudanese:'#e8a34c',saudi:'#f6ead0',crystal:'#efe6cf',aqd:'#ecd9ae','aqd-sd':'#e0a32e',engagement:'#f6c6d4','engagement-burgundy':'#e7a6b7','eternal-ar':'#f3d9c8','eternal-en':'#f3d9c8',men:'#e8cf8a',women:'#f6c6d4',moroccan:'#cfe3d4',bakhoor:'#f0c98a','rose-garden':'#f6c6d4'};
 if(D.assets){
-  if(D.assets.logo)$('brandLogo').src=D.assets.logo;
   if(D.assets.hall)$('hallImg').src=D.assets.hall;
   if(D.assets.bouquet){$('bouquetImg').src=D.assets.bouquet;$('coverRoses').src=D.assets.bouquet;}
   if(D.assets.couple&&!D.coverPhoto)$('heroImg').src=D.assets.couple;
@@ -649,7 +647,7 @@ function sealInitial(name,field,fallback){
 }
 function sealText(d){return sealInitial(d.groom,d.sealGroom,'A')+' ✦ '+sealInitial(d.bride,d.sealBride,'B');}
 /*SEAL-INITIALS-END*/
-(function(){var v=$('heroVideo');if(!v)return;v.poster=$('heroImg').src;if(D.assets&&D.assets.heroVideo)v.src=D.assets.heroVideo;v.addEventListener('playing',function(){v.classList.add('playing');});v.addEventListener('error',function(){v.remove();},true);})();
+(function(){var v=$('heroVideo');if(!v)return;v.poster=$('heroImg').src;if(D.assets&&D.assets.heroVideo)v.src=D.assets.heroVideo;v.addEventListener('playing',function(){v.classList.add('playing');});v.addEventListener('error',function(){setTimeout(function(){try{v.load();playHeroVideo();}catch(e){}},1200);},true);})();
 $('seal').textContent=sealText(D);
 $('gbTag').textContent=sealText(D);
 $('gbGroom').textContent=D.groom;$('gbBride').textContent=D.bride;
@@ -827,8 +825,12 @@ var opened=false;
 function playHeroVideo(){
   var v=$('heroVideo');if(!v)return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return;}
-  v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.classList.remove('playing');});
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+  if(v.readyState===0){try{v.load();}catch(e){}}
+  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(function(){var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});},600);});
 }
+document.addEventListener('pointerdown',function(){if(opened)playHeroVideo();},{passive:true});
+document.addEventListener('touchstart',function(){if(opened)playHeroVideo();},{passive:true});
 function openCover(){
   if(opened)return;opened=true;
   $('envelope').classList.add('open');

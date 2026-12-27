@@ -134,7 +134,7 @@ button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
-<header><img class="brandLogo" src="assets/logo.png" alt="شعار دعوة فرح" width="84" height="84"><h1>دعوات فرح — إنشاء الدعوة</h1><p>اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.</p></header>
+<header><h1>دعوات فرح — إنشاء الدعوة</h1><p>اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.</p></header>
 <main>
 <section class="panel" id="adminGate" style="text-align:center">
   <img loading="lazy" decoding="async" class="heroImg" src="assets/bouquet.jpg" alt="باقة ورد">
@@ -658,7 +658,7 @@ $('downloadBtn').addEventListener('click',async function(){
       themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
       saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
       saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
-      heroVideo:await fetchAsDataURL('assets/hero.mp4'),logo:await fetchAsDataURL('assets/logo.png')};
+      heroVideo:await fetchAsDataURL('assets/hero.mp4')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});
