@@ -645,7 +645,8 @@ $('downloadBtn').addEventListener('click',async function(){
       couple:await fetchAsDataURL('assets/couple.jpg'),
       themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
       saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
-      saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):''};
+      saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
+      heroVideo:await fetchAsDataURL('assets/hero.mp4')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});

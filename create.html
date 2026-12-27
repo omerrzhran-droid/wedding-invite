@@ -9,7 +9,7 @@
 <style>
 :root{--pink:#d6336c;--pink2:#f06595;--deep:#5c1a2e;--mut:#9a7280;--line:#f3d7e0;--gold:#b8912f}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;color:var(--deep);padding-bottom:190px;
+body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;color:var(--deep);padding-bottom:122px;
  background:linear-gradient(180deg,#fff0f5 0,#fff8fa 320px,#fdf3f6 100%)}
 .hidden{display:none!important}
 header.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -82,13 +82,15 @@ input:focus,textarea:focus{outline:2px solid #f8bbd0;border-color:var(--pink2)}
 .switch i:after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .switch input:checked+i{background:#1971c2}
 .switch input:checked+i:after{transform:translateX(-28px)}
-#bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
- padding:10px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(160,60,100,.14)}
-#bottomBar .inner{max-width:880px;margin:0 auto}
-.priceLine{font-size:1.05rem;margin-bottom:8px}
-.priceLine b{color:var(--pink);font-size:1.5rem}
+#bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+ padding:7px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(160,60,100,.13);
+ transform:translateY(0);transition:transform .38s ease}
+#bottomBar.barHidden{transform:translateY(calc(100% + 12px))}
+#bottomBar .inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
+.priceLine{grid-column:1/-1;font-size:.92rem;margin:0;line-height:1.35}
+.priceLine b{color:var(--pink);font-size:1.12rem}
 .priceLine s{color:var(--mut)}
-.bigBtn{display:block;width:100%;border:none;border-radius:999px;padding:17px;font-family:inherit;font-size:1.18rem;font-weight:800;cursor:pointer;margin-top:9px}
+.bigBtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:none;border-radius:999px;padding:10px 8px;font-family:inherit;font-size:.96rem;line-height:1.35;font-weight:800;cursor:pointer;margin:0}
 #createBtn{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 12px 28px rgba(214,51,108,.4)}
 #payBtn{background:#fff;border:2px solid #2b8a3e;color:#1e6b30}
 .modal{position:fixed;inset:0;z-index:90;background:rgba(60,15,35,.55);display:flex;align-items:center;justify-content:center;padding:14px}
@@ -727,7 +729,8 @@ $('resFile').addEventListener('click',async function(){
       couple:await fetchAsDataURL('assets/couple.jpg'),
       themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
       saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
-      saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):''};
+      saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
+      heroVideo:await fetchAsDataURL('assets/hero.mp4')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});
@@ -800,6 +803,24 @@ $('resVideo').addEventListener('click',function(){
     if(p<1)requestAnimationFrame(frame);else rec.stop();
   })(start);
 });
+
+/* ===== Compact bottom bar: hide while scrolling, show on stop/reverse ===== */
+(function(){
+  var bar=$('bottomBar');if(!bar)return;
+  var lastY=window.scrollY||0,ticking=false,stopTimer=null;
+  function show(){bar.classList.remove('barHidden');}
+  function onScroll(){
+    var y=window.scrollY||0,dy=y-lastY;lastY=y;
+    var nearBottom=(window.innerHeight+y)>=(document.documentElement.scrollHeight-40);
+    if(nearBottom||y<90)show();
+    else if(dy>7)bar.classList.add('barHidden');
+    else if(dy<-7)show();
+    clearTimeout(stopTimer);stopTimer=setTimeout(show,750);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  bar.addEventListener('focusin',show);
+})();
 
 /* ===== Init: preselect from ?theme= / ?tpl= ===== */
 (function(){

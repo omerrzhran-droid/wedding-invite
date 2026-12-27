@@ -62,7 +62,18 @@ body[data-theme="casual"] section h2{font-family:Cairo,sans-serif;font-weight:80
 .tapHint small{display:block;font-family:Tajawal,sans-serif;font-size:.95rem;color:#8a7a4a;margin-top:6px}
 /* ===== Hero reveal ===== */
 #hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;overflow:hidden}
-#hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+#hero img.bg,#hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+#hero video.bg{opacity:0;transition:opacity 1.2s ease}
+#hero video.bg.playing{opacity:1}
+.heroTint{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.20;mix-blend-mode:soft-light;background:linear-gradient(180deg,var(--accent2),var(--accent) 55%,var(--deep))}
+body[data-theme="burgundy"] #hero video.bg,body[data-theme="engagement-burgundy"] #hero video.bg{filter:hue-rotate(-22deg) saturate(1.25)}
+body[data-theme="jirtig"] #hero video.bg,body[data-theme="bakhoor"] #hero video.bg,body[data-theme="aqd-sd"] #hero video.bg{filter:hue-rotate(-12deg) saturate(1.35) contrast(1.05)}
+body[data-theme="olive"] #hero video.bg,body[data-theme="garden"] #hero video.bg,body[data-theme="rose-garden"] #hero video.bg,body[data-theme="moroccan"] #hero video.bg{filter:hue-rotate(38deg) saturate(.92)}
+body[data-theme="women"] #hero video.bg,body[data-theme="engagement"] #hero video.bg,body[data-theme="henna"] #hero video.bg{filter:hue-rotate(-28deg) saturate(1.15) brightness(1.05)}
+body[data-theme="sudanese"] #hero video.bg,body[data-theme="men"] #hero video.bg,body[data-theme="aqd"] #hero video.bg{filter:sepia(.38) saturate(1.12)}
+body[data-theme="egyptian"] #hero video.bg{filter:hue-rotate(14deg) saturate(1.25)}
+body[data-theme="casual"] #hero video.bg{filter:grayscale(.55) contrast(1.05)}
+@media(prefers-reduced-motion:reduce){#hero video.bg{display:none}}
 #hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,10,.18),transparent 35%,transparent 55%,rgba(30,24,10,.72))}
 .heroInner{position:relative;z-index:2;padding:0 20px 64px;width:100%}
 .heroInner .small{letter-spacing:.3em;color:#ffe9b0}
@@ -415,6 +426,8 @@ button:active{transform:scale(.97)}
 <main id="main" class="hidden">
 <header id="hero">
   <img class="bg" id="heroImg" src="assets/couple.jpg" alt="">
+  <video class="bg" id="heroVideo" muted loop playsinline preload="metadata" poster="assets/saudi-hall.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="heroTint"></div>
   <div class="heroInner">
     <div class="small" id="hOccasion">دعوة زفاف</div>
     <h1><span id="hGroom"></span> <span class="amp">&amp;</span> <span id="hBride"></span></h1>
@@ -622,6 +635,7 @@ function sealInitial(name,field,fallback){
 }
 function sealText(d){return sealInitial(d.groom,d.sealGroom,'A')+' ✦ '+sealInitial(d.bride,d.sealBride,'B');}
 /*SEAL-INITIALS-END*/
+(function(){var v=$('heroVideo');if(!v)return;v.poster=$('heroImg').src;if(D.assets&&D.assets.heroVideo)v.src=D.assets.heroVideo;v.addEventListener('playing',function(){v.classList.add('playing');});v.addEventListener('error',function(){v.remove();},true);})();
 $('seal').textContent=sealText(D);
 $('gbTag').textContent=sealText(D);
 $('gbGroom').textContent=D.groom;$('gbBride').textContent=D.bride;
@@ -796,14 +810,20 @@ function saveLocalReply(reply){
     localStorage.setItem(k,JSON.stringify(list));}catch(e){}
 }
 var opened=false;
+function playHeroVideo(){
+  var v=$('heroVideo');if(!v)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return;}
+  v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.classList.remove('playing');});
+}
 function openCover(){
   if(opened)return;opened=true;
   $('envelope').classList.add('open');
   $('giftBox').classList.add('open');
   $('doors').classList.add('open');
+  playHeroVideo();
   startMusic();
   setTimeout(function(){
-    $('main').classList.remove('hidden');
+    $('main').classList.remove('hidden');playHeroVideo();
     window.scrollTo(0,0);
     $('cover').classList.add('gone');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -816,7 +836,8 @@ function openCover(){
       $('doors').classList.add('gone');
       setTimeout(function(){$('doors').style.display='none';},900);},1100);
     $('bottomNav').classList.remove('hidden');document.body.classList.add('hasNav');
-    initSlider();initCalendar();initNav();initTimelineProgress();renderGuestbook();
+    initSlider();initCalendar();initNav();
+    (function(){var v=$('heroVideo');if(!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)playHeroVideo();else v.pause();});},{threshold:.08}).observe($('hero'));})();initTimelineProgress();renderGuestbook();
   },1500);
 }
 $('seal').addEventListener('click',openCover);
