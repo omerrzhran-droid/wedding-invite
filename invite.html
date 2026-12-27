@@ -395,12 +395,125 @@ button .svgic,a .svgic,h2 .svgic,label .svgic{margin-inline-end:.35em}
 button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* ===== Realistic 3D covers: wax-sealed envelope / gift box / double doors ===== */
+:root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* --- shared sparkle burst on open --- */
+.coverBurst{position:absolute;left:50%;top:46%;width:0;height:0;z-index:8;pointer-events:none}
+.coverBurst i{position:absolute;width:9px;height:9px;margin:-4px;border-radius:50% 0 50% 50%;background:radial-gradient(circle at 35% 35%,#fff8e1,var(--accent2) 60%,var(--accent));opacity:0;box-shadow:0 0 10px rgba(255,220,140,.9)}
+.open .coverBurst i{animation:burstFly 1.15s cubic-bezier(.2,.7,.3,1) forwards}
+.coverBurst i:nth-child(1){--bx:-130px;--by:-95px}.coverBurst i:nth-child(2){--bx:-70px;--by:-140px}
+.coverBurst i:nth-child(3){--bx:10px;--by:-155px}.coverBurst i:nth-child(4){--bx:85px;--by:-130px}
+.coverBurst i:nth-child(5){--bx:140px;--by:-70px}.coverBurst i:nth-child(6){--bx:150px;--by:25px}
+.coverBurst i:nth-child(7){--bx:-150px;--by:20px}.coverBurst i:nth-child(8){--bx:-105px;--by:80px}
+.coverBurst i:nth-child(9){--bx:105px;--by:85px}.coverBurst i:nth-child(10){--bx:0px;--by:110px}
+@keyframes burstFly{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.15) rotate(220deg)}}
+
+/* --- envelope: paper, lining, pocket folds, wax seal --- */
+#envelope{perspective:1400px;perspective-origin:50% 38%;animation:envFloat 5.5s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes envFloat{0%,100%{transform:rotateX(4deg) rotateY(-3deg) translateY(0)}50%{transform:rotateX(1deg) rotateY(3deg) translateY(-9px)}}
+#envelope.open{animation:none;transform:rotateX(0) rotateY(0)}
+.envShadow{position:absolute;left:6%;right:6%;bottom:-34px;height:38px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,10,.42),transparent 68%);filter:blur(7px);animation:shadowPulse 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.88);opacity:.6}}
+#envelope.open .envShadow{animation:none;transform:scaleX(1.06);opacity:.75}
+.envBody{background:var(--paper),var(--pattern),var(--envBg);background-size:auto,var(--patternSize),cover;box-shadow:0 38px 80px rgba(90,65,15,.42),0 10px 24px rgba(90,65,15,.3),inset 0 2px 0 rgba(255,255,255,.85),inset 0 -14px 28px rgba(120,90,25,.16)}
+.envBody:before{background:linear-gradient(180deg,rgba(60,42,8,.34),rgba(60,42,8,.05) 42%,transparent 60%),var(--pattern);background-size:cover,var(--patternSize);opacity:.9}
+.envBody:after{background:linear-gradient(to top right,transparent 49.4%,rgba(90,65,15,.4) 50%,rgba(255,255,255,.55) 50.6%,transparent 51.2%),linear-gradient(to top left,transparent 49.4%,rgba(90,65,15,.4) 50%,rgba(255,255,255,.55) 50.6%,transparent 51.2%)}
+.envPocket{position:absolute;inset:0;z-index:3;border-radius:14px;pointer-events:none;
+ background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 34%),linear-gradient(245deg,rgba(255,255,255,.38),transparent 34%),linear-gradient(180deg,transparent 52%,rgba(110,82,25,.14) 82%,rgba(110,82,25,.3)),var(--paper),var(--envBg);
+ background-size:cover,cover,cover,auto,cover;
+ clip-path:polygon(0 36%,50% 76%,100% 36%,100% 100%,0 100%);
+ filter:drop-shadow(0 -3px 5px rgba(90,65,15,.28))}
+.envCard{background:var(--paper),linear-gradient(170deg,#fffef9,#fdf6e2);box-shadow:0 18px 42px rgba(90,65,15,.35),inset 0 0 0 6px rgba(255,255,255,.6),inset 0 0 34px rgba(201,162,39,.16);transform:translateY(4%) rotateX(6deg);transition:transform 1.25s .55s cubic-bezier(.3,.8,.3,1),z-index 0s .85s}
+#envelope.open .envCard{transform:translateY(-54%) scale(1.05) rotateX(0);z-index:5}
+.envFlap{background:var(--paper),var(--flapBg);background-size:auto,cover;z-index:4;filter:drop-shadow(0 10px 14px rgba(90,65,15,.38));transition:transform 1.15s .18s cubic-bezier(.55,-.1,.3,1),filter 1.15s .18s,z-index 0s .75s;backface-visibility:hidden}
+.envFlap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 42%,rgba(90,65,15,.22));clip-path:polygon(0 0,100% 0,50% 100%)}
+#envelope.open .envFlap{transform:rotateX(178deg);z-index:1;filter:brightness(.82) drop-shadow(0 -6px 10px rgba(90,65,15,.3))}
+#seal{border-radius:47% 53% 52% 48%/54% 46% 55% 45%;z-index:6;
+ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75),transparent 34%),var(--sealBg);
+ box-shadow:0 16px 34px rgba(80,55,8,.55),0 4px 10px rgba(80,55,8,.45),inset 0 -8px 16px rgba(0,0,0,.32),inset 0 6px 12px rgba(255,255,255,.35);
+ text-shadow:0 2px 3px rgba(0,0,0,.4),0 -1px 1px rgba(255,255,255,.35);transition:none}
+#seal:before{content:"";position:absolute;inset:9px;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;border:2px solid rgba(255,248,220,.5);box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 1px 2px rgba(255,255,255,.4);pointer-events:none}
+#seal:after{content:"";position:absolute;left:16%;bottom:-7px;width:20px;height:26px;border-radius:50% 50% 60% 60%;background:var(--sealBg);box-shadow:inset 0 -5px 8px rgba(0,0,0,.3),0 6px 10px rgba(80,55,8,.4);z-index:-1;pointer-events:none}
+#envelope.open #seal{animation:sealBreak .85s cubic-bezier(.4,0,.6,1) forwards;pointer-events:none}
+@keyframes sealBreak{0%{transform:translate(-50%,-38%) scale(1)}22%{transform:translate(-50%,-38%) scale(.93) rotate(-3deg)}42%{transform:translate(-50%,-42%) scale(1.12) rotate(4deg)}100%{transform:translate(-50%,26%) scale(.82) rotate(24deg);opacity:0}}
+
+/* --- gift box: satin, side face, inner glow, rising card, light rays --- */
+#giftBox{perspective:1300px;perspective-origin:50% 34%;animation:envFloat 6s ease-in-out infinite}
+#giftBox.open{animation:none;transform:scale(1.05)}
+.gbShadow{position:absolute;left:10%;right:10%;bottom:-4%;height:36px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,50,10,.45),transparent 68%);filter:blur(8px);animation:shadowPulse 6s ease-in-out infinite;pointer-events:none}
+#giftBox.open .gbShadow{animation:none;opacity:.8}
+.gbSide{position:absolute;right:1.5%;bottom:7.5%;width:7%;height:54%;z-index:1;background:linear-gradient(180deg,var(--accent),var(--deep));transform:skewY(-38deg);transform-origin:bottom left;border-radius:0 8px 8px 0;filter:brightness(.72);box-shadow:14px 18px 30px rgba(80,55,8,.35)}
+.gbBody{z-index:2;background:var(--pattern),linear-gradient(155deg,var(--accent2),var(--accent) 58%,var(--deep));background-size:var(--patternSize),cover;box-shadow:0 40px 80px rgba(80,55,8,.5),inset 0 3px 0 rgba(255,255,255,.55),inset -18px 0 34px rgba(0,0,0,.22),inset 14px 0 28px rgba(255,255,255,.16)}
+.gbBody:before{background:linear-gradient(90deg,rgba(120,90,25,.35),rgba(255,248,220,.95) 42%,#fffdf2 50%,rgba(255,248,220,.9) 58%,rgba(120,90,25,.35));box-shadow:0 0 18px rgba(255,240,200,.45)}
+.gbBody:after{background:linear-gradient(180deg,rgba(120,90,25,.3),rgba(255,248,220,.9) 45%,#fffdf2 52%,rgba(120,90,25,.3))}
+.gbInside{position:absolute;left:11%;right:11%;bottom:57%;height:9%;z-index:3;border-radius:50%;background:radial-gradient(ellipse,rgba(255,246,210,.98),rgba(255,220,150,.75) 46%,rgba(90,60,10,.85) 78%);opacity:0;transform:scale(.7);transition:opacity .7s .3s,transform .7s .3s;box-shadow:0 0 46px 14px rgba(255,224,150,.75)}
+#giftBox.open .gbInside{opacity:1;transform:scale(1)}
+.gbRays{position:absolute;left:50%;bottom:52%;width:340px;height:340px;margin-left:-170px;z-index:3;pointer-events:none;opacity:0;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,236,180,.5) 0 7deg,transparent 7deg 18deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0 12%,transparent 68%);mask-image:radial-gradient(circle,#000 0 12%,transparent 68%)}
+#giftBox.open .gbRays{animation:raysSpin 2.4s ease-out forwards}
+@keyframes raysSpin{0%{opacity:0;transform:scale(.45) rotate(0)}25%{opacity:.95}100%{opacity:0;transform:scale(1.25) rotate(52deg)}}
+.gbCard{position:absolute;left:22%;right:22%;bottom:30%;height:38%;z-index:3;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ background:var(--paper),linear-gradient(170deg,#fffef9,#fdf3da);border:2px solid var(--accent2);color:var(--deep);
+ font-family:var(--headFont);font-size:1.25rem;box-shadow:0 24px 48px rgba(80,55,8,.45),inset 0 0 26px rgba(201,162,39,.18);
+ transform:translateY(46%) rotateX(38deg) scale(.82);opacity:0;transition:transform 1.2s .45s cubic-bezier(.25,.9,.3,1.15),opacity .5s .45s}
+.gbCard small{font-family:Tajawal,sans-serif;font-size:.8rem;color:var(--accent);letter-spacing:.14em}
+#giftBox.open .gbCard{transform:translateY(-58%) rotateX(0) rotate(-2.5deg) scale(1);opacity:1;z-index:6}
+.gbLid{z-index:5;background:linear-gradient(160deg,var(--accent2),var(--accent) 55%,var(--deep));box-shadow:0 22px 44px rgba(80,55,8,.5),inset 0 3px 0 rgba(255,255,255,.6),inset 0 -10px 20px rgba(0,0,0,.28)}
+.gbLid:after{content:"";position:absolute;left:3%;right:3%;top:-46%;height:52%;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.06)),linear-gradient(160deg,var(--accent2),var(--accent));transform:rotateX(58deg);transform-origin:bottom center;box-shadow:inset 0 2px 0 rgba(255,255,255,.65)}
+.gbLid:before{background:linear-gradient(90deg,rgba(120,90,25,.3),rgba(255,248,220,.95) 50%,rgba(120,90,25,.3));z-index:1}
+.gbBow{z-index:7;filter:drop-shadow(0 12px 14px rgba(80,55,8,.5))}
+.gbBow .svgic{width:74px;height:74px;stroke-width:1.35}
+#giftBox.open .gbLid{transform:translateY(-215%) rotateX(64deg) rotateZ(-17deg);opacity:.96}
+#giftBox.open .gbBow{transform:translate(-50%,-300%) scale(1.45) rotate(26deg);opacity:0}
+.gbTag{z-index:8;background:var(--paper),#fffdf6;box-shadow:0 14px 30px rgba(80,55,8,.42)}
+#giftBox.open .gbTag{opacity:0;transition:opacity .5s}
+
+/* --- double doors: hinged swing, thickness, knobs, light seam, floor --- */
+#doors{perspective:1500px;perspective-origin:50% 42%;background:radial-gradient(ellipse at 50% 42%,#6d2436,#2a0a12 72%)}
+.door{transform-style:preserve-3d;backface-visibility:hidden;transition:transform 1.9s cubic-bezier(.6,.05,.25,1);
+ background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 16%,rgba(255,255,255,.07) 46%,transparent 72%,rgba(0,0,0,.38)),repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 13px,rgba(255,255,255,.06) 13px 25px,rgba(0,0,0,.14) 25px 39px),linear-gradient(180deg,#64162a,#7b1e2b 45%,#460d1a);
+ box-shadow:inset 0 -60px 90px rgba(0,0,0,.5),inset 0 40px 70px rgba(0,0,0,.4)}
+.door.left{transform-origin:left center}
+.door.right{transform-origin:right center}
+.door:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.55));opacity:0;transition:opacity 1.9s;pointer-events:none}
+.door.right:after{background:linear-gradient(270deg,transparent,rgba(0,0,0,.55))}
+#doors.open .door.left{transform:rotateY(-74deg)}
+#doors.open .door.right{transform:rotateY(74deg)}
+#doors.open .door:after{opacity:1}
+.doorArch{box-shadow:inset 0 0 0 6px rgba(217,188,106,.16),inset 0 0 70px rgba(0,0,0,.55),0 2px 0 rgba(255,240,200,.25)}
+.doorKnob{position:absolute;top:52%;width:34px;height:34px;border-radius:50%;z-index:3;
+ background:radial-gradient(circle at 32% 28%,#fff6d8,#e8cf8a 38%,#b8912f 68%,#6e5220);
+ box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 -5px 10px rgba(90,60,8,.55),0 0 0 5px rgba(217,188,106,.28)}
+.door.left .doorKnob{right:26px}.door.right .doorKnob{left:26px}
+.doorLight{position:absolute;left:50%;top:0;bottom:0;width:7px;margin-left:-3.5px;z-index:4;pointer-events:none;opacity:.55;
+ background:linear-gradient(180deg,transparent,rgba(255,240,200,.95) 22%,#fffbe9 50%,rgba(255,240,200,.95) 78%,transparent);
+ filter:blur(2px);box-shadow:0 0 26px 8px rgba(255,226,160,.65);transition:transform 1.9s cubic-bezier(.6,.05,.25,1),opacity 1.9s}
+#doors.open .doorLight{transform:scaleX(46);opacity:.92}
+.doorFloor{position:absolute;left:0;right:0;bottom:0;height:15%;z-index:3;pointer-events:none;
+ background:linear-gradient(180deg,transparent,rgba(20,4,10,.72)),repeating-linear-gradient(90deg,rgba(255,230,180,.05) 0 46px,transparent 46px 92px);
+ transform:perspective(500px) rotateX(38deg);transform-origin:bottom}
+#doorSeal{border-radius:47% 53% 52% 48%/54% 46% 55% 45%;position:relative;
+ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.7),transparent 34%),var(--sealBg);
+ box-shadow:0 16px 38px rgba(0,0,0,.6),inset 0 -8px 16px rgba(0,0,0,.32),inset 0 6px 12px rgba(255,255,255,.35);text-shadow:0 2px 3px rgba(0,0,0,.4)}
+/* saudi gate halves swing on hinges too (realistic gate photo) */
+body[data-theme="saudi"] .door{transition:transform 2.1s cubic-bezier(.6,.05,.25,1)}
+body[data-theme="saudi"] #doors.open .door.left{transform:rotateY(-70deg) scale(1.03)}
+body[data-theme="saudi"] #doors.open .door.right{transform:rotateY(70deg) scale(1.03)}
+body[data-theme="saudi"] .doorKnob{display:none}
+@media(prefers-reduced-motion:reduce){
+ #envelope,#giftBox,.envShadow,.gbShadow{animation:none}
+ .envFlap,.envCard,.gbLid,.gbCard,.door,.doorLight,.coverBurst i{transition-duration:.01s!important;animation-duration:.01s!important}
+}
 </style>
 </head>
 <body data-theme="ivory">
 <div id="doors" class="hidden">
-  <div class="door left"><div class="doorArch"></div></div>
-  <div class="door right"><div class="doorArch"></div></div>
+  <div class="doorLight" aria-hidden="true"></div>
+  <div class="door left"><div class="doorArch"></div><div class="doorKnob" aria-hidden="true"></div></div>
+  <div class="door right"><div class="doorArch"></div><div class="doorKnob" aria-hidden="true"></div></div>
+  <div class="doorFloor" aria-hidden="true"></div>
   <div class="doorCenter">
     <div class="small" id="doorOccasion">دعوة زفاف</div>
     <h1><span id="doorGroom"></span> <span style="color:#d9bc6a">&amp;</span> <span id="doorBride"></span></h1>
@@ -414,18 +527,27 @@ button:active{transform:scale(.97)}
   <img loading="lazy" decoding="async" class="coverRoses" id="coverRoses" src="assets/bouquet.jpg" alt="">
   <div class="chandelier c1">✦</div><div class="chandelier c2">✦</div><div class="chandelier c3">✦</div>
   <div id="envelope">
+    <div class="envShadow" aria-hidden="true"></div>
     <div class="envBody"></div>
     <div class="envCard">
       <div class="small" id="cOccasion">دعوة زفاف</div>
       <h1><span id="cGroom"></span> <span style="color:var(--accent)">&amp;</span> <span id="cBride"></span></h1>
       <div class="date" id="cDate"></div>
     </div>
+    <div class="envPocket" aria-hidden="true"></div>
     <div class="envFlap"></div>
+    <div class="coverBurst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <button id="seal" aria-label="فتح الدعوة"></button>
   </div>
   <div id="giftBox" class="hidden" role="button" aria-label="فتح صندوق الهدية">
     <div class="gbGlow"></div>
+    <div class="gbShadow" aria-hidden="true"></div>
+    <div class="gbSide" aria-hidden="true"></div>
     <div class="gbBody"></div>
+    <div class="gbInside" aria-hidden="true"></div>
+    <div class="gbRays" aria-hidden="true"></div>
+    <div class="gbCard" aria-hidden="true"><small>دعوة فرح</small><span>✦</span></div>
+    <div class="coverBurst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="gbLid"></div>
     <div class="gbBow"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12 5.5 7.5a2.4 2.4 0 1 0 0 9Z"/><path d="m12 12 6.5-4.5a2.4 2.4 0 1 1 0 9Z"/><circle cx="12" cy="12" r="1.6"/><path d="m10.8 13.4-1.6 6M13.2 13.4l1.6 6"/></svg></div>
     <div class="gbTag" id="gbTag"></div>
@@ -980,7 +1102,7 @@ function openCover(){
     $('bottomNav').classList.remove('hidden');document.body.classList.add('hasNav');
     initSlider();initCalendar();initNav();
     (function(){var v=$('heroVideo');if(!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)playHeroVideo();else v.pause();});},{threshold:.08}).observe($('hero'));})();initTimelineProgress();renderGuestbook();
-  },1500);
+  },coverType==='doors'?1950:1650);
 }
 $('seal').addEventListener('click',openCover);
 $('doorSeal').addEventListener('click',openCover);
