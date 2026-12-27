@@ -3,58 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دعوة زواج رقمية فاخرة</title>
+<title>دعوتنا — دعوات إلكترونية فاخرة لكل مناسبة</title>
+<meta name="description" content="صمّم دعوة زفاف أو جرتق أو حنة أو تخرج إلكترونية فاخرة في دقائق: غلاف تفاعلي، عدّ تنازلي، خريطة، موسيقى، تأكيد حضور ودفتر تهانٍ، وشاركها برابط واحد على واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:#fdfaf2;color:#2e2a1c;text-align:center}
-h1,h2{font-family:Amiri,Cairo,serif}
-.hero{background:linear-gradient(rgba(40,36,16,.5),rgba(40,36,16,.65)),url('assets/rings.jpg') center/cover;color:#fff;padding:80px 22px}
-.hero h1{font-size:clamp(2.4rem,9vw,4rem);margin:.2em 0}
-.hero p{font-size:1.2rem;line-height:2}
-.orn{color:#d9bc6a;letter-spacing:.4em;font-size:1.3rem}
-main{max-width:820px;margin:0 auto;padding:40px 22px 70px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:30px 0}
-.feat{background:#fffdf6;border:2px solid #ecdfb8;border-radius:18px;padding:22px;line-height:1.9}
-.feat img{width:100%;height:140px;object-fit:cover;border-radius:12px}
-.btn{display:inline-block;background:linear-gradient(135deg,#d9bc6a,#b8912f);color:#2e2a12;padding:16px 42px;border-radius:999px;font-size:1.15rem;font-weight:800;text-decoration:none;box-shadow:0 10px 28px rgba(184,145,47,.4)}
-.priceBox{background:#fffdf6;border:3px solid #d9bc6a;border-radius:22px;padding:26px;line-height:2;margin:30px 0}
-.priceBox .price{font-family:Amiri,serif;font-size:2.4rem;color:#7b1e2b}
-.mono{direction:ltr;word-break:break-all;background:#faf3dd;border-radius:10px;padding:9px 12px}
+:root{--bg:#fdfaf2;--ink:#2e2a1c;--gold:#b8912f;--gold2:#d9bc6a;--wine:#7b1e2b;--card:#fffdf6;--line:#ecdfb8}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:Amiri,Cairo,serif}
+a{text-decoration:none}
 .hidden{display:none!important}
-.wide{width:100%;border-radius:22px;border:4px solid #fff;box-shadow:0 18px 45px rgba(90,82,40,.25)}
+header.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(253,250,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Amiri,serif;font-size:1.7rem;font-weight:700;color:var(--wine)}
+.logo .mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff8e1;font-family:Cinzel,serif;font-size:.95rem;background:radial-gradient(circle at 35% 30%,#f6dd8f,var(--gold) 58%,#7d5f12);box-shadow:0 8px 20px rgba(140,110,40,.4)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--wine),#a4133c);color:#fff;padding:14px 34px;border-radius:999px;font-size:1.08rem;font-weight:800;box-shadow:0 12px 30px rgba(123,30,43,.35);border:none;cursor:pointer;font-family:inherit}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2e2a12}
+.btn.ghost{background:#fff;color:var(--wine);border:2px solid var(--wine);box-shadow:none}
+.hero{padding:130px 22px 70px;text-align:center;background:radial-gradient(ellipse at 50% -10%,rgba(255,236,190,.95),transparent 55%),linear-gradient(180deg,#fffdf4,#f7ecd2)}
+.hero .orn{color:var(--gold);letter-spacing:.4em;font-size:1.3rem}
+.hero h1{font-size:clamp(2.4rem,8vw,4.2rem);margin:.2em 0;line-height:1.35;color:var(--wine)}
+.hero p.lead{font-size:1.25rem;line-height:2;max-width:680px;margin:0 auto 26px}
+.heroBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.phone{width:min(320px,84vw);margin:48px auto 0;background:#1c1a14;border-radius:44px;padding:12px;box-shadow:0 40px 90px rgba(80,60,20,.45);transform:rotate(-2deg)}
+.phone .screen{border-radius:34px;overflow:hidden;position:relative;background:#000;aspect-ratio:9/18.5}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(30,10,15,.78))}
+.phone .cap{position:absolute;left:0;right:0;bottom:26px;z-index:2;color:#fff;text-align:center}
+.phone .cap .small{letter-spacing:.3em;color:#ffe9b0;font-size:.8rem}
+.phone .cap h3{margin:.1em 0;font-size:2rem}
+.phone .cap .seal{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;margin-top:10px;font-family:Cinzel,serif;font-weight:700;color:#fff8e1;background:radial-gradient(circle at 35% 30%,#f6dd8f,var(--gold) 58%,#7d5f12);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+main{max-width:1080px;margin:0 auto;padding:20px 22px 80px}
+section.blk{padding:56px 0 10px;text-align:center}
+section.blk h2{font-size:2.3rem;color:var(--wine);margin:0 0 8px}
+section.blk .sub{color:#8a7a4a;font-size:1.1rem;line-height:1.9;max-width:640px;margin:0 auto}
+.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 8px}
+.cat{padding:12px 26px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:1.02rem;cursor:pointer;font-family:inherit;color:var(--ink)}
+.cat.sel{background:linear-gradient(135deg,var(--wine),#a4133c);color:#fff;border-color:var(--wine)}
+.cat.soon{opacity:.55;cursor:default}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:30px}
+.tpl{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(90,70,20,.1)}
+.tpl .ph{border-radius:26px;overflow:hidden;border:7px solid #1c1a14;aspect-ratio:9/15;position:relative;background:#000}
+.tpl .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tpl .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.tpl .ph span{position:absolute;left:0;right:0;bottom:12px;z-index:2;color:#fff;font-family:Amiri,serif;font-size:1.25rem}
+.tpl h3{margin:14px 0 4px;font-size:1.35rem;color:var(--wine)}
+.tpl p{margin:0 0 14px;color:#8a7a4a;line-height:1.8;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px;text-align:right}
+.feat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;line-height:1.9}
+.feat .ic{font-size:2rem}
+.feat h3{margin:8px 0 4px;font-size:1.4rem;color:var(--wine)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+.step{background:#fff;border:2px solid var(--line);border-radius:24px;padding:30px 22px;line-height:1.9}
+.step .n{width:58px;height:58px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-family:Amiri,serif;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 24px rgba(140,110,40,.4)}
+.step h3{color:var(--wine);font-size:1.45rem;margin:14px 0 6px}
+.priceCard{max-width:520px;margin:36px auto 0;background:var(--card);border:3px solid var(--gold2);border-radius:28px;padding:36px 28px;box-shadow:0 24px 55px rgba(140,110,40,.22);line-height:2}
+.priceCard .price{font-family:Amiri,serif;font-size:3rem;color:var(--wine);line-height:1.3}
+.priceCard ul{text-align:right;line-height:2.2;font-size:1.05rem;padding-right:22px}
+.mono{direction:ltr;word-break:break-all;background:#faf3dd;border-radius:10px;padding:9px 12px}
+.faq{max-width:760px;margin:32px auto 0;text-align:right}
+.faq details{background:#fff;border:2px solid var(--line);border-radius:16px;margin-bottom:12px;padding:4px 20px}
+.faq summary{cursor:pointer;font-weight:800;font-size:1.1rem;padding:14px 0;color:var(--wine)}
+.faq p{line-height:2;margin:0 0 16px}
+.cta{margin-top:70px;border-radius:30px;padding:56px 24px;color:#fff;background:linear-gradient(rgba(60,8,20,.72),rgba(60,8,20,.82)),url('assets/hall.jpg') center/cover}
+.cta h2{color:#ffe9b0;font-size:2.4rem;margin:0 0 10px}
+.cta p{font-size:1.15rem;line-height:2}
+footer{text-align:center;padding:44px 20px 60px;color:#8a7a4a;border-top:1px solid var(--line);line-height:2}
+footer .logo{justify-content:center}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="orn">✦ ❧ ✦</div>
-  <h1>دعوة زواج رقمية فاخرة</h1>
-  <p>غلاف أنيق باسم العروسين، عدّ تنازلي، تفاصيل القاعة والخريطة،<br>صور وفيديو وموسيقى، وتأكيد حضور يصلك واتساب.</p>
-  <a class="btn" id="orderBtn" href="https://wa.me/249000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D8%B9%D9%88%D8%A9%20%D8%B2%D9%88%D8%A7%D8%AC%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9">اطلب دعوتك عبر واتساب</a>
+<header class="top">
+  <a class="logo" href="#"><span class="mark">D ✦</span> دعوتنا</a>
+  <a class="btn" id="createBtn" href="#price">أنشئ دعوتك</a>
 </header>
+
+<div class="hero">
+  <div class="orn">✦ ❧ ✦</div>
+  <h1>دعوة إلكترونية فاخرة<br>لأجمل ليالي العمر</h1>
+  <p class="lead">غلاف تفاعلي يفتحه ضيوفك بضغطة، عدّ تنازلي، خريطة القاعة، موسيقى، تأكيد حضور ودفتر تهانٍ — كلها في رابط واحد ترسله واتساب، وتجهز في دقائق.</p>
+  <div class="heroBtns">
+    <a class="btn" href="#templates">شاهد القوالب</a>
+    <a class="btn ghost" href="invite.html">معاينة دعوة حية</a>
+  </div>
+  <div class="phone"><div class="screen">
+    <img src="assets/couple.jpg" alt="دعوة زفاف على الهاتف">
+    <div class="cap"><div class="small">دعوة زفاف</div><h3>محمد &amp; فاطمة</h3><div class="seal">M ✦ F</div></div>
+  </div></div>
+</div>
+
 <main>
-  <img class="wide" src="assets/hall.jpg" alt="قاعة زفاف فاخرة">
+<section class="blk" id="templates">
+  <h2>قوالب لكل مناسبة</h2>
+  <p class="sub">تسعة استايلات كاملة، كل استايل ثيم مختلف بألوانه وزخارفه وغلافه معبّر عن اسمه. اضغط معاينة وشوف الدعوة بنفسك.</p>
+  <div class="cats" id="cats"></div>
+  <div class="tpls" id="tpls"></div>
+</section>
+
+<section class="blk">
+  <h2>مزايا دعوتك</h2>
+  <p class="sub">تجربة ضيف كاملة من أول ضغطة على الختم لحد تأكيد الحضور.</p>
   <div class="grid">
-    <div class="feat"><h2>غلاف فاخر</h2>اسم العريس والعروس بخط عربي فاخر وتاريخ الزفاف وزر فتح الدعوة مع الموسيقى.</div>
-    <div class="feat"><img src="assets/bouquet.jpg" alt="باقة ورد"><h2>ذكرياتكما</h2>معرض صور وفيديو وقصة الحب بتصميم عاجي وذهبي أنيق.</div>
-    <div class="feat"><h2>تأكيد الحضور</h2>الضيف يؤكد حضوره وعدد مرافقيه، ويصلك التأكيد مباشرة على واتساب.</div>
-    <div class="feat"><h2>كل التفاصيل</h2>العد التنازلي، برنامج الحفل، موقع القاعة على الخريطة، وملاحظات للضيوف.</div>
-    <div class="feat"><h2>غلافان للاختيار</h2>ظرف بختم ذهبي يُضغط فينفتح، أو صندوق هدية ثلاثي الأبعاد يفتح بحركة وتوهج.</div>
-    <div class="feat"><h2>تسعة استايلات كاملة</h2>الجرتق والحنة السودانية، الكاجول، أعراس الحدائق، الفرح المصري والسوداني الشعبي وغيرها — كل استايل ثيم كامل معبّر عن اسمه.</div>
-    <div class="feat"><h2>إنشاء في دقائق</h2>خطوات مرقّمة واضحة: القالب، بيانات العروسين، المكان والخريطة، الترحيب، البرنامج، الموسيقى، التواصل — مع معاينة حية.</div>
-    <div class="feat"><h2>بطاقة وفيديو ومتابعة</h2>بطاقة دعوة صورة وفيديو معاينة للمشاركة، ولوحة متابعة لردود الحضور والتهاني.</div>
+    <div class="feat"><div class="ic">💌</div><h3>غلاف تفاعلي</h3>ظرف بختم ذهبي، أو صندوق هدية، أو بابان مخمليان ينفتحان على صورة العروسين مع الموسيقى.</div>
+    <div class="feat"><div class="ic">⏳</div><h3>عدّ تنازلي وتقويم</h3>عدّاد حي لليلة العمر وبطاقة تقويم شهرية بيوم الفرح مميّز وزر إضافة للتقويم.</div>
+    <div class="feat"><div class="ic">📍</div><h3>المكان والخريطة</h3>تفاصيل القاعة وزر موقع يفتح خرائط جوجل، وبرنامج الحفل خطوة بخطوة.</div>
+    <div class="feat"><div class="ic">🎵</div><h3>موسيقى وصور وفيديو</h3>موسيقى تبدأ مع فتح الدعوة، معرض صور وفيديو وقصة حبكما.</div>
+    <div class="feat"><div class="ic">✅</div><h3>تأكيد الحضور</h3>الضيف يؤكد حضوره وعدد مرافقيه ويصلك التأكيد واتساب، مع لوحة متابعة للردود.</div>
+    <div class="feat"><div class="ic">📖</div><h3>دفتر التهانٍ</h3>ضيوفك يكتبون تهانيهم داخل الدعوة وتصلك مع تأكيد الحضور.</div>
+    <div class="feat"><div class="ic">🖼️</div><h3>بطاقة وفيديو للمشاركة</h3>بطاقة دعوة صورة وفيديو معاينة متحرك لحالة واتساب ومنشوراتك.</div>
+    <div class="feat"><div class="ic">✨</div><h3>تحسين ذكي للنصوص</h3>زر واحد يصيغ رسالة الترحيب وقصتكما بأسلوب أجمل، مع قبل/بعد وقبول أو تراجع.</div>
   </div>
-  <div class="priceBox hidden" id="priceBox">
-    <h2>سعر الدعوة</h2>
-    <div class="price" id="priceText"></div>
-    <div id="payText"></div>
-    <div class="mono hidden" id="payAccount"></div>
+</section>
+
+<section class="blk">
+  <h2>كيف تعمل؟</h2>
+  <p class="sub">ثلاث خطوات بس ودعوتك جاهزة للإرسال.</p>
+  <div class="steps">
+    <div class="step"><div class="n">١</div><h3>اطلب وادفع</h3>تواصل معنا واتساب وحوّل قيمة الدعوة بنكك أو فوري، وارسل الإيصال.</div>
+    <div class="step"><div class="n">٢</div><h3>صمّم دعوتك</h3>يوصلك رابط إنشاء خاص وكلمة سرك، املأ بياناتكما واختر الاستايل والغلاف والموسيقى مع معاينة حية.</div>
+    <div class="step"><div class="n">٣</div><h3>شارك وتابع</h3>انسخ رابط الدعوة وارسله لضيوفك واتساب، وتابع تأكيدات الحضور والتهاني.</div>
+  </div>
+</section>
+
+<section class="blk" id="price">
+  <h2>سعر واحد، كل شيء مشمول</h2>
+  <div class="priceCard">
+    <div id="priceKnown" class="hidden">
+      <div class="price" id="priceText"></div>
+      <div id="payText"></div>
+      <div class="mono hidden" id="payAccount"></div>
+    </div>
+    <div id="priceAsk"><div class="price">اسألنا عن السعر</div><p>راسلنا واتساب وحنرد عليك بالسعر وطريقة الدفع طوالي.</p></div>
+    <ul>
+      <li>كل الاستايلات التسعة والأغلفة الثلاثة</li>
+      <li>عدّ تنازلي وخريطة وبرنامج حفل وموسيقى</li>
+      <li>تأكيد حضور ودفتر تهانٍ عبر واتساب</li>
+      <li>بطاقة صورة وفيديو معاينة للمشاركة</li>
+      <li>رابط دعوة واحد يشتغل على كل الهواتف</li>
+    </ul>
     <p>الدفع يدوي: حوّل المبلغ، ثم ارسل إيصال التحويل واتساب، وحنرسل ليك رابط إنشاء دعوتك وكلمة سرك الخاصة.</p>
-    <a class="btn" id="orderBtn2" target="_blank" rel="noopener">اطلب وارسل الإيصال واتساب</a>
+    <a class="btn" id="orderBtn" href="https://wa.me/249000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D8%B9%D9%88%D8%A9%20%D8%B2%D9%88%D8%A7%D8%AC%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9">اطلب دعوتك عبر واتساب</a>
   </div>
-  <a class="btn" href="invite.html">شاهد نموذج الدعوة</a>
+</section>
+
+<section class="blk">
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>كيف تصل الدعوة لضيوفي؟</summary><p>برابط واحد ترسله واتساب أو أي تطبيق مراسلة، يفتح على أي هاتف بدون تثبيت أي تطبيق.</p></details>
+    <details><summary>كيف أدفع؟</summary><p>الدفع يدوي بالتحويل عبر بنكك أو فوري، ثم ترسل إيصال التحويل واتساب ونرسل لك رابط إنشاء دعوتك وكلمة سرك الخاصة.</p></details>
+    <details><summary>هل أقدر أعدّل الدعوة بعد إنشائها؟</summary><p>كلمة سر الإنشاء تعمل مرتين: مرة للإنشاء ومرة للتعديل وإعادة التوليد، فاحتفظ بها ولا تشاركها.</p></details>
+    <details><summary>كيف أعرف من أكّد الحضور؟</summary><p>كل ضيف يؤكد حضوره من داخل الدعوة فيصلك التأكيد وتهنئته على واتسابك مباشرة، وعندك لوحة متابعة تجمع الردود.</p></details>
+    <details><summary>هل تشتغل الدعوة بدون إنترنت؟</summary><p>الرابط يحتاج إنترنت للفتح، وعندك أيضاً ملف دعوة مستقل تقدر ترسله كملف ويشتغل بدون إنترنت.</p></details>
+    <details><summary>عندي مناسبة غير الزفاف، هل تنفع؟</summary><p>نعم، عندنا قوالب جرتق وحنة سودانية وتخرج وفعاليات، وقوالب أعياد الميلاد قريباً.</p></details>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>ليلة عمرك تستاهل دعوة تليق بها</h2>
+  <p>ابدأ هسه وخلي ضيوفك يعيشوا الفرحة من أول ضغطة على الختم.</p>
+  <a class="btn gold" id="ctaBtn" href="#price">أنشئ دعوتك الآن</a>
+</div>
 </main>
+
+<footer>
+  <a class="logo" href="#"><span class="mark">D ✦</span> دعوتنا</a>
+  <p>دعوات إلكترونية فاخرة لكل مناسبة — زفاف، جرتق، حنة، تخرج وفعاليات.<br>© دعوتنا — كل الحقوق محفوظة</p>
+</footer>
+
 <script>
 'use strict';
 /*SHOP-SETTINGS-START*/
@@ -64,25 +181,72 @@ function loadShop(storage){
     return (v&&typeof v==='object')?v:{};}catch(e){return {};}
 }
 /*SHOP-SETTINGS-END*/
+/*TEMPLATES-START*/
+var CATEGORIES=[
+ {id:'wedding',name:'زفاف وخطوبة'},
+ {id:'sudanese',name:'جرتق وحنة'},
+ {id:'grad',name:'تخرج'},
+ {id:'events',name:'فعاليات'},
+ {id:'birthday',name:'ميلاد — قريباً',soon:true}
+];
+var TEMPLATES=[
+ {theme:'ivory',cat:'wedding',name:'العاجي الذهبي الفاخر',desc:'ثريات وذهب ونقشة أرابيسك',img:'assets/rings.jpg'},
+ {theme:'burgundy',cat:'wedding',name:'الوردي العنابي الرومانسي',desc:'قلوب وورود وبطاقات ناعمة',img:'assets/bouquet.jpg'},
+ {theme:'olive',cat:'wedding',name:'الزيتي الملكي',desc:'أوراق زيتون وإطار ملكي',img:'assets/hall.jpg'},
+ {theme:'garden',cat:'wedding',name:'أعراس الحدائق',desc:'أوراق وزهور وبطاقات دائرية',img:'assets/garden.jpg'},
+ {theme:'casual',cat:'wedding',name:'الكاجول العصري',desc:'نظيف وحاد بلا زخارف',img:'assets/casual.jpg'},
+ {theme:'jirtig',cat:'sudanese',name:'الجرتق السوداني',desc:'أحمر قانٍ وذهب وخرز وهلال',img:'assets/jirtig.jpg'},
+ {theme:'henna',cat:'sudanese',name:'الحنة السودانية',desc:'ماندالا حنة وعنابي وذهبي',img:'assets/henna.jpg'},
+ {theme:'sudanese',cat:'sudanese',name:'الفرح السوداني الشعبي',desc:'مثلثات تراثية وألوان ترابية',img:'assets/sudanese.jpg'},
+ {theme:'egyptian',cat:'events',name:'الفرح المصري الشعبي',desc:'أزرق ملكي ونجوم وأشرطة ملونة',img:'assets/egyptian.jpg'},
+ {theme:'casual',cat:'grad',name:'تخرج عصري',desc:'هوية نظيفة لحفل التخرج',img:'assets/casual.jpg'},
+ {theme:'olive',cat:'grad',name:'تخرج ملكي',desc:'زيتي وذهبي بوقار',img:'assets/hall.jpg'},
+ {theme:'ivory',cat:'events',name:'فعالية فاخرة',desc:'عاجي وذهبي للمناسبات الرسمية',img:'assets/rings.jpg'}
+];
+function templatesFor(cat){return TEMPLATES.filter(function(t){return t.cat===cat;});}
+function previewLink(theme){
+  var d={groom:'محمد',bride:'فاطمة',theme:theme,occasion:'دعوة زفاف',coverType:'doors',
+    verse:'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+    welcome:'بكل الحب والفرح ندعوكم لمشاركتنا أجمل ليالي العمر.',
+    date:'2027-02-14',time:'20:00',hall:'قاعة النيل للاحتفالات',city:'أم درمان',map:'',
+    program:[{t:'19:30',x:'استقبال الضيوف'},{t:'20:30',x:'دخول العروسين'},{t:'21:30',x:'العشاء'}],
+    photos:[],videos:[],music:'',musicChoice:'oud',coverPhoto:'',story:'',family:'آل محمد وآل فاطمة يتشرفون بدعوتكم',
+    notes:'',rsvpPhone:'249000000000',rsvpEnabled:true,rsvpMax:10,contactWhats:'',rsvpDeadline:''};
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return 'invite.html#d='+b64;
+}
+/*TEMPLATES-END*/
 (function(){
+  var catsEl=document.getElementById('cats'),tplsEl=document.getElementById('tpls');
+  function render(cat){
+    catsEl.querySelectorAll('.cat').forEach(function(b){b.classList.toggle('sel',b.dataset.cat===cat);});
+    tplsEl.innerHTML=templatesFor(cat).map(function(t){
+      return '<div class="tpl"><div class="ph"><img src="'+t.img+'" alt=""><span>محمد &amp; فاطمة</span></div>'+
+        '<h3>'+t.name+'</h3><p>'+t.desc+'</p>'+
+        '<a class="btn gold" target="_blank" rel="noopener" href="'+previewLink(t.theme)+'">معاينة</a></div>';
+    }).join('')||'<p>قريباً</p>';
+  }
+  CATEGORIES.forEach(function(c){
+    var b=document.createElement('button');b.className='cat'+(c.soon?' soon':'');
+    b.dataset.cat=c.id;b.textContent=c.name;
+    if(!c.soon)b.addEventListener('click',function(){render(c.id);});
+    catsEl.appendChild(b);
+  });
+  render('wedding');
   var shop=loadShop(localStorage);
   var whats=String(shop.whats||'').replace(/\D/g,'');
   var orderLink=whats?('https://wa.me/'+whats+'?text='+encodeURIComponent('عايز دعوة زواج رقمية')):null;
-  if(orderLink)document.getElementById('orderBtn').href=orderLink;
+  if(orderLink){document.getElementById('orderBtn').href=orderLink;}
   if(shop.price){
-    document.getElementById('priceBox').classList.remove('hidden');
-    document.getElementById('priceText').textContent=
-      Number(shop.price).toLocaleString('ar')+' جنيه';
+    document.getElementById('priceKnown').classList.remove('hidden');
+    document.getElementById('priceAsk').classList.add('hidden');
+    document.getElementById('priceText').textContent=Number(shop.price).toLocaleString('ar')+' جنيه';
     var pay='';
     if(shop.method)pay+='طريقة الدفع: '+shop.method+'\n';
     if(shop.accountName)pay+='اسم صاحب الحساب: '+shop.accountName;
     document.getElementById('payText').innerText=pay;
-    if(shop.account){
-      var acc=document.getElementById('payAccount');
-      acc.textContent=shop.account;acc.classList.remove('hidden');
-    }
-    var b2=document.getElementById('orderBtn2');
-    if(orderLink)b2.href=orderLink;else b2.classList.add('hidden');
+    if(shop.account){var acc=document.getElementById('payAccount');
+      acc.textContent=shop.account;acc.classList.remove('hidden');}
   }
 })();
 </script>

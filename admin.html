@@ -95,7 +95,7 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
 #wizardNav{display:flex;gap:10px;justify-content:space-between;margin:4px 0 18px}
 #wizardNav button{flex:1;padding:15px}
 #wizardNav button:disabled{opacity:.45;cursor:default}
-.coverGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.coverGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
 .coverCard{border:3px solid #ecdfb8;border-radius:16px;padding:18px 10px;background:#fff;cursor:pointer;text-align:center}
 .coverCard.sel{border-color:#7b1e2b;box-shadow:0 10px 24px rgba(123,30,43,.22)}
 .coverCard .ic{font-size:2.6rem}
@@ -137,6 +137,7 @@ button.alt{background:#fff;color:#8a6d1f;border:2px solid #b8912f}
   <div class="coverGrid" id="coverGrid">
     <div class="coverCard sel" data-cover="envelope"><div class="ic">✉️</div><b>ظرف بختم</b><br><small>يضغط الضيف الختم الذهبي فينفتح الظرف</small></div>
     <div class="coverCard" data-cover="giftbox"><div class="ic">🎁</div><b>صندوق هدية</b><br><small>صندوق ثلاثي الأبعاد يفتح بحركة وتوهج</small></div>
+    <div class="coverCard" data-cover="doors"><div class="ic">🚪</div><b>بابان مخمليان</b><br><small>بابان عنابيان بإطار ذهبي مقوّس وختم نابض ينفتحان على الدعوة</small></div>
   </div>
   <p class="note">كل استايل ثيم كامل مختلف: ألوانه ونقوشه وغلاف ظرفه وختمه وبطاقاته وعدّاده وخطه، ويظهر في المعاينة والدعوة النهائية كما في المعاينة المصغرة.</p>
 </section>

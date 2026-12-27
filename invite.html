@@ -179,9 +179,116 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
 #giftBox.open{transform:scale(1.06)}
 #cover.gone #giftBox{transform:scale(1.3) translateY(30px);opacity:0}
 .deadlineNote{font-weight:800;color:var(--accent)}
+
+/* ===== Velvet doors cover ===== */
+#doors{position:fixed;inset:0;z-index:61;overflow:hidden;background:#2a0a12}
+.door{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.6s cubic-bezier(.65,0,.25,1);
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 14px,rgba(255,255,255,.05) 14px 26px,rgba(0,0,0,.12) 26px 40px),linear-gradient(180deg,#5c1224,#7b1e2b 45%,#4d0f1c)}
+.door.left{left:0;border-right:3px solid #d9bc6a}
+.door.right{right:0;border-left:3px solid #d9bc6a}
+.doorArch{position:absolute;inset:5% 7%;border:3px solid rgba(217,188,106,.85);border-radius:999px 999px 18px 18px;box-shadow:inset 0 0 0 6px rgba(217,188,106,.18),inset 0 0 60px rgba(0,0,0,.45)}
+#doors.open .door.left{transform:translateX(-102%)}
+#doors.open .door.right{transform:translateX(102%)}
+#doors.gone{opacity:0;pointer-events:none;transition:opacity .8s}
+.doorCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;color:#ffe9b0;width:min(420px,92vw);transition:opacity .6s,transform .6s}
+#doors.open .doorCenter{opacity:0;transform:translate(-50%,-58%) scale(1.12);pointer-events:none}
+.doorCenter .small{letter-spacing:.32em;color:#f3d194}
+.doorCenter h1{font-family:var(--headFont);font-size:clamp(2.2rem,9vw,3.4rem);margin:.15em 0;line-height:1.3;text-shadow:0 8px 34px rgba(0,0,0,.7)}
+.doorCenter .date{color:#ffe9bd}
+#doorSeal{width:104px;height:104px;border-radius:50%;border:none;cursor:pointer;margin-top:26px;
+ background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9a227 55%,#7d5f12);color:#fff8e1;
+ font-family:Cinzel,Georgia,serif;font-size:1.5rem;font-weight:700;direction:ltr;
+ box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 0 0 5px rgba(255,248,220,.35),inset 0 0 0 10px rgba(120,90,20,.4);
+ animation:sealPulse 1.8s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{transform:scale(1);box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 0 rgba(217,188,106,.55)}50%{transform:scale(1.09);box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 22px rgba(217,188,106,0)}}
+.doorHint{margin-top:18px;font-family:Amiri,serif;font-size:1.3rem;color:#ffe9bd}
+/* music floating bars */
+#musicBtn{display:grid;place-items:center}
+#musicBtn .bars{display:flex;align-items:flex-end;gap:3px;height:22px}
+#musicBtn .bars i{width:4px;background:var(--accent);border-radius:2px;height:6px}
+#musicBtn.playing .bars i{animation:eq 1s ease-in-out infinite}
+#musicBtn.playing .bars i:nth-child(2){animation-delay:.2s}
+#musicBtn.playing .bars i:nth-child(3){animation-delay:.4s}
+#musicBtn.playing .bars i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:6px}50%{height:22px}}
+/* glass intro slider */
+.glassWrap{position:relative;max-width:640px;margin:24px auto 0}
+.glassSlide{display:none;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.8);
+ border-radius:var(--radius);padding:38px 28px;box-shadow:0 20px 50px rgba(90,70,20,.18);min-height:230px}
+.glassSlide.act{display:block;animation:slideIn .7s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.glassSlide .gTitle{font-family:var(--headFont);font-size:1.7rem;color:var(--deep);margin-bottom:10px}
+.glassSlide .gBody{font-size:1.18rem;line-height:2.1}
+.glassDots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.glassDots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:transparent;cursor:pointer;padding:0}
+.glassDots button.act{background:var(--accent)}
+/* calendar card */
+.calCard{background:var(--card);border:var(--cardBorder);border-radius:var(--radius);padding:28px 20px;box-shadow:0 16px 40px rgba(90,70,20,.13);max-width:480px;margin:22px auto 0}
+.calCard .calMonth{font-family:var(--headFont);font-size:1.8rem;color:var(--deep)}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.calGrid .dow{font-weight:800;color:var(--accent);font-size:.85rem;padding:6px 0}
+.calGrid .day{padding:10px 0;border-radius:50%;font-weight:600}
+.calGrid .day.mark{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(140,110,40,.45);animation:pulseDay 2s infinite}
+@keyframes pulseDay{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+/* alternating timeline with progress */
+.altTl{position:relative;max-width:620px;margin:30px auto 0;text-align:right}
+.altTl:before{content:"";position:absolute;top:0;bottom:0;right:50%;width:4px;transform:translateX(50%);background:var(--line);border-radius:4px}
+.altTl .prog{position:absolute;top:0;right:50%;width:4px;transform:translateX(50%);height:0;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:4px;transition:height .3s}
+.altEv{position:relative;width:46%;padding:16px 18px;margin-bottom:22px;background:var(--card);border:var(--cardBorder);border-radius:var(--radius);box-shadow:0 12px 30px rgba(90,70,20,.1)}
+.altEv:nth-child(odd){margin-right:54%}
+.altEv .dot{position:absolute;top:22px;width:18px;height:18px;border-radius:50%;background:var(--accent2);border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.altEv:nth-child(even) .dot{left:-8.5%}
+.altEv:nth-child(odd) .dot{right:-8.5%}
+.altEv .t{font-weight:800;color:var(--accent)}
+@media(max-width:560px){.altEv{width:78%}.altEv:nth-child(odd){margin-right:22%}.altTl:before,.altTl .prog{right:12px}.altEv .dot{right:-14%!important;left:auto!important}}
+/* simplified map */
+.mapBox{position:relative;height:230px;border-radius:var(--radius);overflow:hidden;border:var(--cardBorder);margin-top:20px;
+ background:linear-gradient(0deg,rgba(255,255,255,.25) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(150deg,#e8efdc,#d7e6c3 55%,#cfe0ef)}
+.mapBox .road{position:absolute;background:rgba(255,255,255,.9);box-shadow:0 0 0 2px rgba(180,170,140,.5)}
+.mapBox .r1{left:-5%;right:-5%;top:56%;height:22px;transform:rotate(-7deg)}
+.mapBox .r2{top:-5%;bottom:-5%;right:38%;width:20px;transform:rotate(9deg)}
+.mapBox .pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-100%);font-size:3rem;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:pinBob 1.8s ease-in-out infinite}
+@keyframes pinBob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}
+.mapBox .pinLabel{position:absolute;left:50%;top:62%;transform:translateX(-50%);background:#fff;border:2px solid var(--accent2);border-radius:999px;padding:6px 20px;font-weight:800;color:var(--deep);white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+/* RSVP counter */
+.counter{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
+.counter button{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);font-size:1.6rem;font-weight:800;cursor:pointer;line-height:1}
+.counter b{font-size:2rem;font-family:Amiri,serif;color:var(--deep);min-width:56px;text-align:center}
+/* guestbook */
+.gbList{margin-top:20px;display:grid;gap:12px;text-align:right}
+.gbItem{background:var(--card);border:var(--cardBorder);border-radius:var(--radius);padding:16px 20px;line-height:1.9}
+.gbItem b{color:var(--deep)}
+.gbItem .when{color:#8a7a4a;font-size:.85rem}
+/* closing scene */
+.closing{position:relative;border-radius:var(--radius);overflow:hidden;margin-top:24px;box-shadow:0 24px 55px rgba(90,60,20,.3)}
+.closing img{width:100%;height:420px;object-fit:cover;display:block}
+.closing:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(30,10,15,.8))}
+.closing .cap{position:absolute;left:0;right:0;bottom:30px;z-index:2;color:#fff}
+.closing .cap .names{font-family:var(--headFont);font-size:2.6rem}
+.closing .cap p{margin:6px 0 0;color:#ffe9bd}
+/* bottom nav */
+#bottomNav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:45;display:flex;gap:4px;
+ background:rgba(255,253,246,.94);backdrop-filter:blur(12px);border:2px solid var(--line);border-radius:999px;padding:8px 10px;box-shadow:0 18px 44px rgba(60,40,10,.28)}
+#bottomNav button{border:none;background:transparent;cursor:pointer;font-family:inherit;color:#8a7a4a;
+ display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 13px;border-radius:999px;font-size:.78rem;font-weight:700}
+#bottomNav button .ic{font-size:1.3rem;line-height:1}
+#bottomNav button.act{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+body.hasNav footer{padding-bottom:120px}
+#musicBtn{bottom:96px}
 </style>
 </head>
 <body data-theme="ivory">
+<div id="doors" class="hidden">
+  <div class="door left"><div class="doorArch"></div></div>
+  <div class="door right"><div class="doorArch"></div></div>
+  <div class="doorCenter">
+    <div class="small" id="doorOccasion">دعوة زفاف</div>
+    <h1><span id="doorGroom"></span> <span style="color:#d9bc6a">&amp;</span> <span id="doorBride"></span></h1>
+    <div class="date" id="doorDate"></div>
+    <button id="doorSeal" aria-label="فتح الدعوة"></button>
+    <div class="doorHint">اضغط الختم لفتح الدعوة</div>
+  </div>
+</div>
 <div id="cover">
   <img class="coverRoses" id="coverRoses" src="assets/bouquet.jpg" alt="">
   <div class="chandelier c1">✦</div><div class="chandelier c2">✦</div><div class="chandelier c3">✦</div>
@@ -217,10 +324,14 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
   </div>
 </header>
 
-<section>
+<section id="introSec">
   <div class="orn">✦ ❧ ✦</div>
-  <p class="verse" id="verse"></p>
-  <div class="card story" id="welcome" style="text-align:center"></div>
+  <div class="glassWrap" id="glassWrap">
+    <div class="glassSlide act"><div class="gTitle">من كتاب الله</div><div class="gBody verse" id="verse"></div></div>
+    <div class="glassSlide"><div class="gTitle">أهلاً وسهلاً بكم</div><div class="gBody" id="welcome"></div></div>
+    <div class="glassSlide"><div class="gTitle">دعاؤنا لكم</div><div class="gBody" id="dua">بارك الله لكم في أفراحكم كما بارك لنا في فرحتنا بحضوركم، وجمعنا وإياكم دائماً على خير ومحبة.</div></div>
+    <div class="glassDots" id="glassDots"></div>
+  </div>
 </section>
 
 <section>
@@ -236,12 +347,22 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
   </div>
 </section>
 
-<section>
+<section id="calSec">
+  <h2>يوم الفرح</h2>
+  <div class="calCard">
+    <div class="calMonth" id="calMonth"></div>
+    <div class="calGrid" id="calGrid"></div>
+    <button class="btn" id="calBtn2">إضافة للتقويم 🗓</button>
+  </div>
+</section>
+
+<section id="detailsSec">
   <h2>تفاصيل الاحتفال</h2>
   <img class="wide" id="hallImg" src="assets/hall.jpg" alt="قاعة الاحتفال">
   <div class="card">
     <div class="big" id="dWhen"></div>
     <div id="dWhere"></div>
+    <div class="mapBox" id="mapBox"><div class="road r1"></div><div class="road r2"></div><div class="pin">📍</div><div class="pinLabel" id="pinLabel"></div></div>
     <a class="btn" id="mapBtn" target="_blank" rel="noopener">موقع الاحتفال 📍</a>
     <button class="btn alt" id="calBtn">إضافة للتقويم 🗓</button>
   </div>
@@ -249,7 +370,7 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
 
 <section id="programSec">
   <h2>برنامج الحفل</h2>
-  <div class="timeline" id="program"></div>
+  <div class="altTl" id="program"><div class="prog" id="tlProg"></div></div>
 </section>
 
 <section id="gallerySec">
@@ -286,17 +407,38 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
     <label>الاسم الكريم</label>
     <input id="rsvpName" placeholder="اسمك">
     <label>عدد الأشخاص (أنت ومرافقوك)</label>
-    <input id="rsvpCount" type="number" min="1" max="20" value="1">
+    <div class="counter">
+      <button type="button" id="countPlus" aria-label="زيادة">+</button>
+      <b id="countVal">1</b>
+      <button type="button" id="countMinus" aria-label="إنقاص">−</button>
+    </div>
+    <input id="rsvpCount" type="hidden" value="1">
     <label>الحضور</label>
     <select id="rsvpAttend">
       <option value="حاضر بإذن الله">حاضر بإذن الله ✅</option>
       <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
     </select>
+    <label>ملاحظة (اختياري)</label>
+    <input id="rsvpNote" placeholder="مثال: حنصل متأخرين شوية">
     <label>تهنئة للعروسين (اختياري)</label>
     <textarea id="congrats" placeholder="اكتب تهنئتك الجميلة..."></textarea>
     <button class="btn" id="rsvpBtn" style="width:100%">إرسال عبر واتساب 💌</button>
     <p id="rsvpStatus" style="text-align:center"></p>
   </div>
+</section>
+
+<section id="guestbookSec">
+  <h2>دفتر التهانٍ</h2>
+  <p>اترك تهنئتك للعروسين هنا، وتصلهم مع تأكيد حضورك</p>
+  <div class="card" style="text-align:right">
+    <label>اسمك الكريم</label>
+    <input id="gbName" placeholder="اسمك">
+    <label>تهنئتك</label>
+    <textarea id="gbText" placeholder="ألف مبروك، بارك الله لكما وجمع بينكما في خير..."></textarea>
+    <button class="btn" id="gbBtn" style="width:100%">إرسال التهنئة 💌</button>
+    <p id="gbStatus" style="text-align:center"></p>
+  </div>
+  <div class="gbList" id="gbList"></div>
 </section>
 
 <section id="contactSec" class="hidden">
@@ -307,13 +449,21 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
   </div>
 </section>
 
+<section id="closingSec">
+  <div class="closing">
+    <img id="closingImg" src="assets/couple.jpg" alt="">
+    <div class="cap"><div class="names" id="closingNames"></div><p>ننتظركم بكل الشوق في ليلة العمر</p></div>
+  </div>
+</section>
+
 <footer>
   <div class="orn">✦ ❧ ✦</div>
   <div class="names" id="fNames"></div>
   <p>حضوركم يزيد فرحتنا بهجة، فلا تتأخروا علينا</p>
 </footer>
 </main>
-<button id="musicBtn" class="hidden" title="الموسيقى">♪</button>
+<button id="musicBtn" class="hidden" title="الموسيقى"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<nav id="bottomNav" class="hidden"><button data-target="hero"><span class="ic">🏠</span>الرئيسية</button><button data-target="detailsSec"><span class="ic">📍</span>التفاصيل</button><button data-target="programSec"><span class="ic">🕐</span>البرنامج</button><button data-target="gallerySec"><span class="ic">🖼️</span>الصور</button><button data-target="rsvpSec"><span class="ic">✅</span>التأكيد</button></nav>
 <audio id="music" loop></audio>
 
 <script>
@@ -377,21 +527,32 @@ $('seal').textContent=sealText(D);
 $('gbTag').textContent=sealText(D);
 $('gbGroom').textContent=D.groom;$('gbBride').textContent=D.bride;
 /*COVER-TYPE-START*/
-function normalizeCoverType(v){return v==='giftbox'?'giftbox':'envelope';}
+function normalizeCoverType(v){return (v==='giftbox'||v==='doors')?v:'envelope';}
 /*COVER-TYPE-END*/
 var coverType=normalizeCoverType(D.coverType);
 if(coverType==='giftbox'){
   $('envelope').classList.add('hidden');$('giftBox').classList.remove('hidden');
   $('tapHintText').textContent='اضغط صندوق الهدية لفتح الدعوة';
 }
+if(coverType==='doors'){
+  $('cover').classList.add('hidden');$('doors').classList.remove('hidden');
+}
+$('doorOccasion').textContent=occasion;
+$('doorGroom').textContent=D.groom;$('doorBride').textContent=D.bride;
+$('doorDate').textContent=fmtDate();
+$('doorSeal').textContent=sealText(D);
+$('closingNames').textContent=D.groom+' و '+D.bride;
+if(themeImg)$('closingImg').src=themeImg;
+if(D.coverPhoto)$('closingImg').src=D.coverPhoto;
 document.title=occasion+' '+D.groom+' و'+D.bride;
-$('verse').textContent=D.verse||'';
-if(D.welcome){$('welcome').textContent=D.welcome;}else{$('welcome').classList.add('hidden');}
+$('verse').textContent=D.verse||'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';
+$('welcome').textContent=D.welcome||'بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.';
 $('dWhen').textContent=fmtDate();
 $('dWhere').innerHTML=(D.hall?esc(D.hall):'')+(D.city?'<br>'+esc(D.city):'');
+$('pinLabel').textContent=(D.hall||D.city||'مكان الاحتفال');
 if(D.map){$('mapBtn').href=D.map;}
 else if(D.hall||D.city){$('mapBtn').href='https://www.google.com/maps/search/'+encodeURIComponent((D.hall||'')+' '+(D.city||''));}
-else{$('mapBtn').classList.add('hidden');}
+else{$('mapBtn').classList.add('hidden');$('mapBox').classList.add('hidden');}
 if(!D.date)$('calBtn').classList.add('hidden');
 $('calBtn').addEventListener('click',function(){
   var start=new Date(D.date+(D.time?'T'+D.time:'T19:00'));
@@ -406,8 +567,8 @@ $('calBtn').addEventListener('click',function(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
 });
 if(D.program&&D.program.length){
-  $('program').innerHTML=D.program.map(function(e){
-    return '<div class="ev"><div class="t">'+esc(e.t)+'</div><div>'+esc(e.x)+'</div></div>';}).join('');
+  $('program').innerHTML='<div class="prog" id="tlProg"></div>'+D.program.map(function(e){
+    return '<div class="altEv"><span class="dot"></span><div class="t">'+esc(e.t)+'</div><div>'+esc(e.x)+'</div></div>';}).join('');
 }else{$('programSec').classList.add('hidden');}
 if(D.photos&&D.photos.length){
   $('gallery').innerHTML=D.photos.map(function(p){
@@ -476,15 +637,15 @@ function startMusic(){
   var choice=D.musicChoice||(D.music?'upload':'none');
   if(choice==='none')return;
   if(MELODIES[choice]){
-    if(playMelody(choice)){musicOn=true;$('musicBtn').classList.remove('hidden');}
+    if(playMelody(choice)){musicOn=true;$('musicBtn').classList.remove('hidden');$('musicBtn').classList.add('playing');}
   }else if(D.music){
     var a=$('music');a.src=D.music;
-    a.play().then(function(){musicOn=true;$('musicBtn').classList.remove('hidden');}).catch(function(){});
+    a.play().then(function(){musicOn=true;$('musicBtn').classList.remove('hidden');$('musicBtn').classList.add('playing');}).catch(function(){});
   }
 }
 $('musicBtn').addEventListener('click',function(){
-  if(musicOn){stopMelody();$('music').pause();musicOn=false;$('musicBtn').textContent='♪̸';}
-  else{startMusic();$('musicBtn').textContent='♪';}
+  if(musicOn){stopMelody();$('music').pause();musicOn=false;$('musicBtn').classList.remove('playing');}
+  else{startMusic();}
 });
 
 /*REPLIES-LOGIC-START*/
@@ -520,6 +681,7 @@ function openCover(){
   if(opened)return;opened=true;
   $('envelope').classList.add('open');
   $('giftBox').classList.add('open');
+  $('doors').classList.add('open');
   startMusic();
   setTimeout(function(){
     $('main').classList.remove('hidden');
@@ -531,10 +693,15 @@ function openCover(){
     for(var i=0;i<16;i++){var p=document.createElement('div');p.className='petal';
       p.style.background='radial-gradient(circle at 35% 35%,#fff,'+(THEME_PETAL[D.theme]||'#ecd9ae')+' 70%)';p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(7+Math.random()*7)+'s';
       p.style.animationDelay=(Math.random()*6)+'s';document.body.appendChild(p);}
-    setTimeout(function(){$('cover').style.display='none';},1100);
+    setTimeout(function(){$('cover').style.display='none';
+      $('doors').classList.add('gone');
+      setTimeout(function(){$('doors').style.display='none';},900);},1100);
+    $('bottomNav').classList.remove('hidden');document.body.classList.add('hasNav');
+    initSlider();initCalendar();initNav();initTimelineProgress();renderGuestbook();
   },1500);
 }
 $('seal').addEventListener('click',openCover);
+$('doorSeal').addEventListener('click',openCover);
 $('giftBox').addEventListener('click',openCover);
 $('rsvpBtn').addEventListener('click',function(){
   if(D.rsvpDeadline&&Date.now()>new Date(D.rsvpDeadline+'T23:59:59').getTime()){
@@ -545,12 +712,126 @@ $('rsvpBtn').addEventListener('click',function(){
   var msg='تأكيد حضور '+occasion+' '+D.groom+' و'+D.bride+'\nالاسم: '+name+
     '\nالحضور: '+$('rsvpAttend').value+
     '\nعدد الأشخاص: '+count;
+  var note=$('rsvpNote').value.trim();
+  if(note)msg+='\nملاحظة: '+note;
   var c=$('congrats').value.trim();
   if(c)msg+='\nالتهنئة: '+c;
   saveLocalReply({name:name,attend:$('rsvpAttend').value,count:count,congrats:c,at:new Date().toISOString()});
   window.open('https://wa.me/'+String(D.rsvpPhone).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');
   $('rsvpStatus').textContent='اتفتح واتساب، اضغط إرسال لإتمام التأكيد ✅';
 });
+
+/* ===== Glass intro slider ===== */
+function initSlider(){
+  var slides=document.querySelectorAll('.glassSlide'),dots=$('glassDots'),cur=0,timer=null;
+  if(!slides.length||dots.children.length)return;
+  slides.forEach(function(_,i){
+    var b=document.createElement('button');b.setAttribute('aria-label','شريحة '+(i+1));
+    if(i===0)b.classList.add('act');
+    b.addEventListener('click',function(){go(i);restart();});
+    dots.appendChild(b);
+  });
+  function go(i){cur=i;
+    slides.forEach(function(sl,j){sl.classList.toggle('act',j===cur);});
+    dots.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('act',j===cur);});
+  }
+  function restart(){clearInterval(timer);timer=setInterval(function(){go((cur+1)%slides.length);},4500);}
+  restart();
+  var sx=null,wrap=$('glassWrap');
+  wrap.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  wrap.addEventListener('touchend',function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)<40)return;
+    go(dx<0?(cur+1)%slides.length:(cur-1+slides.length)%slides.length);restart();
+  },{passive:true});
+}
+/*CALENDAR-LOGIC-START*/
+function calendarCells(dateStr){
+  var dt=new Date(dateStr+'T12:00:00');
+  if(isNaN(dt))return null;
+  var y=dt.getFullYear(),m=dt.getMonth(),mark=dt.getDate();
+  var firstDow=new Date(y,m,1).getDay();
+  var days=new Date(y,m+1,0).getDate();
+  var cells=[];
+  for(var i=0;i<firstDow;i++)cells.push(null);
+  for(var d=1;d<=days;d++)cells.push(d===mark?{d:d,mark:true}:{d:d});
+  return {year:y,month:m,mark:mark,cells:cells};
+}
+/*CALENDAR-LOGIC-END*/
+function initCalendar(){
+  var cal=calendarCells(D.date);
+  if(!cal){$('calSec').classList.add('hidden');return;}
+  $('calMonth').textContent=new Date(cal.year,cal.month,1)
+    .toLocaleDateString('ar',{month:'long',year:'numeric'});
+  var dow=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var html=dow.map(function(d){return '<div class="dow">'+d+'</div>';}).join('');
+  html+=cal.cells.map(function(c){
+    if(!c)return '<div></div>';
+    return '<div class="day'+(c.mark?' mark':'')+'">'+c.d+'</div>';}).join('');
+  $('calGrid').innerHTML=html;
+}
+$('calBtn2').addEventListener('click',function(){$('calBtn').click();});
+/* ===== Alternating timeline progress ===== */
+function initTimelineProgress(){
+  var box=$('program');if(!box||!D.program||!D.program.length)return;
+  function upd(){
+    var r=box.getBoundingClientRect(),vh=window.innerHeight;
+    var p=Math.min(1,Math.max(0,(vh*0.75-r.top)/Math.max(1,r.height)));
+    var prog=$('tlProg');if(prog)prog.style.height=(p*100)+'%';
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+}
+/* ===== RSVP counter ===== */
+(function(){
+  var max=D.rsvpMax||20,val=1;
+  function show(){$('countVal').textContent=val;$('rsvpCount').value=val;}
+  $('countPlus').addEventListener('click',function(){val=Math.min(max,val+1);show();});
+  $('countMinus').addEventListener('click',function(){val=Math.max(1,val-1);show();});
+  show();
+})();
+/* ===== Guestbook ===== */
+function guestbookKey(){return 'weddingGuestbookV1:'+String(D.groom||'')+'|'+String(D.bride||'')+'|'+String(D.date||'');}
+function loadGuestbook(){
+  try{var l=JSON.parse(localStorage.getItem(guestbookKey())||'[]');
+    return Array.isArray(l)?l:[];}catch(e){return [];}
+}
+function renderGuestbook(){
+  var list=loadGuestbook();
+  $('gbList').innerHTML=list.slice().reverse().map(function(g){
+    return '<div class="gbItem"><b>'+esc(g.name)+'</b> <span class="when">'+
+      esc(new Date(g.at).toLocaleDateString('ar'))+'</span><br>'+esc(g.text)+'</div>';}).join('');
+}
+$('gbBtn').addEventListener('click',function(){
+  var name=$('gbName').value.trim(),text=$('gbText').value.trim();
+  if(!name||!text){$('gbStatus').textContent='اكتب اسمك وتهنئتك أولاً';return;}
+  var list=loadGuestbook();
+  list.push({name:name,text:text,at:new Date().toISOString()});
+  try{localStorage.setItem(guestbookKey(),JSON.stringify(list));}catch(e){}
+  renderGuestbook();
+  if(D.rsvpPhone){
+    var msg='تهنئة '+occasion+' '+D.groom+' و'+D.bride+'\nمن: '+name+'\n'+text;
+    window.open('https://wa.me/'+String(D.rsvpPhone).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');
+    $('gbStatus').textContent='اتسجلت تهنئتك واتفتح واتساب لإرسالها ✅';
+  }else{$('gbStatus').textContent='اتسجلت تهنئتك في دفتر التهانٍ ✅';}
+  $('gbText').value='';
+});
+/* ===== Bottom nav ===== */
+function initNav(){
+  var btns=document.querySelectorAll('#bottomNav button');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=$(b.dataset.target);
+      if(t)t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+  var targets=[].map.call(btns,function(b){return $(b.dataset.target);}).filter(Boolean);
+  function upd(){
+    var mid=window.innerHeight*0.45,active=0;
+    targets.forEach(function(t,i){if(t.getBoundingClientRect().top<=mid)active=i;});
+    btns.forEach(function(b,i){b.classList.toggle('act',i===active);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+}
 </script>
 </body>
 </html>
