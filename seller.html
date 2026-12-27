@@ -171,7 +171,10 @@ function saveClients(storage,clients){storage.setItem(CLIENTS_LS_KEY,JSON.string
 /*SELLER-GATE-LOGIC-END*/
 
 function adminBaseUrl(){
-  return location.href.replace(/seller\.html.*$/,'admin.html').replace(/#.*$/,'');
+  var here=(window.parent&&window.parent!==window)?window.parent.location.href:location.href;
+  var base=here.replace(/(seller|admin|index)\.html.*$/,'index.html').replace(/#.*$/,'');
+  if(base.indexOf('index.html')<0)base=base.replace(/\/?$/,'/')+'index.html';
+  return base;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}

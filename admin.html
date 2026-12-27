@@ -339,8 +339,9 @@ async function verifyClientPassword(pw,fingerprint){
 }
 /*CLIENT-PASS-LOGIC-END*/
 
-var clientFingerprint=parseAdminFragment(location.hash);
-var clientTotalUses=parseAdminUses(location.hash);
+var ADMIN_HASH=(typeof window!=='undefined'&&window.__ADMIN_HASH__)?window.__ADMIN_HASH__:location.hash;
+var clientFingerprint=parseAdminFragment(ADMIN_HASH);
+var clientTotalUses=parseAdminUses(ADMIN_HASH);
 function initGate(){
   if(!clientFingerprint){
     $('gateTitle').textContent='⚠️ الرابط ناقص';
@@ -591,7 +592,9 @@ $('aiReject').addEventListener('click',function(){if(aiOriginal)applyAi(aiOrigin
 function quickLinkFor(d){
   var b64=btoa(unescape(encodeURIComponent(JSON.stringify(d))))
     .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  var base=location.href.replace(/admin\.html.*$/,'invite.html').replace(/#.*$/,'');
+  var here=(window.parent&&window.parent!==window)?window.parent.location.href:location.href;
+  var base=here.replace(/(admin|index)\.html.*$/,'invite.html').replace(/#.*$/,'');
+  if(base.indexOf('invite.html')<0)base=base.replace(/\/?$/,'/')+'invite.html';
   return base+'#d='+b64;
 }
 $('previewBtn').addEventListener('click',function(){
@@ -810,6 +813,31 @@ $('resVideo').addEventListener('click',function(){
 
 renderCats();renderTpls();renderMusic();showStep(1);
 initGate();
+
+/* ===== Single-page bridge (parent index.html) ===== */
+(function(){
+  var timer=null;
+  function post(){
+    if(!window.parent||window.parent===window)return;
+    try{window.parent.postMessage({type:'invite-data',data:collect()},'*');}catch(e){}
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(post,600);}
+  document.addEventListener('input',schedule);
+  document.addEventListener('change',schedule);
+  document.addEventListener('click',function(){setTimeout(post,350);});
+  window.addEventListener('message',function(ev){
+    var m=ev.data||{};
+    if(m.type==='select-theme'&&m.theme){
+      var t=TEMPLATES.filter(function(x){return x.theme===m.theme;})[0];
+      if(t){selectedTpl=t;renderTpls();updateSize();post();}
+    }
+    if(m.type==='request-data')post();
+  });
+  var origShow=showResult;
+  showResult=function(){origShow();
+    if(window.parent&&window.parent!==window)
+      window.parent.postMessage({type:'invite-result'},'*');};
+})();
 </script>
 </body>
 </html>
