@@ -344,6 +344,22 @@ body[data-theme="bakhoor"] #cover{background:radial-gradient(ellipse at 50% -10%
 body[data-theme="rose-garden"]{--bg:#f7faf0;--ink:#2e3d2a;--accent:#5d8a4e;--accent2:#e7a6b7;--deep:#3d5c34;--card:#fffefa;--line:#dce9cf;--seal:#7ba05b;--headFont:Amiri,serif;--radius:26px;--cardBorder:1.5px solid #dce9cf;--btnBg:linear-gradient(135deg,#e7a6b7,#5d8a4e);--sealBg:radial-gradient(circle at 35% 30%,#e7a6b7,#7ba05b 58%,#3d5c34);--envBg:linear-gradient(160deg,#fffefa,#f7faf0);--flapBg:linear-gradient(180deg,#e7a6b7,#5d8a4e)}
 body[data-theme="rose-garden"] #cover{background:radial-gradient(ellipse at 50% -10%,#f7faf0,transparent 55%),linear-gradient(180deg,#fffefa,#f7faf0)}
 body[data-theme="eternal-en"]{font-family:Cairo,sans-serif}body[data-theme="eternal-en"] section h2{font-family:"Playfair Display",serif}
+
+/* ===== Layout polish: unified spacing ===== */
+section{padding:56px 20px;scroll-margin-top:20px}
+.card,.countCard{margin-inline:auto}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.count div{min-width:0;max-width:none}
+.gallery{grid-template-columns:repeat(3,1fr)}
+.heroInner{max-width:640px;margin:0 auto;padding-bottom:72px}
+#bottomNav{left:50%;right:auto;transform:translateX(-50%);width:min(460px,calc(100vw - 24px))}
+@media(max-width:560px){
+ section{padding:44px 16px}
+ .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+ .count{gap:8px}.count b{font-size:1.7rem}
+ .card{padding:24px 16px}
+ #envelope{margin-top:56px}
+}
 </style>
 </head>
 <body data-theme="ivory">
