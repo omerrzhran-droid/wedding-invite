@@ -73,6 +73,23 @@ h1,h2,h3{font-family:Amiri,Cairo,serif}
 </section>
 
 <section class="panel">
+  <h2>💰 سعر الدعوة والدفع اليدوي</h2>
+  <p class="note">املأ السعر وطريقة الدفع اليدوية (بنكك / فوري) ورقم الحساب ورقم واتساب الطلبات، وحتظهر في صفحة البيع <b>على نفس الجهاز والمتصفح دا</b>. الدفع يدوي: العميل يحوّل ويرسل ليك الإيصال واتساب، وإنت بعدها تنشئ ليهو عميل وكلمة سر. ما في بوابة دفع تلقائية.</p>
+  <label>سعر الدعوة (جنيه)</label>
+  <input id="shopPrice" type="number" min="0" placeholder="مثال: 10000">
+  <label>طريقة الدفع</label>
+  <input id="shopMethod" placeholder="مثال: بنكك — بنك الخرطوم / فوري — فيصل الإسلامي">
+  <label>رقم الحساب / رقم التحويل</label>
+  <input id="shopAccount" placeholder="رقم الحساب الاستلم عليهو">
+  <label>اسم صاحب الحساب</label>
+  <input id="shopAccountName" placeholder="الاسم الظاهر عند التحويل">
+  <label>رقم واتساب الطلبات (بالصيغة الدولية)</label>
+  <input id="shopWhats" placeholder="مثال: 2499xxxxxxxx">
+  <button id="saveShop" style="width:100%">حفظ بيانات البيع 💾</button>
+  <p id="shopStatus"></p>
+</section>
+
+<section class="panel">
   <h2>👥 عملائي وكلمات سرهم (<span id="count">0</span>)</h2>
   <p class="note">دي قائمتك الخاصة: كل عميل، كلمة سره، ورابط الأدمن حقو. انسخ وارسل للعميل، واحذف العميل لما تخلص معاهو.</p>
   <div id="clients"></div>
@@ -200,10 +217,30 @@ function renderClients(){
     });
   });
 }
+/*SHOP-SETTINGS-START*/
+var SHOP_LS_KEY='weddingSellerShopV1';
+function loadShop(storage){
+  try{var v=JSON.parse(storage.getItem(SHOP_LS_KEY)||'{}');
+    return (v&&typeof v==='object')?v:{};}catch(e){return {};}
+}
+function saveShop(storage,shop){storage.setItem(SHOP_LS_KEY,JSON.stringify(shop||{}));}
+/*SHOP-SETTINGS-END*/
+function fillShop(){
+  var shop=loadShop(localStorage);
+  $('shopPrice').value=shop.price||'';$('shopMethod').value=shop.method||'';
+  $('shopAccount').value=shop.account||'';$('shopAccountName').value=shop.accountName||'';
+  $('shopWhats').value=shop.whats||'';
+}
+$('saveShop').addEventListener('click',function(){
+  saveShop(localStorage,{price:$('shopPrice').value.trim(),method:$('shopMethod').value.trim(),
+    account:$('shopAccount').value.trim(),accountName:$('shopAccountName').value.trim(),
+    whats:$('shopWhats').value.trim()});
+  $('shopStatus').innerHTML='<span class="ok">اتحفظت ✅ حتظهر في صفحة البيع على الجهاز دا.</span>';
+});
 function unlockSeller(){
   $('sellerGate').classList.add('hidden');
   $('sellerMain').classList.remove('hidden');
-  renderClients();
+  renderClients();fillShop();
 }
 function initGate(){
   if(localStorage.getItem(SELLER_LS_KEY)){

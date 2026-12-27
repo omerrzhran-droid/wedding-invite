@@ -160,6 +160,25 @@ body[data-theme="egyptian"] .tapHint{background:rgba(253,246,227,.92);padding:10
 body[data-theme="sudanese"]{--headFont:'Marhey',Cairo,sans-serif;--radius:8px;--btnRadius:8px;--countRadius:4px;--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 36 L18 4 L36 36 Z' fill='%23c05621' fill-opacity='.3'/%3E%3Cpath d='M36 36 L54 4 L72 36 Z' fill='%23d9a441' fill-opacity='.35'/%3E%3C/svg%3E");--patternSize:72px 36px;--envBg:linear-gradient(160deg,#f7e3c2,#eac493);--flapBg:repeating-linear-gradient(45deg,#c05621 0 16px,#d9a441 16px 32px,#7a3b12 32px 48px);--sealBg:radial-gradient(circle at 35% 30%,#f6c97b,#b34a1e 58%,#5e2608);--card:#fdf0d8;--cardBorder:3px solid #c05621;--btnBg:linear-gradient(135deg,#d9a441,#c05621);--countBg:#7a3b12}
 body[data-theme="sudanese"] .count b{color:#ffd76e}body[data-theme="sudanese"] .count span{color:#ffe3b3}
 body[data-theme="sudanese"] .gallery figure{transform:none}
+
+/* ===== Gift box cover (3D) ===== */
+#giftBox{position:relative;width:min(320px,80vw);aspect-ratio:1;margin-top:64px;perspective:1100px;cursor:pointer;transition:transform 1s,opacity 1s}
+.gbGlow{position:absolute;inset:-18%;background:radial-gradient(circle,rgba(255,230,160,.85),transparent 65%);opacity:0;transition:opacity .8s;pointer-events:none}
+#giftBox.open .gbGlow{opacity:1}
+.gbBody{position:absolute;left:8%;right:8%;bottom:6%;height:56%;background:linear-gradient(160deg,var(--accent2),var(--accent));border:3px solid rgba(255,248,220,.65);border-radius:12px;box-shadow:0 34px 70px rgba(90,60,10,.45);overflow:hidden}
+.gbBody:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16%;transform:translateX(-50%);background:linear-gradient(90deg,rgba(255,248,220,.25),rgba(255,248,220,.85),rgba(255,248,220,.25))}
+.gbBody:after{content:"";position:absolute;left:0;right:0;top:44%;height:13%;background:linear-gradient(180deg,rgba(255,248,220,.25),rgba(255,248,220,.8),rgba(255,248,220,.25))}
+.gbLid{position:absolute;left:2%;right:2%;bottom:60%;height:17%;background:linear-gradient(160deg,var(--accent),var(--deep));border:3px solid rgba(255,248,220,.7);border-radius:12px;box-shadow:0 16px 34px rgba(90,60,10,.4);transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.5,0,.25,1);z-index:4}
+.gbLid:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:13%;transform:translateX(-50%);background:rgba(255,248,220,.85)}
+.gbBow{position:absolute;left:50%;bottom:76%;transform:translateX(-50%);z-index:5;font-size:3.2rem;color:var(--seal);text-shadow:0 8px 20px rgba(90,60,10,.45);transition:transform 1s,opacity 1s;animation:pulseBow 2s ease-in-out infinite}
+@keyframes pulseBow{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12) rotate(-3deg)}}
+.gbTag{position:absolute;left:50%;bottom:26%;transform:translateX(-50%) rotate(-4deg);z-index:6;background:#fffdf6;border:2px solid var(--accent2);border-radius:10px;padding:8px 18px;font-family:Cinzel,Georgia,serif;font-weight:700;direction:ltr;color:var(--deep);box-shadow:0 10px 24px rgba(90,60,10,.35)}
+.gbNames{position:absolute;left:0;right:0;bottom:-8%;text-align:center;font-family:var(--headFont);font-size:1.5rem;color:var(--deep)}
+#giftBox.open .gbLid{transform:translateY(-190%) rotateX(58deg) rotate(-14deg);opacity:.92}
+#giftBox.open .gbBow{transform:translate(-50%,-260%) scale(1.5) rotate(24deg);opacity:0}
+#giftBox.open{transform:scale(1.06)}
+#cover.gone #giftBox{transform:scale(1.3) translateY(30px);opacity:0}
+.deadlineNote{font-weight:800;color:var(--accent)}
 </style>
 </head>
 <body data-theme="ivory">
@@ -176,7 +195,15 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
     <div class="envFlap"></div>
     <button id="seal" aria-label="فتح الدعوة"></button>
   </div>
-  <div class="tapHint">اضغط الختم لفتح الدعوة<small>دعوة خاصة وصلتك بمحبة</small></div>
+  <div id="giftBox" class="hidden" role="button" aria-label="فتح صندوق الهدية">
+    <div class="gbGlow"></div>
+    <div class="gbBody"></div>
+    <div class="gbLid"></div>
+    <div class="gbBow">🎀</div>
+    <div class="gbTag" id="gbTag"></div>
+    <div class="gbNames"><span id="gbGroom"></span> &amp; <span id="gbBride"></span></div>
+  </div>
+  <div class="tapHint"><span id="tapHintText">اضغط الختم لفتح الدعوة</span><small>دعوة خاصة وصلتك بمحبة</small></div>
 </div>
 
 <main id="main" class="hidden">
@@ -254,6 +281,7 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
 <section id="rsvpSec">
   <h2>تأكيد الحضور والتهنئة</h2>
   <p>يسعدنا تأكيد حضوركم قبل موعد الحفل</p>
+  <p class="deadlineNote" id="rsvpDeadlineNote"></p>
   <div class="card" style="text-align:right">
     <label>الاسم الكريم</label>
     <input id="rsvpName" placeholder="اسمك">
@@ -268,6 +296,14 @@ body[data-theme="sudanese"] .gallery figure{transform:none}
     <textarea id="congrats" placeholder="اكتب تهنئتك الجميلة..."></textarea>
     <button class="btn" id="rsvpBtn" style="width:100%">إرسال عبر واتساب 💌</button>
     <p id="rsvpStatus" style="text-align:center"></p>
+  </div>
+</section>
+
+<section id="contactSec" class="hidden">
+  <h2>للتواصل</h2>
+  <div class="card">
+    <p>لأي استفسار عن الحفل، يسعدنا تواصلكم معنا</p>
+    <a class="btn" id="contactBtn" target="_blank" rel="noopener">تواصل واتساب</a>
   </div>
 </section>
 
@@ -300,7 +336,7 @@ var D=loadData()||{groom:'العريس',bride:'العروس',theme:'ivory',occas
   verse:'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
   welcome:'بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.',
   date:'',time:'',hall:'',city:'',map:'',program:[],photos:[],videos:[],music:'',musicChoice:'none',
-  coverPhoto:'',story:'',family:'',notes:'',rsvpPhone:'',rsvpEnabled:true,rsvpMax:10};
+  coverPhoto:'',story:'',family:'',notes:'',rsvpPhone:'',rsvpEnabled:true,rsvpMax:10,coverType:'envelope',contactWhats:'',clientEmail:'',rsvpDeadline:''};
 document.body.dataset.theme=D.theme||'ivory';
 var THEME_ORN={ivory:'✦ ❧ ✦',burgundy:'♥ ❀ ♥',olive:'❦ ✦ ❦',jirtig:'☾ ✦ ☾',henna:'✿ ◉ ✿',casual:'—',garden:'❀ ✿ ❀',egyptian:'✶ ◆ ✶',sudanese:'▲ ◆ ▲'};
 document.querySelectorAll('.orn').forEach(function(o){o.textContent=THEME_ORN[D.theme]||THEME_ORN.ivory;});
@@ -338,6 +374,16 @@ function sealInitial(name,field,fallback){
 function sealText(d){return sealInitial(d.groom,d.sealGroom,'A')+' ✦ '+sealInitial(d.bride,d.sealBride,'B');}
 /*SEAL-INITIALS-END*/
 $('seal').textContent=sealText(D);
+$('gbTag').textContent=sealText(D);
+$('gbGroom').textContent=D.groom;$('gbBride').textContent=D.bride;
+/*COVER-TYPE-START*/
+function normalizeCoverType(v){return v==='giftbox'?'giftbox':'envelope';}
+/*COVER-TYPE-END*/
+var coverType=normalizeCoverType(D.coverType);
+if(coverType==='giftbox'){
+  $('envelope').classList.add('hidden');$('giftBox').classList.remove('hidden');
+  $('tapHintText').textContent='اضغط صندوق الهدية لفتح الدعوة';
+}
 document.title=occasion+' '+D.groom+' و'+D.bride;
 $('verse').textContent=D.verse||'';
 if(D.welcome){$('welcome').textContent=D.welcome;}else{$('welcome').classList.add('hidden');}
@@ -376,6 +422,14 @@ if(D.family){$('family').innerHTML=esc(D.family).replace(/\n/g,'<br>');}else{$('
 if(D.notes){$('notes').innerHTML=esc(D.notes).replace(/\n/g,'<br>');}else{$('notesSec').classList.add('hidden');}
 if(D.rsvpEnabled===false||!D.rsvpPhone)$('rsvpSec').classList.add('hidden');
 if(D.rsvpMax)$('rsvpCount').max=D.rsvpMax;
+if(D.rsvpDeadline){
+  var dl=new Date(D.rsvpDeadline+'T23:59:59');
+  $('rsvpDeadlineNote').textContent='آخر موعد لتأكيد الحضور: '+dl.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+if(D.contactWhats){
+  $('contactSec').classList.remove('hidden');
+  $('contactBtn').href='https://wa.me/'+String(D.contactWhats).replace(/\D/g,'')+'?text='+encodeURIComponent('سلام، عندي استفسار عن '+occasion+' '+D.groom+' و'+D.bride);
+}
 $('fNames').textContent=D.groom+' و '+D.bride;
 function tick(){
   if(!D.date)return;
@@ -433,10 +487,39 @@ $('musicBtn').addEventListener('click',function(){
   else{startMusic();$('musicBtn').textContent='♪';}
 });
 
+/*REPLIES-LOGIC-START*/
+function repliesKey(d){return 'weddingRepliesV1:'+String(d.groom||'')+'|'+String(d.bride||'')+'|'+String(d.date||'');}
+function summarizeReplies(list){
+  var r={confirmed:0,declined:0,people:0,congrats:0,total:0};
+  (list||[]).forEach(function(x){r.total++;
+    if(x.attend&&String(x.attend).indexOf('أعتذر')<0){r.confirmed++;r.people+=Math.max(1,parseInt(x.count,10)||1);}
+    else r.declined++;
+    if(x.congrats&&String(x.congrats).trim())r.congrats++;});
+  return r;
+}
+function parseImportedReplies(text){
+  var out=[];var t=String(text||'').trim();if(!t)return out;
+  try{var j=JSON.parse(t);if(Array.isArray(j))return j.filter(function(x){return x&&x.name;});}catch(e){}
+  t.split(/\n+/).forEach(function(line){
+    var parts=line.split('|').map(function(x){return x.trim();});
+    if(!parts[0])return;
+    var attend=(parts[1]&&parts[1].indexOf('أعتذر')>=0)?'أعتذر عن الحضور':'حاضر بإذن الله';
+    out.push({name:parts[0],attend:attend,count:Math.max(1,parseInt(parts[2],10)||1),
+      congrats:parts[3]||'',at:new Date().toISOString()});
+  });
+  return out;
+}
+/*REPLIES-LOGIC-END*/
+function saveLocalReply(reply){
+  try{var k=repliesKey(D);var list=JSON.parse(localStorage.getItem(k)||'[]');
+    if(!Array.isArray(list))list=[];list.push(reply);
+    localStorage.setItem(k,JSON.stringify(list));}catch(e){}
+}
 var opened=false;
-$('seal').addEventListener('click',function(){
+function openCover(){
   if(opened)return;opened=true;
   $('envelope').classList.add('open');
+  $('giftBox').classList.add('open');
   startMusic();
   setTimeout(function(){
     $('main').classList.remove('hidden');
@@ -450,8 +533,12 @@ $('seal').addEventListener('click',function(){
       p.style.animationDelay=(Math.random()*6)+'s';document.body.appendChild(p);}
     setTimeout(function(){$('cover').style.display='none';},1100);
   },1500);
-});
+}
+$('seal').addEventListener('click',openCover);
+$('giftBox').addEventListener('click',openCover);
 $('rsvpBtn').addEventListener('click',function(){
+  if(D.rsvpDeadline&&Date.now()>new Date(D.rsvpDeadline+'T23:59:59').getTime()){
+    $('rsvpStatus').textContent='انتهى موعد تأكيد الحضور، تواصل مع أصحاب الدعوة مباشرة.';return;}
   var name=$('rsvpName').value.trim();
   if(!name){$('rsvpStatus').textContent='اكتب اسمك الكريم أولاً';return;}
   var count=Math.min(parseInt($('rsvpCount').value||'1',10)||1,D.rsvpMax||20);
@@ -460,6 +547,7 @@ $('rsvpBtn').addEventListener('click',function(){
     '\nعدد الأشخاص: '+count;
   var c=$('congrats').value.trim();
   if(c)msg+='\nالتهنئة: '+c;
+  saveLocalReply({name:name,attend:$('rsvpAttend').value,count:count,congrats:c,at:new Date().toISOString()});
   window.open('https://wa.me/'+String(D.rsvpPhone).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');
   $('rsvpStatus').textContent='اتفتح واتساب، اضغط إرسال لإتمام التأكيد ✅';
 });
