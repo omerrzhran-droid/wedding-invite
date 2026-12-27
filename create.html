@@ -8,7 +8,7 @@
 <meta name="keywords" content="دعوات فرح, دعوة فرح, دعوة زواج إلكترونية, دعوة زفاف إلكترونية, دعوة جرتق, دعوة حنة, دعوة عقد قران, دعوة خطوبة, دعوة تخرج, دعوات إلكترونية سودانية">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://omerrzhran-droid.github.io/wedding-invite/create.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="assets/logo.png"><link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="دعوات فرح"><meta property="og:locale" content="ar_SD">
 <meta property="og:title" content="أنشئ دعوتك | دعوات فرح — دعوة زواج إلكترونية"><meta property="og:description" content="أنشئ دعوة زواج إلكترونية فاخرة مع دعوات فرح: اختر القالب، عبّئ بيانات العرسان والموعد والمكان والبرنامج والموسيقى، وشاهد معاينة حية قبل الإرسال.">
 <meta property="og:url" content="https://omerrzhran-droid.github.io/wedding-invite/create.html"><meta property="og:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
@@ -25,7 +25,8 @@ body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;color:var(--
 .hidden{display:none!important}
 header.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
  padding:12px 18px;background:rgba(255,240,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{font-family:Amiri,serif;font-size:1.9rem;font-weight:700;color:var(--gold);text-decoration:none;line-height:1}
+.logo{display:flex;align-items:center;gap:10px;font-family:Amiri,serif;font-size:1.9rem;font-weight:700;color:var(--gold);text-decoration:none;line-height:1}
+.logo .mark{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 8px 20px rgba(140,20,40,.35);flex:0 0 auto}
 .logo small{display:block;font-family:Tajawal,sans-serif;font-size:.68rem;color:var(--mut);letter-spacing:.14em}
 .previewBtn{background:#fff;border:1.5px solid var(--line);color:var(--deep);border-radius:999px;padding:10px 22px;
  font-family:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(214,51,108,.14)}
@@ -141,7 +142,7 @@ button:active{transform:scale(.97)}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="index.html">دعوات فرح<small>DAWAT ALSAAD</small></a>
+  <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="شعار دعوة فرح" width="52" height="52"><span>دعوات فرح<small>DAWAT FARAH</small></span></a>
   <button class="previewBtn" id="previewBtn" type="button"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3"/></svg> معاينة</button>
 </header>
 
@@ -741,7 +742,7 @@ $('resFile').addEventListener('click',async function(){
       themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
       saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
       saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
-      heroVideo:await fetchAsDataURL('assets/hero.mp4')};
+      heroVideo:await fetchAsDataURL('assets/hero.mp4'),logo:await fetchAsDataURL('assets/logo.png')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});

@@ -8,7 +8,7 @@
 <meta name="keywords" content="دعوات فرح, دعوة فرح, دعوة زواج إلكترونية, دعوة زفاف إلكترونية, دعوة جرتق, دعوة حنة, دعوة عقد قران, دعوة خطوبة, دعوة تخرج, دعوات إلكترونية سودانية">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://omerrzhran-droid.github.io/wedding-invite/invite.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="assets/logo.png"><link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="دعوات فرح"><meta property="og:locale" content="ar_SD">
 <meta property="og:title" content="دعوة زفاف إلكترونية | دعوات فرح"><meta property="og:description" content="دعوة زفاف إلكترونية فاخرة من دعوات فرح: غلاف تفاعلي، عدّ تنازلي، برنامج الحفل، خريطة الموقع، تأكيد حضور ودفتر تهانٍ.">
 <meta property="og:url" content="https://omerrzhran-droid.github.io/wedding-invite/invite.html"><meta property="og:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
@@ -124,6 +124,7 @@ label{display:block;text-align:right;font-weight:700;margin-top:12px}
 .petal{position:fixed;top:-30px;width:15px;height:15px;background:radial-gradient(circle at 35% 35%,#fff,#ecd9ae 70%);border-radius:80% 0 80% 0;opacity:.85;pointer-events:none;animation:fall linear infinite;z-index:1}
 @keyframes fall{to{transform:translateY(115vh) rotate(320deg)}}
 footer{text-align:center;padding:50px 20px 80px;color:#8a7a4a}
+.brandLogo{width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px rgba(0,0,0,.35);margin:0 auto 10px;display:block}
 footer .names{font-family:Amiri,serif;font-size:2rem;color:var(--deep)}
 #musicBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:56px;height:56px;border-radius:50%;border:2px solid var(--accent2);background:rgba(255,253,246,.94);color:var(--accent);font-size:1.35rem;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
 
@@ -440,6 +441,7 @@ button:active{transform:scale(.97)}
   <video class="bg" id="heroVideo" muted loop playsinline preload="metadata" poster="assets/saudi-hall.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
   <div class="heroTint"></div>
   <div class="heroInner">
+    <img class="brandLogo" id="brandLogo" src="assets/logo.png" alt="شعار دعوة فرح" width="58" height="58">
     <div class="small" id="hOccasion">دعوة زفاف</div>
     <h1><span id="hGroom"></span> <span class="amp">&amp;</span> <span id="hBride"></span></h1>
     <div class="date" id="hDate"></div>
@@ -615,6 +617,7 @@ var THEME_ORN={ivory:'✦ ❧ ✦',burgundy:'♥ ❀ ♥',olive:'❦ ✦ ❦',ji
 document.querySelectorAll('.orn').forEach(function(o){o.textContent=THEME_ORN[D.theme]||THEME_ORN.ivory;});
 var THEME_PETAL={ivory:'#ecd9ae',burgundy:'#f3b8c4',olive:'#c9d69a',jirtig:'#e0a32e',henna:'#d98aa5',casual:'#e7e0d2',garden:'#f6c6d4',egyptian:'#f2c94c',sudanese:'#e8a34c',saudi:'#f6ead0',crystal:'#efe6cf',aqd:'#ecd9ae','aqd-sd':'#e0a32e',engagement:'#f6c6d4','engagement-burgundy':'#e7a6b7','eternal-ar':'#f3d9c8','eternal-en':'#f3d9c8',men:'#e8cf8a',women:'#f6c6d4',moroccan:'#cfe3d4',bakhoor:'#f0c98a','rose-garden':'#f6c6d4'};
 if(D.assets){
+  if(D.assets.logo)$('brandLogo').src=D.assets.logo;
   if(D.assets.hall)$('hallImg').src=D.assets.hall;
   if(D.assets.bouquet){$('bouquetImg').src=D.assets.bouquet;$('coverRoses').src=D.assets.bouquet;}
   if(D.assets.couple&&!D.coverPhoto)$('heroImg').src=D.assets.couple;

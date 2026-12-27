@@ -8,7 +8,7 @@
 <meta name="keywords" content="دعوات فرح, دعوة فرح, دعوة زواج إلكترونية, دعوة زفاف إلكترونية, دعوة جرتق, دعوة حنة, دعوة عقد قران, دعوة خطوبة, دعوة تخرج, دعوات إلكترونية سودانية">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://omerrzhran-droid.github.io/wedding-invite/admin.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="assets/logo.png"><link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="دعوات فرح"><meta property="og:locale" content="ar_SD">
 <meta property="og:title" content="إنشاء الدعوة | دعوات فرح"><meta property="og:description" content="لوحة إنشاء دعوة زواج إلكترونية في دعوات فرح.">
 <meta property="og:url" content="https://omerrzhran-droid.github.io/wedding-invite/admin.html"><meta property="og:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
@@ -22,7 +22,8 @@
 body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;background:#fdfaf2;color:#2e2a1c;padding-bottom:96px}
 h1,h2{font-family:Amiri,Cairo,serif}
 .hidden{display:none!important}
-header{background:linear-gradient(rgba(40,36,16,.55),rgba(40,36,16,.55)),url('assets/rings.jpg') center/cover;color:#fff;padding:30px 20px;text-align:center}
+header{background:linear-gradient(rgba(40,36,16,.55),rgba(40,36,16,.55)),url('assets/rings.jpg') center/cover;color:#fff;padding:26px 20px;text-align:center}
+.brandLogo{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 main{max-width:900px;margin:0 auto;padding:18px}
 .panel{background:#fffdf6;border:2px solid #ecdfb8;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(90,82,40,.1);margin-bottom:18px}
 label{display:block;font-weight:700;margin:14px 0 6px}
@@ -133,7 +134,7 @@ button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
-<header><h1>دعوات فرح — إنشاء الدعوة</h1><p>اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.</p></header>
+<header><img class="brandLogo" src="assets/logo.png" alt="شعار دعوة فرح" width="84" height="84"><h1>دعوات فرح — إنشاء الدعوة</h1><p>اختر قالباً، عبّي البيانات، عاين الدعوة حية، وولّدها جاهزة للإرسال للضيوف.</p></header>
 <main>
 <section class="panel" id="adminGate" style="text-align:center">
   <img loading="lazy" decoding="async" class="heroImg" src="assets/bouquet.jpg" alt="باقة ورد">
@@ -657,7 +658,7 @@ $('downloadBtn').addEventListener('click',async function(){
       themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
       saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
       saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
-      heroVideo:await fetchAsDataURL('assets/hero.mp4')};
+      heroVideo:await fetchAsDataURL('assets/hero.mp4'),logo:await fetchAsDataURL('assets/logo.png')};
     var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
       'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
     var blob=new Blob([html],{type:'text/html'});
