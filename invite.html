@@ -757,6 +757,21 @@ footer .names{text-shadow:0 2px 0 rgba(255,255,255,.85),0 8px 22px color-mix(in 
   .gallery figure:hover,.count div:hover,.btn:hover,#bottomNav button.act{transform:none}
 }
 
+
+/* ===== تمرير عمودي فقط: منع أي سحب أو فراغ جانبي ===== */
+html,body{overflow-x:clip!important;max-width:100%;width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden!important}}
+body{position:relative;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+img,video,iframe,canvas,svg{max-width:100%}
+.petal,.spark{max-width:18px}
+.btn,button{max-width:100%}
+
+#main,section,#hero,footer,#cover,#doors{max-width:100%}
+#bottomNav{width:min(480px,calc(100% - 20px))!important}
+#envelope,#giftBox,.doorCenter{max-width:calc(100% - 8px)}
+.orn{overflow-wrap:anywhere}
+.gallery figure{max-width:100%}
+.calMonth{max-width:calc(100% + 40px)}
 </style>
 </head>
 <body data-theme="ivory">
@@ -1345,7 +1360,7 @@ function openCover(){
       if(e.isIntersecting)e.target.classList.add('show');});},{threshold:.1});
     document.querySelectorAll('section').forEach(function(s){io.observe(s);});
     for(var i=0;i<16;i++){var p=document.createElement('div');p.className='petal';
-      p.style.background='radial-gradient(circle at 35% 35%,#fff,'+(THEME_PETAL[D.theme]||'#ecd9ae')+' 70%)';p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(7+Math.random()*7)+'s';
+      p.style.background='radial-gradient(circle at 35% 35%,#fff,'+(THEME_PETAL[D.theme]||'#ecd9ae')+' 70%)';p.style.left=(Math.random()*94)+'vw';p.style.animationDuration=(7+Math.random()*7)+'s';
       p.style.animationDelay=(Math.random()*6)+'s';document.body.appendChild(p);}
     setTimeout(function(){$('cover').style.display='none';
       $('doors').classList.add('gone');

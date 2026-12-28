@@ -279,6 +279,18 @@ h1,h2,h3{line-height:1.55}
 
 .cta{box-shadow:var(--d3-edge),var(--d3-sh-lg)}
 /*/D3-PAGE*/
+
+/* ===== تمرير عمودي فقط: منع أي سحب أو فراغ جانبي ===== */
+html,body{overflow-x:clip!important;max-width:100%;width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden!important}}
+body{position:relative;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+img,video,iframe,canvas,svg{max-width:100%}
+.petal,.spark{max-width:18px}
+.btn,button{max-width:100%}
+
+.pills{touch-action:pan-x pan-y}
+.modalBox,.frameBox{max-width:100%}
+header.top,#bottomBar{max-width:100%}
 </style>
 </head>
 <body>
@@ -512,6 +524,18 @@ body{font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif}
 .panel,.client{border-radius:22px}
 .heroImg,.heroWide{box-shadow:var(--d3-edge),var(--d3-sh-lg);border-radius:24px}
 /*/D3-PAGE*/
+
+/* ===== تمرير عمودي فقط: منع أي سحب أو فراغ جانبي ===== */
+html,body{overflow-x:clip!important;max-width:100%;width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden!important}}
+body{position:relative;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+img,video,iframe,canvas,svg{max-width:100%}
+.petal,.spark{max-width:18px}
+.btn,button{max-width:100%}
+
+.pills{touch-action:pan-x pan-y}
+.modalBox,.frameBox{max-width:100%}
+header.top,#bottomBar{max-width:100%}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1073,7 +1097,7 @@ function previewLink(theme){
     if(spark)p.textContent='✦';
     var size=spark?(10+Math.random()*12):(11+Math.random()*13);
     p.style.width=size+'px';p.style.height=size+'px';p.style.fontSize=size+'px';
-    p.style.left=(Math.random()*100)+'vw';
+    p.style.left=(Math.random()*94)+'vw';
     p.style.setProperty('--sway',((Math.random()*140)-70)+'px');
     p.style.animationDuration=(9+Math.random()*10)+'s';
     p.style.animationDelay=(-Math.random()*14)+'s';
