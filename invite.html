@@ -643,6 +643,120 @@ body[data-theme="sudan"] .doorKnob,body[data-theme="saudi-c"] .doorKnob{display:
 body[data-theme="sudan"] .doorArch,body[data-theme="saudi-c"] .doorArch{display:none}
 @media(max-width:420px){.count b{font-size:1.45rem}.count{gap:6px}#bottomNav button{font-size:.7rem}.gbNames{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){.btn,#bottomNav button{transition:none}}
+
+/* ===== Invitation 3D identity layer: safe depth, themed per template =====
+   Depth is applied to whole surfaces only. Text itself is never translated on
+   its own axis, so headings and paragraphs cannot drift over neighbouring copy. */
+body{
+  --invite-tilt:2.7;--invite-lift:5px;
+  --invite-edge:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 color-mix(in srgb,var(--deep) 14%,transparent);
+  --invite-shadow:0 2px 5px color-mix(in srgb,var(--deep) 12%,transparent),0 16px 32px -14px color-mix(in srgb,var(--deep) 42%,transparent),0 34px 58px -28px color-mix(in srgb,var(--accent) 48%,transparent);
+  --invite-shadow-lg:0 3px 7px color-mix(in srgb,var(--deep) 14%,transparent),0 24px 44px -16px color-mix(in srgb,var(--deep) 48%,transparent),0 48px 76px -34px color-mix(in srgb,var(--accent) 58%,transparent);
+  --invite-glass:color-mix(in srgb,var(--card) 82%,transparent);
+}
+body[data-theme="casual"]{--invite-tilt:1.1;--invite-lift:2px}
+body[data-theme="garden"],body[data-theme="rose-garden"]{--invite-tilt:3.4;--invite-lift:6px}
+body[data-theme="jirtig"],body[data-theme="bakhoor"],body[data-theme="aqd-sd"],body[data-theme="sudan"],body[data-theme="sudanese"]{--invite-tilt:3.1;--invite-lift:6px}
+body[data-theme="saudi"],body[data-theme="saudi-c"],body[data-theme="crystal"],body[data-theme="ivory"]{--invite-tilt:2.3;--invite-lift:4px}
+body[data-theme="burgundy"],body[data-theme="engagement-burgundy"],body[data-theme="women"],body[data-theme="engagement"]{--invite-tilt:3;--invite-lift:6px}
+::selection{background:color-mix(in srgb,var(--accent2) 55%,#fff);color:var(--deep)}
+#main{perspective:1250px;perspective-origin:50% 0}
+section{transform:translateY(30px) rotateX(5deg);transform-origin:50% 0;transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.25,1),filter .85s ease}
+section.show{transform:none}
+
+/* Hero: a themed floating frame and readable raised typography */
+#hero{isolation:isolate;box-shadow:inset 0 -70px 90px -50px color-mix(in srgb,var(--deep) 72%,transparent)}
+#hero:before{content:"";position:absolute;inset:14px 14px 92px;z-index:3;pointer-events:none;border:1px solid color-mix(in srgb,var(--accent2) 72%,transparent);border-radius:calc(var(--radius) + 8px);box-shadow:inset 0 0 0 5px rgba(255,255,255,.08),inset 0 0 44px color-mix(in srgb,var(--deep) 28%,transparent),0 18px 44px -24px rgba(0,0,0,.75)}
+.heroInner{z-index:4;transform:translateZ(0)}
+.heroInner .small,.heroInner .date{display:inline-block;padding:7px 18px;border:1px solid color-mix(in srgb,var(--accent2) 68%,transparent);border-radius:999px;background:color-mix(in srgb,var(--deep) 38%,transparent);backdrop-filter:blur(9px);box-shadow:0 12px 28px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.heroInner h1{text-shadow:0 2px 0 rgba(0,0,0,.18),0 6px 0 color-mix(in srgb,var(--deep) 42%,transparent),0 18px 42px rgba(0,0,0,.62)}
+.heroInner .amp{color:var(--accent2);text-shadow:0 3px 0 color-mix(in srgb,var(--deep) 55%,transparent),0 12px 28px rgba(0,0,0,.55)}
+.scrollHint{width:46px;height:46px;margin:24px auto 0;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent2) 75%,transparent);border-radius:50%;background:color-mix(in srgb,var(--deep) 34%,transparent);backdrop-filter:blur(8px);box-shadow:0 14px 30px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* Headings and ornaments */
+section h2{position:relative;text-shadow:0 1px 0 rgba(255,255,255,.9),0 5px 16px color-mix(in srgb,var(--accent) 30%,transparent)}
+section h2:before{content:"◆";display:block;margin:0 auto 7px;font-size:.52rem;line-height:1;color:var(--accent);text-shadow:0 3px 8px color-mix(in srgb,var(--accent) 55%,transparent)}
+body[data-theme="casual"] section h2:before,body[data-theme="casual"] section h2:after{display:none}
+.orn{animation:inviteFloat 5.5s ease-in-out infinite;text-shadow:0 4px 12px color-mix(in srgb,var(--accent) 42%,transparent)}
+@keyframes inviteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Raised themed surfaces; the coloured underside sits in existing spacing */
+.card,.countCard,.calCard,.glassSlide,.altEv,.gbItem{
+  position:relative;z-index:0;isolation:isolate;transform-style:flat;will-change:auto;
+  border-radius:var(--radius);box-shadow:var(--invite-edge),var(--invite-shadow);
+  transition:transform .38s cubic-bezier(.2,.8,.25,1),box-shadow .38s ease}
+.card:after,.countCard:after,.calCard:after,.glassSlide:after,.altEv:after,.gbItem:after{
+  content:"";position:absolute;left:5%;right:5%;bottom:-8px;height:16px;z-index:-1;pointer-events:none;
+  border-radius:0 0 var(--radius) var(--radius);opacity:.3;filter:blur(2px);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 72%,transparent),color-mix(in srgb,var(--deep) 58%,transparent))}
+.glassSlide{background:linear-gradient(155deg,rgba(255,255,255,.78),transparent 46%),var(--invite-glass);border-color:color-mix(in srgb,var(--accent2) 58%,#fff)}
+.gbItem{border-inline-start:5px solid var(--accent2)}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.countCard:hover,.calCard:hover,.glassSlide:hover,.altEv:hover,.gbItem:hover{box-shadow:var(--invite-edge),var(--invite-shadow-lg)}
+}
+.count{perspective:720px}
+.count div{position:relative;box-shadow:var(--invite-edge),0 12px 26px -14px color-mix(in srgb,var(--deep) 52%,transparent);transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease}
+@media(hover:hover){.count div:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:var(--invite-edge),0 20px 34px -16px color-mix(in srgb,var(--deep) 58%,transparent)}}
+.calGrid .day.mark{box-shadow:0 12px 24px -10px color-mix(in srgb,var(--accent) 72%,transparent),inset 0 1px 0 rgba(255,255,255,.65)}
+.altTl .prog{box-shadow:0 0 14px color-mix(in srgb,var(--accent2) 72%,transparent)}
+.altEv .dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent2) 28%,transparent),0 8px 18px -6px color-mix(in srgb,var(--deep) 65%,transparent)}
+
+/* Media, map and closing scene */
+.wide{display:block;border:6px solid color-mix(in srgb,var(--card) 88%,#fff);border-radius:var(--radius);box-shadow:var(--invite-edge),var(--invite-shadow-lg)}
+.gallery{perspective:900px}
+.gallery figure{box-shadow:var(--invite-edge),var(--invite-shadow);transition:transform .4s cubic-bezier(.2,.8,.25,1),box-shadow .4s ease}
+.gallery img{border-radius:calc(var(--radius) * .45)}
+@media(hover:hover){.gallery figure:hover{transform:rotate(0) translateY(-7px) scale(1.015);box-shadow:var(--invite-edge),var(--invite-shadow-lg)}}
+#videos video{border:5px solid color-mix(in srgb,var(--card) 88%,#fff);border-radius:var(--radius);box-shadow:var(--invite-shadow-lg)}
+.mapBox{border-radius:var(--radius);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 -28px 44px -28px color-mix(in srgb,var(--deep) 55%,transparent),var(--invite-shadow)}
+.mapBox .pinLabel{box-shadow:0 14px 28px -12px color-mix(in srgb,var(--deep) 62%,transparent),inset 0 1px 0 #fff}
+.closing{border-radius:var(--radius);box-shadow:var(--invite-shadow-lg)}
+.closing:before{content:"";position:absolute;inset:12px;z-index:3;pointer-events:none;border:1px solid color-mix(in srgb,var(--accent2) 72%,transparent);border-radius:calc(var(--radius) * .75);box-shadow:inset 0 0 34px rgba(0,0,0,.22)}
+.closing .cap .names{text-shadow:0 3px 0 rgba(0,0,0,.2),0 14px 34px rgba(0,0,0,.68)}
+
+/* Controls: raised buttons, sunken fields, floating navigation */
+.btn{border-radius:var(--btnRadius);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+@media(hover:hover){.btn:hover{transform:translateY(-3px);filter:brightness(1.045)}}
+.btn.alt{background:linear-gradient(165deg,#fff,var(--invite-glass));color:var(--accent);border:2px solid var(--accent)}
+input,select,textarea{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 52%,#fff),#fff);box-shadow:inset 0 4px 10px color-mix(in srgb,var(--deep) 13%,transparent),inset 0 -1px 0 rgba(255,255,255,.9)}
+input:focus,select:focus,textarea:focus{transform:none;box-shadow:inset 0 3px 7px color-mix(in srgb,var(--deep) 10%,transparent),0 0 0 3px color-mix(in srgb,var(--accent2) 42%,transparent),0 16px 28px -18px color-mix(in srgb,var(--accent) 72%,transparent)}
+.counter button{transition:transform .18s ease,box-shadow .18s ease}
+.counter button:active{transform:translateY(3px) scale(.97)}
+#bottomNav{background:color-mix(in srgb,var(--card) 90%,transparent);border-color:color-mix(in srgb,var(--accent2) 62%,transparent);box-shadow:0 22px 46px -18px color-mix(in srgb,var(--deep) 68%,transparent),inset 0 1px 0 rgba(255,255,255,.9)}
+#bottomNav button{transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease}
+#bottomNav button.act{transform:translateY(-4px);box-shadow:0 14px 26px -12px color-mix(in srgb,var(--accent) 78%,transparent),inset 0 1px 0 rgba(255,255,255,.62)}
+#bottomNav button:active{transform:translateY(0) scale(.97)}
+#musicBtn{border-color:var(--accent2);background:var(--invite-glass);backdrop-filter:blur(10px);animation:musicFloat 4.8s ease-in-out infinite;box-shadow:0 18px 36px -14px color-mix(in srgb,var(--deep) 68%,transparent),inset 0 1px 0 #fff}
+@keyframes musicFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+footer .names{text-shadow:0 2px 0 rgba(255,255,255,.85),0 8px 22px color-mix(in srgb,var(--accent) 34%,transparent)}
+.petal{background:radial-gradient(circle at 35% 35%,#fff,color-mix(in srgb,var(--accent2) 72%,#fff) 58%,color-mix(in srgb,var(--accent) 58%,#fff));box-shadow:0 5px 12px -6px color-mix(in srgb,var(--deep) 58%,transparent)}
+
+/* Covers keep their realistic mechanisms and gain themed ambient depth */
+#cover{isolation:isolate}
+#cover:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 44%),radial-gradient(ellipse at 50% 112%,color-mix(in srgb,var(--deep) 24%,transparent),transparent 58%)}
+.coverRoses{z-index:1}.chandelier{z-index:2;color:var(--accent2)}
+#envelope,#giftBox,.tapHint{position:relative;z-index:3}
+.tapHint{padding:12px 24px;border:1px solid color-mix(in srgb,var(--accent2) 62%,transparent);border-radius:var(--btnRadius);background:color-mix(in srgb,var(--card) 74%,transparent);backdrop-filter:blur(9px);box-shadow:var(--invite-edge),var(--invite-shadow)}
+#doors:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 48%,rgba(0,0,0,.34) 100%)}
+.doorCenter{z-index:7}
+.doorCenter .small,.doorCenter .date{display:inline-block;padding:6px 16px;border:1px solid color-mix(in srgb,var(--accent2) 66%,transparent);border-radius:999px;background:color-mix(in srgb,var(--deep) 42%,transparent);backdrop-filter:blur(8px);box-shadow:0 14px 30px -14px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.34)}
+.doorCenter h1{text-shadow:0 3px 0 rgba(0,0,0,.22),0 18px 42px rgba(0,0,0,.72)}
+#gateBtn{border-color:color-mix(in srgb,var(--accent2) 82%,#fff)!important;box-shadow:0 18px 38px -14px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.5)!important}
+
+@media(max-width:560px){
+  body{--invite-shadow:0 2px 5px color-mix(in srgb,var(--deep) 11%,transparent),0 13px 26px -14px color-mix(in srgb,var(--deep) 40%,transparent),0 26px 44px -26px color-mix(in srgb,var(--accent) 44%,transparent)}
+  section{transform:translateY(24px) rotateX(3.5deg)}
+  #hero:before{inset:10px 10px 88px}
+  .card:after,.countCard:after,.calCard:after,.glassSlide:after,.altEv:after,.gbItem:after{bottom:-6px;height:12px}
+  .wide{border-width:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  section,section.show{transform:none;transition:none}
+  .orn,.scrollHint,#musicBtn,.petal{animation:none!important}
+  .card,.countCard,.calCard,.glassSlide,.altEv,.gbItem,.gallery figure,.count div,.btn,#bottomNav button{transition:none!important}
+  .gallery figure:hover,.count div:hover,.btn:hover,#bottomNav button.act{transform:none}
+}
+
 </style>
 </head>
 <body data-theme="ivory">
@@ -1379,21 +1493,27 @@ __bootInvite();
 </script>
 
 <script>
-/*D3-TILT: إمالة خفيفة تتبع المؤشر على البطاقات*/
+/* Invitation tilt: fine pointers only, whole-surface movement, no text-axis drift */
 (function(){try{
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- var SEL='.catCard,.feat,.step,.priceCard,.tpl,.musCard,.coverCard,.aiCard,.gbCard,.countCard,.calCard,.client,.glassSlide';
+ var SEL='.card,.countCard,.calCard,.glassSlide,.altEv,.gbItem,.closing';
  var cur=null,raf=0,ev=null;
- function apply(){raf=0;if(!cur||!ev)return;var r=cur.getBoundingClientRect();
-  var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
-  cur.style.transform='perspective(900px) translateY(-8px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*7).toFixed(2)+'deg) translateZ(14px)';}
+ function reset(){if(cur)cur.style.transform='';cur=null;ev=null;}
+ function apply(){raf=0;if(!cur||!ev)return;var r=cur.getBoundingClientRect();if(!r.width||!r.height)return;
+  var cs=getComputedStyle(document.body);
+  var max=parseFloat(cs.getPropertyValue('--invite-tilt'))||2.7;
+  var lift=parseFloat(cs.getPropertyValue('--invite-lift'))||5;
+  var x=Math.max(-.5,Math.min(.5,(ev.clientX-r.left)/r.width-.5));
+  var y=Math.max(-.5,Math.min(.5,(ev.clientY-r.top)/r.height-.5));
+  cur.style.transform='perspective(1000px) translateY(-'+lift+'px) rotateX('+(-y*max).toFixed(2)+'deg) rotateY('+(x*max).toFixed(2)+'deg)';}
  document.addEventListener('pointermove',function(e){
   var t=e.target.closest?e.target.closest(SEL):null;
   if(t!==cur){if(cur)cur.style.transform='';cur=t;}
   if(!cur)return;ev=e;if(!raf)raf=requestAnimationFrame(apply);
  },{passive:true});
- document.addEventListener('pointerleave',function(){if(cur)cur.style.transform='';cur=null;},true);
+ document.addEventListener('pointerleave',reset,true);
+ window.addEventListener('blur',reset);
 }catch(e){}})();
 
 /* ترتيب أقسام القوالب الثلاثة: احفظ التاريخ/تقويم، عد تنازلي، برنامج، تفاصيل، صور، خريطة(داخل التفاصيل)، RSVP، دفتر، تواصل، ختام */
