@@ -146,17 +146,15 @@ button:active{transform:scale(.97)}
 --d3-sh-lg:0 2px 4px rgba(92,26,46,.10),0 14px 28px rgba(92,26,46,.14),0 34px 54px -16px rgba(92,26,46,.38);
 --d3-edge:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(92,26,46,.06)}
 html{scroll-behavior:smooth}
-body{perspective:1400px}
-section,main,.grid,.tplGrid,.catCards,.steps,.tpls,.statGrid,.musGrid,.coverGrid,.aiGrid{transform-style:preserve-3d}
+body{}
+.grid,.tplGrid,.catCards,.steps,.tpls,.statGrid,.musGrid,.coverGrid,.aiGrid{perspective:1200px}
 h1,h2{ text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(92,26,46,.16)}
 header.top,#topBar{box-shadow:0 10px 30px -12px rgba(92,26,46,.35),inset 0 -1px 0 rgba(255,255,255,.7);backdrop-filter:blur(10px)}
 #bottomBar,#bottomNav{box-shadow:0 -12px 34px -12px rgba(92,26,46,.38),inset 0 1px 0 rgba(255,255,255,.8)}
 /* بطاقات بعمق */
 .catCard,.feat,.step,.priceCard,.tpl,.card,.panel,.client,.musCard,.coverCard,.aiCard,.countCard,.calCard,.gbCard,.glassSlide,.helpBanner,.modalBox,.stat,.faq details,.cta,.frameBox{
- box-shadow:var(--d3-edge),var(--d3-sh);transform-style:preserve-3d;will-change:transform;
+ box-shadow:var(--d3-edge),var(--d3-sh);will-change:transform;
  transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s}
-.catCard img,.tpl img,.heroImg img{transform:translateZ(24px)}
-.catCard h3,.feat h3,.step h3,.tpl .nm,.cardHead h2,.secHead h2{transform:translateZ(18px)}
 @media(hover:hover){
  .catCard:hover,.feat:hover,.step:hover,.priceCard:hover,.tpl:hover,.musCard:hover,.coverCard:hover,.aiCard:hover,.gbCard:hover,.client:hover{
   transform:translateY(-8px) rotateX(3deg) rotateY(-3deg);box-shadow:var(--d3-edge),var(--d3-sh-lg)}
@@ -164,7 +162,7 @@ header.top,#topBar{box-shadow:0 10px 30px -12px rgba(92,26,46,.35),inset 0 -1px 
 }
 .catCard:active,.feat:active,.tpl:active,.musCard:active,.coverCard:active{transform:translateY(-2px) scale(.985)}
 .tpl.sel,.musCard.sel,.coverCard.sel,.coverChip.sel,.tab.on,.pill.on{
- box-shadow:var(--d3-edge),0 0 0 2px var(--d3-pink),0 16px 32px -10px rgba(233,30,99,.5);transform:translateY(-4px) translateZ(20px)}
+ box-shadow:var(--d3-edge),0 0 0 2px var(--d3-pink),0 16px 32px -10px rgba(233,30,99,.5);transform:translateY(-4px)}
 /* أزرار بارزة بحافة سفلية */
 .btn,.bigBtn,.previewBtn,.addBtn,.sellerBtn,.tab,.pill,.coverChip,button:not(.delBtn):not(.closeBtn):not(.playBtn):not(.x){
  box-shadow:0 5px 0 rgba(92,26,46,.28),0 14px 26px -10px rgba(92,26,46,.45),inset 0 1px 0 rgba(255,255,255,.55);
@@ -179,7 +177,7 @@ input:focus,textarea:focus,select:focus{box-shadow:inset 0 2px 5px rgba(92,26,46
 /* عناصر عائمة وأرقام بارزة */
 @keyframes d3float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
 .heroImg.in,.offer,.num,.secNum,.feat .ic{animation:d3float 5.5s ease-in-out infinite}
-.num,.secNum{box-shadow:0 6px 0 rgba(146,110,20,.35),0 16px 28px -10px rgba(201,162,39,.65),inset 0 2px 2px rgba(255,255,255,.7);transform:translateZ(30px)}
+.num,.secNum{box-shadow:0 6px 0 rgba(146,110,20,.35),0 16px 28px -10px rgba(201,162,39,.65),inset 0 2px 2px rgba(255,255,255,.7)}
 .logo{text-shadow:0 2px 0 rgba(255,255,255,.75),0 6px 16px rgba(201,162,39,.4)}
 /* ظهور بعمق */
 .reveal{transform:translateY(38px) rotateX(9deg);transform-origin:50% 100%}
@@ -189,13 +187,19 @@ input:focus,textarea:focus,select:focus{box-shadow:inset 0 2px 5px rgba(92,26,46
  .reveal{transform:none}
  .catCard:hover,.feat:hover,.step:hover,.tpl:hover,.btn:hover,.bigBtn:hover{transform:none}
 }
+/* إصلاح وضوح وتداخل النصوص */
+h1,h2,h3{line-height:1.55}
+.catCard h3,.feat h3,.step h3{margin:16px 0 8px;line-height:1.55}
+.catCard p,.feat p,.step p{line-height:1.95;margin-top:0}
+.tpl .info h3{line-height:1.5;margin:0 0 6px}
+.hero h1 .gradText,.hero h1 .dark{display:block}
 /*/D3-UNIFIED*/
 
 /*D3-PAGE*/
 .card{border-radius:22px}
 .tpl{border-radius:18px;overflow:hidden}
 #bottomBar{backdrop-filter:blur(12px)}
-.modalBox{transform:translateZ(40px)}
+
 /*/D3-PAGE*/
 </style>
 </head>
