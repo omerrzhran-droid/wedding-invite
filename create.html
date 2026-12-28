@@ -803,10 +803,9 @@ async function shortenLink(longUrl){
   }catch(e){return null;}
 }
 /*SHORT-LINK-END*/
+function siblingUrl(page,href){try{var u=new URL(href||location.href);u.search='';u.hash='';var p=u.pathname.replace(/\/(?:index|create|admin|seller|invite)(?:\.html)?\/?$/,'/');if(!/\/$/.test(p))p+='/';u.pathname=p+page;return u.href;}catch(e){return page;}}
 async function inviteLink(d){
-  var base=location.href.replace(/create\.html.*$/,'invite.html').replace(/#.*$/,'');
-  if(base.indexOf('invite.html')<0)base=base.replace(/\/?$/,'/')+'invite.html';
-  return base+'#d='+(await packInvite(d));
+  return siblingUrl('invite.html')+'#d='+(await packInvite(d));
 }
 var previewTimer=null;
 async function refreshPreview(){

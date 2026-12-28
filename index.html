@@ -650,11 +650,10 @@ function loadClients(storage){
 function saveClients(storage,clients){storage.setItem(CLIENTS_LS_KEY,JSON.stringify(clients));}
 /*SELLER-GATE-LOGIC-END*/
 
+function siblingUrl(page,href){try{var u=new URL(href||location.href);u.search=&#x27;&#x27;;u.hash=&#x27;&#x27;;var p=u.pathname.replace(/\/(?:index|create|admin|seller|invite)(?:\.html)?\/?$/,&#x27;/&#x27;);if(!/\/$/.test(p))p+=&#x27;/&#x27;;u.pathname=p+page;return u.href;}catch(e){return page;}}
 function adminBaseUrl(){
   var here=(window.parent&amp;&amp;window.parent!==window)?window.parent.location.href:location.href;
-  var base=here.replace(/(seller|admin|index|create)\.html.*$/,&#x27;create.html&#x27;).replace(/#.*$/,&#x27;&#x27;);
-  if(base.indexOf(&#x27;create.html&#x27;)&lt;0)base=base.replace(/\/?$/,&#x27;/&#x27;)+&#x27;create.html&#x27;;
-  return base;
+  return siblingUrl(&#x27;create.html&#x27;,here);
 }
 function esc(s){return String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,function(c){
   return {&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c];});}

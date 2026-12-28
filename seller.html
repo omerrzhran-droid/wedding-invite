@@ -257,11 +257,10 @@ function loadClients(storage){
 function saveClients(storage,clients){storage.setItem(CLIENTS_LS_KEY,JSON.stringify(clients));}
 /*SELLER-GATE-LOGIC-END*/
 
+function siblingUrl(page,href){try{var u=new URL(href||location.href);u.search='';u.hash='';var p=u.pathname.replace(/\/(?:index|create|admin|seller|invite)(?:\.html)?\/?$/,'/');if(!/\/$/.test(p))p+='/';u.pathname=p+page;return u.href;}catch(e){return page;}}
 function adminBaseUrl(){
   var here=(window.parent&&window.parent!==window)?window.parent.location.href:location.href;
-  var base=here.replace(/(seller|admin|index|create)\.html.*$/,'create.html').replace(/#.*$/,'');
-  if(base.indexOf('create.html')<0)base=base.replace(/\/?$/,'/')+'create.html';
-  return base;
+  return siblingUrl('create.html',here);
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}

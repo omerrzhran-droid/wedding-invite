@@ -823,11 +823,10 @@ async function shortenLink(longUrl){
   }catch(e){return null;}
 }
 /*SHORT-LINK-END*/
+function siblingUrl(page,href){try{var u=new URL(href||location.href);u.search='';u.hash='';var p=u.pathname.replace(/\/(?:index|create|admin|seller|invite)(?:\.html)?\/?$/,'/');if(!/\/$/.test(p))p+='/';u.pathname=p+page;return u.href;}catch(e){return page;}}
 async function quickLinkFor(d){
   var here=(window.parent&&window.parent!==window)?window.parent.location.href:location.href;
-  var base=here.replace(/(admin|index)\.html.*$/,'invite.html').replace(/#.*$/,'');
-  if(base.indexOf('invite.html')<0)base=base.replace(/\/?$/,'/')+'invite.html';
-  return base+'#d='+(await packInvite(d));
+  return siblingUrl('invite.html',here)+'#d='+(await packInvite(d));
 }
 var currentLink='',linkGen=0;
 async function presentLink(el,noteEl,link){
