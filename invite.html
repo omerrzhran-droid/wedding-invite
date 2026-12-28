@@ -602,6 +602,47 @@ body[data-theme="saudi-c"] #doors.open .door.right{transform:translateX(104%) sc
 body[data-theme="saudi-c"] #gateBtn{display:inline-block;margin-top:54vh;background:rgba(255,250,238,.22);backdrop-filter:blur(8px);border:1.5px solid rgba(255,240,200,.9);color:#fff8e6;border-radius:999px;padding:14px 36px;font-family:Amiri,serif;font-size:1.25rem;cursor:pointer;animation:sealPulse 2s ease-in-out infinite}
 body[data-theme="saudi-c"] .doorHint{display:none}
 .galleryHint{text-align:center;opacity:.75;font-size:.9rem;margin-top:8px}
+
+/* ===== تنسيق احترافي نهائي: أغلفة واقعية وداخلية متناسقة لكل قالب ===== */
+:root{--soft:color-mix(in srgb,var(--accent) 12%,transparent);--glow:color-mix(in srgb,var(--accent2) 45%,transparent)}
+*{box-sizing:border-box}img,video{max-width:100%}
+section{max-width:680px;margin:0 auto;text-align:center}
+section h2{line-height:1.5;margin:0 0 6px;letter-spacing:0;overflow-wrap:anywhere}
+section h2:after{content:"✦";display:block;font-size:.85rem;color:var(--accent2);letter-spacing:.9em;margin-top:6px;text-indent:.9em}
+p,.card,.glassSlide,.gbItem,.altEv{overflow-wrap:anywhere}
+.card,.countCard,.calCard,.glassSlide,.altEv,.gbItem{position:relative;border:var(--cardBorder);background:linear-gradient(170deg,rgba(255,255,255,.72),transparent 42%),var(--card);box-shadow:0 22px 48px -18px rgba(60,40,10,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+.card:before,.countCard:before,.calCard:before{content:"";position:absolute;top:0;left:12%;right:12%;height:3px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,transparent,var(--accent2),var(--accent),var(--accent2),transparent)}
+.btn{min-height:50px;line-height:1.5;box-shadow:0 6px 0 color-mix(in srgb,var(--deep) 55%,transparent),0 18px 32px -12px var(--glow),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--deep) 55%,transparent),0 10px 20px -10px var(--glow)}
+.count div{background:linear-gradient(165deg,rgba(255,255,255,.85),transparent 45%),var(--countBg,var(--card));border:1.5px solid var(--accent2);padding:18px 4px 14px}
+.count b{line-height:1.25}.count span{display:block;margin-top:4px;line-height:1.5}
+.calGrid .day{aspect-ratio:1;display:grid;place-items:center;padding:0}
+.calGrid .day.mark{outline:3px solid var(--soft);outline-offset:2px}
+.altEv{text-align:start;line-height:1.9}.altEv .t{line-height:1.6}
+.mapBox{box-shadow:0 24px 50px -18px rgba(60,40,10,.4),inset 0 0 0 1px rgba(255,255,255,.7)}
+.counter button{box-shadow:0 5px 0 var(--soft),0 12px 22px -10px var(--glow)}
+input,select,textarea{line-height:1.7;border-color:var(--line)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--soft);border-color:var(--accent2)}
+#bottomNav{width:min(480px,calc(100vw - 20px));justify-content:space-between;padding:7px}
+#bottomNav button{flex:1;min-width:0;padding:7px 2px;line-height:1.35;white-space:nowrap}
+#bottomNav button.act{box-shadow:0 10px 22px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.6)}
+#musicBtn{box-shadow:0 14px 30px -10px rgba(60,40,10,.45),inset 0 1px 0 #fff}
+.heroInner h1{line-height:1.45;overflow-wrap:anywhere}
+.envCard h1,.doorCenter h1{overflow-wrap:anywhere}
+.tapHint{line-height:1.7}.tapHint small{display:block;margin-top:4px;opacity:.8;font-size:.95rem}
+.gbNames{bottom:-13%;line-height:1.6;padding:0 8px}
+#cover{padding-bottom:56px}
+/* أبواب كل قالب بألوانه، تنفتح على مفصلات */
+#doors{background:radial-gradient(ellipse at 50% 42%,var(--deep),#16060c 78%)}
+.door{background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 16%,rgba(255,255,255,.08) 46%,transparent 72%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 13px,rgba(255,255,255,.06) 13px 25px,rgba(0,0,0,.13) 25px 39px),linear-gradient(180deg,var(--accent),var(--deep) 55%,color-mix(in srgb,var(--deep) 70%,#000))}
+.door.left{border-inline-end:3px solid var(--accent2)}.door.right{border-inline-start:3px solid var(--accent2)}
+.doorArch{border-color:color-mix(in srgb,var(--accent2) 85%,#fff)}
+body[data-theme="sudan"] #doors.open .door.left,body[data-theme="saudi-c"] #doors.open .door.left{transform:rotateY(-70deg) scale(1.03)}
+body[data-theme="sudan"] #doors.open .door.right,body[data-theme="saudi-c"] #doors.open .door.right{transform:rotateY(70deg) scale(1.03)}
+body[data-theme="sudan"] .doorKnob,body[data-theme="saudi-c"] .doorKnob{display:none}
+body[data-theme="sudan"] .doorArch,body[data-theme="saudi-c"] .doorArch{display:none}
+@media(max-width:420px){.count b{font-size:1.45rem}.count{gap:6px}#bottomNav button{font-size:.7rem}.gbNames{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.btn,#bottomNav button{transition:none}}
 </style>
 </head>
 <body data-theme="ivory">
