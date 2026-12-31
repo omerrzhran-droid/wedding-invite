@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://omerrzhran-droid.github.io/wedding-invite/sitemap.xml
+Disallow: /admin.html
+Disallow: /success.html
+Sitemap: https://dawat-farah.pages.dev/sitemap.xml

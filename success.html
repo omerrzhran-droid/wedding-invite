@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوتك جاهزة | دعوات فرح</title>
+<meta name="description" content="صفحتك الخاصة بعد الدفع: رابط الدعوة للضيوف ولوحة متابعة الردود وتأكيد الحضور.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#d6336c;--pink2:#f06595;--deep:#5c1a2e;--mut:#9a7280;--line:#f3d7e0;--gold:#b8912f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,Cairo,system-ui,Tahoma,sans-serif;color:var(--deep);padding-bottom:40px;
+ background:linear-gradient(180deg,#fff0f5 0,#fff8fa 320px,#fdf3f6 100%)}
+.hidden{display:none!important}
+header.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px 18px;background:rgba(255,240,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Amiri,serif;font-size:1.9rem;font-weight:700;color:var(--gold);text-decoration:none;line-height:1}
+.logo .mark{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 8px 20px rgba(140,20,40,.35);flex:0 0 auto}
+.logo small{display:block;font-family:Tajawal,sans-serif;font-size:.68rem;color:var(--mut);letter-spacing:.14em}
+.previewBtn{background:#fff;border:1.5px solid var(--line);color:var(--deep);border-radius:999px;padding:10px 22px;
+ font-family:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(214,51,108,.14)}
+main{max-width:880px;margin:0 auto;padding:18px 14px}
+.helpBanner{width:100%;background:#fff5f8;border:2px dashed #f0a8c0;border-radius:18px;padding:18px;text-align:center;
+ font-family:inherit;font-size:1.12rem;font-weight:800;color:var(--pink);cursor:pointer;margin-bottom:18px}
+.helpBanner small{color:var(--mut);font-weight:500}
+.helpBox{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:6px 22px;margin:-8px 0 18px;line-height:2}
+.card{background:#fff;border-radius:26px;padding:24px 22px;margin-bottom:18px;box-shadow:0 14px 36px rgba(160,60,100,.10)}
+.cardHead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.cardHead h2{margin:0;font-size:1.45rem}
+.num{width:40px;height:40px;border-radius:50%;background:#fde7ef;color:var(--pink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex:0 0 auto}
+.spark{color:var(--pink);font-size:1.3rem}
+label{display:block;font-weight:800;margin:16px 0 7px}
+label .opt{color:var(--mut);font-weight:500}
+input[type=text],input[type=date],input[type=time],input[type=email],input[type=tel],textarea,select{
+ width:100%;padding:15px 16px;border:1.5px solid var(--line);border-radius:16px;font-size:1.05rem;font-family:inherit;background:#fff;color:var(--deep)}
+textarea{min-height:96px;line-height:1.9}
+input:focus,textarea:focus{outline:2px solid #f8bbd0;border-color:var(--pink2)}
+.note{color:var(--mut);line-height:1.9;font-size:.95rem}
+.warn{color:#b26a00;font-weight:700}.ok{color:#1b7a43;font-weight:700}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.tab{flex:1;min-width:150px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:14px;
+ font-family:inherit;font-size:1.1rem;font-weight:800;color:var(--deep);cursor:pointer}
+.tab.on{background:linear-gradient(135deg,var(--pink2),var(--pink));border-color:var(--pink);color:#fff;box-shadow:0 10px 24px rgba(214,51,108,.35)}
+.tplGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.tplGrid{grid-template-columns:repeat(3,1fr);gap:9px}.card{padding:20px 14px}}
+.tpl{position:relative;border:2.5px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;cursor:pointer;text-align:right;transition:transform .18s,box-shadow .18s}
+.tpl:hover{transform:translateY(-3px)}
+.tpl img{width:100%;height:150px;object-fit:cover;display:block}
+@media(max-width:640px){.tpl img{height:104px}}
+.tpl .info{padding:10px 12px 14px}
+.tpl .nm{font-weight:800;font-size:1.02rem;line-height:1.45}
+.tpl .ds{color:var(--mut);font-size:.86rem;line-height:1.65;margin-top:3px}
+.tpl.sel{border-color:var(--pink);box-shadow:0 12px 28px rgba(214,51,108,.28)}
+.tpl .check{position:absolute;top:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;
+ background:var(--pink);color:#fff;display:none;align-items:center;justify-content:center;font-size:1.25rem;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:2}
+.tpl.sel .check{display:flex}
+.radioRow{display:flex;align-items:center;gap:12px;padding:10px 2px;font-size:1.15rem;cursor:pointer}
+.radioRow input{width:24px;height:24px;accent-color:#1971c2}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.swatch{width:104px;border:2px solid var(--line);border-radius:18px;background:#fff;padding:14px 6px;text-align:center;cursor:pointer;font-weight:800}
+.swatch i{display:block;width:46px;height:46px;border-radius:50%;margin:0 auto 8px}
+.swatch.sel{border-color:var(--pink);box-shadow:0 8px 20px rgba(214,51,108,.25)}
+.checkRow{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:800;font-size:1.05rem}
+.checkRow input{width:26px;height:26px;accent-color:#1971c2}
+.progRow{margin-top:14px;border:1.5px solid #f8e3ec;border-radius:18px;padding:12px}
+.progTop{display:flex;gap:10px}.progTop input.t{flex:0 0 128px}.progTop input.x{flex:1}
+.progRow .d{margin-top:10px}
+.delBtn{margin-top:10px;background:#fff;border:1.5px solid #f3c2d2;color:var(--pink);border-radius:12px;
+ width:52px;height:44px;font-size:1.1rem;cursor:pointer}
+.addBtn{background:#fff;border:2px dashed #f0a8c0;color:var(--pink);border-radius:999px;padding:12px 26px;
+ font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;margin-top:16px}
+.musCard{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;cursor:pointer;background:#fff}
+.musCard.sel{border-color:var(--pink);box-shadow:0 10px 24px rgba(214,51,108,.2)}
+.musCard .radio{width:30px;height:30px;border-radius:50%;border:2.5px solid #d8b7c4;flex:0 0 auto;position:relative}
+.musCard.sel .radio{border-color:var(--pink)}
+.musCard.sel .radio:after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--pink)}
+.musCard .tx{flex:1}.musCard b{font-size:1.15rem}.musCard small{display:block;color:var(--mut);margin-top:2px}
+.playBtn{width:56px;height:56px;border-radius:50%;border:none;background:#fde7ef;color:var(--pink);font-size:1.15rem;cursor:pointer;flex:0 0 auto}
+.switchRow{display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.12rem;line-height:1.8}
+.switch{position:relative;width:64px;height:36px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:#e9d3dc;border-radius:999px;transition:.25s}
+.switch i:after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.switch input:checked+i{background:#1971c2}
+.switch input:checked+i:after{transform:translateX(-28px)}
+#bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+ padding:7px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(160,60,100,.13);
+ transform:translateY(0);transition:transform .38s ease}
+#bottomBar.barHidden{transform:translateY(calc(100% + 12px))}
+#bottomBar .inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
+.priceLine{grid-column:1/-1;font-size:.92rem;margin:0;line-height:1.35}
+.priceLine b{color:var(--pink);font-size:1.12rem}
+.priceLine s{color:var(--mut)}
+.bigBtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:none;border-radius:999px;padding:10px 8px;font-family:inherit;font-size:.96rem;line-height:1.35;font-weight:800;cursor:pointer;margin:0}
+#createBtn{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 12px 28px rgba(214,51,108,.4)}
+#payBtn{background:#fff;border:2px solid #2b8a3e;color:#1e6b30}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(60,15,35,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.modalBox{background:#fff;border-radius:24px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px;line-height:2}
+.modalBox h2{margin-top:0}
+.closeBtn{background:#fde7ef;color:var(--pink);border:none;border-radius:999px;padding:11px 26px;font-family:inherit;font-weight:800;cursor:pointer}
+.mono{direction:ltr;text-align:left;word-break:break-all;background:#fff5f8;border-radius:12px;padding:12px;font-size:.88rem;margin:10px 0}
+.linkBox{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;font-size:1rem;font-weight:700;text-align:center;padding:14px 12px}
+#previewModal .modalBox{max-width:430px;padding:12px}
+#previewFrame{width:100%;height:74vh;border:none;border-radius:18px;background:#fff}
+#gate{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#fff0f5,#ffe3ee);display:flex;align-items:center;justify-content:center;padding:16px}
+#gate .box{background:#fff;border-radius:26px;padding:30px 24px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(160,60,100,.25);line-height:1.95}
+#usesBanner{background:#fff5f8;border:2px solid #f3c2d2;border-radius:16px;padding:13px 16px;line-height:1.9;margin-bottom:18px}
+.btn{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;border:none;padding:12px 24px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer;margin:6px 3px}
+.btn.alt{background:#fff;color:var(--pink);border:2px solid #f0a8c0}
+.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff5f8;border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:1.8rem;color:var(--pink)}
+.replyRow{border-bottom:1px dashed var(--line);padding:9px 2px;line-height:1.8}
+#cardCanvas{max-width:100%;border-radius:16px;margin-top:12px}
+.coverRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.coverChip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px 20px;font-family:inherit;font-weight:800;cursor:pointer}
+.coverChip.sel{border-color:var(--pink);background:#fde7ef;color:var(--pink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Professional icon system (inline SVG, no emoji) ===== */
+.svgic{width:1.18em;height:1.18em;vertical-align:-.24em;display:inline-block;flex:none}
+button .svgic,a .svgic,h2 .svgic,label .svgic{margin-inline-end:.35em}
+.feat .ic{color:#c2185b}
+.feat .ic .svgic{width:52px;height:52px;stroke-width:1.55}
+#bottomNav .ic .svgic{width:23px;height:23px;vertical-align:middle}
+.pin .svgic{width:30px;height:30px;color:#c2185b;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.gbBow .svgic{width:44px;height:44px;color:var(--accent,#c9a227)}
+:focus-visible{outline:3px solid rgba(233,30,99,.45);outline-offset:2px}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/*D3-UNIFIED: نظام ثلاثي الأبعاد موحد — دعوات فرح*/
+:root{--d3-pink:#e91e63;--d3-pink2:#ff6b9d;--d3-gold:#c9a227;--d3-gold2:#e8c96a;
+--d3-sh:0 1px 2px rgba(92,26,46,.08),0 6px 14px rgba(92,26,46,.10),0 18px 34px -12px rgba(92,26,46,.28);
+--d3-sh-lg:0 2px 4px rgba(92,26,46,.10),0 14px 28px rgba(92,26,46,.14),0 34px 54px -16px rgba(92,26,46,.38);
+--d3-edge:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(92,26,46,.06)}
+html{scroll-behavior:smooth}
+body{}
+.grid,.tplGrid,.catCards,.steps,.tpls,.statGrid,.musGrid,.coverGrid,.aiGrid{perspective:1200px}
+h1,h2{ text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(92,26,46,.16)}
+header.top,#topBar{box-shadow:0 10px 30px -12px rgba(92,26,46,.35),inset 0 -1px 0 rgba(255,255,255,.7);backdrop-filter:blur(10px)}
+#bottomBar,#bottomNav{box-shadow:0 -12px 34px -12px rgba(92,26,46,.38),inset 0 1px 0 rgba(255,255,255,.8)}
+/* بطاقات بعمق */
+.catCard,.feat,.step,.priceCard,.tpl,.card,.panel,.client,.musCard,.coverCard,.aiCard,.countCard,.calCard,.gbCard,.glassSlide,.helpBanner,.modalBox,.stat,.faq details,.cta,.frameBox{
+ box-shadow:var(--d3-edge),var(--d3-sh);will-change:transform;
+ transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s}
+@media(hover:hover){
+ .catCard:hover,.feat:hover,.step:hover,.priceCard:hover,.tpl:hover,.musCard:hover,.coverCard:hover,.aiCard:hover,.gbCard:hover,.client:hover{
+  transform:translateY(-8px) rotateX(3deg) rotateY(-3deg);box-shadow:var(--d3-edge),var(--d3-sh-lg)}
+ .faq details:hover{transform:translateY(-3px);box-shadow:var(--d3-edge),var(--d3-sh-lg)}
+}
+.catCard:active,.feat:active,.tpl:active,.musCard:active,.coverCard:active{transform:translateY(-2px) scale(.985)}
+.tpl.sel,.musCard.sel,.coverCard.sel,.coverChip.sel,.tab.on,.pill.on{
+ box-shadow:var(--d3-edge),0 0 0 2px var(--d3-pink),0 16px 32px -10px rgba(233,30,99,.5);transform:translateY(-4px)}
+/* أزرار بارزة بحافة سفلية */
+.btn,.bigBtn,.previewBtn,.addBtn,.tab,.pill,.coverChip,button:not(.delBtn):not(.closeBtn):not(.playBtn):not(.x){
+ box-shadow:0 5px 0 rgba(92,26,46,.28),0 14px 26px -10px rgba(92,26,46,.45),inset 0 1px 0 rgba(255,255,255,.55);
+ transform:translateY(0);transition:transform .18s,box-shadow .18s,filter .18s}
+@media(hover:hover){.btn:hover,.bigBtn:hover,.previewBtn:hover,.addBtn:hover,.tab:hover,.pill:hover,.coverChip:hover{
+ transform:translateY(-3px);box-shadow:0 8px 0 rgba(92,26,46,.28),0 22px 34px -12px rgba(92,26,46,.5),inset 0 1px 0 rgba(255,255,255,.6);filter:brightness(1.04)}}
+.btn:active,.bigBtn:active,.previewBtn:active,.addBtn:active,.tab:active,.pill:active,.coverChip:active,button:not(.delBtn):not(.closeBtn):active{
+ transform:translateY(4px);box-shadow:0 1px 0 rgba(92,26,46,.28),0 8px 16px -8px rgba(92,26,46,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+/* حقول غائرة */
+input,textarea,select{box-shadow:inset 0 3px 8px rgba(92,26,46,.10),inset 0 -1px 0 rgba(255,255,255,.8);transition:box-shadow .25s,transform .25s}
+input:focus,textarea:focus,select:focus{box-shadow:inset 0 2px 5px rgba(92,26,46,.08),0 0 0 3px rgba(233,30,99,.25),0 12px 24px -12px rgba(233,30,99,.55);transform:translateY(-1px)}
+/* عناصر عائمة وأرقام بارزة */
+@keyframes d3float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+.heroImg.in,.offer,.num,.secNum,.feat .ic{animation:d3float 5.5s ease-in-out infinite}
+.num,.secNum{box-shadow:0 6px 0 rgba(146,110,20,.35),0 16px 28px -10px rgba(201,162,39,.65),inset 0 2px 2px rgba(255,255,255,.7)}
+.logo{text-shadow:0 2px 0 rgba(255,255,255,.75),0 6px 16px rgba(201,162,39,.4)}
+/* ظهور بعمق */
+.reveal{transform:translateY(38px) rotateX(9deg);transform-origin:50% 100%}
+.reveal.in{transform:translateY(0) rotateX(0)}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{transform:none}
+ .catCard:hover,.feat:hover,.step:hover,.tpl:hover,.btn:hover,.bigBtn:hover{transform:none}
+}
+/* إصلاح وضوح وتداخل النصوص */
+h1,h2,h3{line-height:1.55}
+.catCard h3,.feat h3,.step h3{margin:16px 0 8px;line-height:1.55}
+.catCard p,.feat p,.step p{line-height:1.95;margin-top:0}
+.tpl .info h3{line-height:1.5;margin:0 0 6px}
+.hero h1 .gradText,.hero h1 .dark{display:block}
+/*/D3-UNIFIED*/
+
+/*D3-PAGE*/
+.card{border-radius:22px}
+.tpl{border-radius:18px;overflow:hidden}
+#bottomBar{backdrop-filter:blur(12px)}
+
+/*/D3-PAGE*/
+
+/* ===== تمرير عمودي فقط: منع أي سحب أو فراغ جانبي ===== */
+html,body{overflow-x:clip!important;max-width:100%;width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden!important}}
+body{position:relative;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+img,video,iframe,canvas,svg{max-width:100%}
+.petal,.spark{max-width:18px}
+.btn,button{max-width:100%}
+
+.pills{touch-action:pan-x pan-y}
+.modalBox,.frameBox{max-width:100%}
+header.top,#bottomBar{max-width:100%}
+
+/* ===== بطاقات قوالب مربعة متناسقة (2026-12-29) ===== */
+.tplGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;grid-auto-rows:1fr}
+.tpl{display:flex;flex-direction:column;height:100%;min-width:0;border-radius:22px;text-align:center;background:#fff}
+.tpl img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;flex:none}
+.tpl .info{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:13px 14px 16px;min-width:0}
+.tpl .nm{font-size:1.04rem;line-height:1.45;min-height:3.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.tpl .ds{font-size:.88rem;line-height:1.6;min-height:2.82em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.tpl .check{width:34px;height:34px;top:10px;inset-inline-start:10px;font-size:1.1rem}
+@media(max-width:640px){
+ .tplGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tpl{border-radius:20px}
+ .tpl .info{padding:11px 11px 14px}
+ .tpl .nm{font-size:1rem}
+ .tpl .ds{font-size:.84rem}
+}
+@media(max-width:340px){.tplGrid{gap:9px}.tpl .info{padding:10px 8px 12px}.tpl .nm{font-size:.94rem}.tpl .ds{font-size:.8rem}}
+
+.btn{text-decoration:none;display:inline-block}
+.bigMail{display:block;width:100%;text-align:center;margin:14px 0;padding:15px;font-size:1.05rem}
+.bigMail:disabled{opacity:.78;cursor:default}
+.filmBox{margin:20px 0 6px;background:linear-gradient(160deg,#fff5f8,#fde7ef);border:2px solid #f3c2d2;border-radius:22px;padding:20px;text-align:center}
+.filmBox h3{margin:0 0 6px;font-size:1.35rem}
+.filmStage{max-width:320px;margin:14px auto 4px}
+.filmStage canvas,.filmStage video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#2b1420;box-shadow:0 20px 44px rgba(92,26,46,.35);display:block}
+.filmStage .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span>دعوات فرح<small>DAWAT FARAH</small></span></a>
+  <a class="previewBtn" href="create.html" style="text-decoration:none">إنشاء دعوة جديدة</a>
+</header>
+<main>
+  <p id="trialBanner" class="hidden" style="background:#fff8e6;border:2px solid #f0d48a;border-radius:16px;padding:13px 16px;line-height:1.9;margin-bottom:18px"><b>وضع التجربة:</b> دي صفحة ما بعد الدفع في وضع التجربة، لأن تفاصيل حساب الدفع لسه ما اتضبطت عند البائع.</p>
+  <section class="card hidden" id="readyCard">
+    <div class="cardHead"><span class="num">✓</span><h2>دعوتك جاهزة</h2></div>
+    <p class="note" id="readyDetails"></p>
+    <p class="note">رابط الدعوة للضيوف — انسخه وارسله واتساب، أو نزّل ملف الدعوة المستقل.</p>
+    <div class="mono linkBox" id="resultLink" dir="ltr"></div>
+    <p class="note" id="linkNote"></p>
+    <div>
+      <button class="btn" id="resCopy" type="button">نسخ الرابط</button>
+      <button class="btn alt" id="resOpen" type="button">فتح الدعوة</button>
+      <button class="btn alt" id="resFile" type="button">ملف الدعوة</button>
+      <button class="btn alt" id="resCard" type="button">بطاقة صورة</button>
+    </div>
+    <div class="filmBox">
+      <h3>فيديو دعوتك</h3>
+      <p class="note">مقطع سينمائي بثيم قالبك وأسمائكم: بوابة تنفتح، خواتم، تقويم يومكم، وختام بالتاريخ والمكان — جاهز للمشاركة واتساب وحالة.</p>
+      <div class="filmStage">
+        <canvas id="filmCanvas" width="720" height="1280" class="hidden"></canvas>
+        <video id="filmVideo" class="hidden" controls playsinline></video>
+      </div>
+      <button class="btn" id="resVideo" type="button">اصنع فيديو دعوتك</button>
+      <a class="btn alt hidden" id="filmDownload" href="#" download>تنزيل فيديو الدعوة</a>
+      <p class="note" id="filmStatus" role="status"></p>
+    </div>
+    <button class="btn bigMail" id="mailBtn" type="button" disabled>جارٍ التحقق من إرسال البريد…</button>
+    <p class="note" id="mailNote">بنرسل الصفحة دي تلقائياً لبريدك بعد الدفع، من غير ما تضغط زر إرسال.</p>
+    <button class="btn alt" id="copySelf" type="button">نسخ رابط صفحتي الخاصة</button>
+    <p class="note"><b>انتبه:</b> رابط الصفحة دي خاص بيك — أي زول عندو الرابط يقدر يشوف لوحة الردود، فاحتفظ بيهو لنفسك وما ترسلو للضيوف. للضيوف ارسل رابط الدعوة الفوق بس.</p>
+    <p id="resStatus" role="status"></p>
+    <canvas id="cardCanvas" width="1080" height="1350" class="hidden"></canvas>
+    <h2 style="margin-top:26px">لوحة متابعة الردود</h2>
+    <p class="note">الردود الحقيقية تصلك واتساب من الضيوف. اللوحة تجمع الردود المسجلة على نفس الجهاز أو المستوردة يدوياً — ما في خادم يجمعها تلقائياً.</p>
+    <div class="statGrid">
+      <div class="stat"><b id="stConfirmed">0</b>أكّدوا الحضور</div>
+      <div class="stat"><b id="stPeople">0</b>إجمالي الأشخاص</div>
+      <div class="stat"><b id="stDeclined">0</b>اعتذروا</div>
+      <div class="stat"><b id="stCongrats">0</b><span id="stCongratsLabel">تهنئة</span></div>
+    </div>
+    <div id="repliesList"></div>
+    <label id="importLabel">استيراد ردود يدوياً (كل سطر: الاسم | حاضر أو أعتذر | العدد | التهنئة)</label>
+    <textarea id="importText" placeholder="أحمد محمد | حاضر | 3 | ألف مبروك"></textarea>
+    <button class="btn alt" id="importBtn" type="button">استيراد الردود</button>
+    <button class="btn alt" id="clearReplies" type="button">مسح الردود المحلية</button>
+  </section>
+  <section class="card hidden" id="emptyCard">
+    <div class="cardHead"><span class="spark">✦</span><h2>الرابط ناقص</h2></div>
+    <p class="note">الصفحة دي بتفتح بعد الدفع من صفحة الإنشاء، أو من الرابط الوصلك في بريدك. لو فتحتها من نفس الجهاز العملت منو الدعوة، ارجع لصفحة الإنشاء وكمّل من هناك.</p>
+    <a class="btn" href="create.html">الرجوع لصفحة الإنشاء</a>
+  </section>
+</main>
+<script src="film.js"></script>
+<script>
+'use strict';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function b64urlDecode(str){
+  var b64=String(str).replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4)b64+='=';
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function b64urlEncode(bytes){
+  var bin='';for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function loadPayload(){
+  var m=String(location.hash||'').match(/[#&]s=([A-Za-z0-9_-]+)/);
+  if(m){try{return JSON.parse(new TextDecoder().decode(b64urlDecode(m[1])));}catch(e){}}
+  try{var v=JSON.parse(localStorage.getItem('dfSuccessV1')||'null');
+    if(v&&v.i)return v;}catch(e){}
+  return null;
+}
+var P=loadPayload();
+if(P){
+  P.kind=inviteKind({kind:P.kind,template:P.template,occasion:P.occ});
+  if(!P.title)P.title=P.kind==='wedding'||P.kind==='engagement'
+    ?((P.g||'العريس')+' و'+(P.b||'العروس')):(P.g||'');
+  if(!P.details)P.details=P.title||'';
+}
+/* فك بيانات الدعوة من رابطها الطويل (لملف الدعوة المستقل) */
+var DEF_VERSE='وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';
+var DEF_WELCOME=['بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.',
+ 'يسعدنا ويشرّفنا حضوركم ومشاركتكم أجمل لحظات عمرنا، فوجودكم بيننا هو أجمل هدية في هذا اليوم المميز.',
+ 'بكل الفرح والمحبة، ندعوكم لمشاركتنا حفل خطوبتنا وبداية أجمل فصول العمر، فوجودكم بيننا يزيد فرحتنا بهجة.',
+ 'بعد سنوات من الجد والاجتهاد، يسعدنا دعوتكم لمشاركتنا فرحة التخرج والاحتفال بهذا الإنجاز الذي تحقق بفضل الله ثم بدعمكم.',
+ 'يسرّنا دعوتكم لحضور هذه الفعالية والمشاركة في لقاء يجمع الخبرة والطموح، ونأمل أن يكون حضوركم إضافة قيّمة.'];
+var THEME_IMG_DEF={jirtig:'assets/jirtig.jpg',henna:'assets/henna.jpg',casual:'assets/casual.jpg',
+ garden:'assets/garden.jpg',egyptian:'assets/egyptian.jpg',sudanese:'assets/sudanese.jpg',saudi:'assets/saudi-hall.jpg',sudan:'assets/sudan.jpg','saudi-c':'assets/saudi-classic.jpg',crystal:'assets/crystal.jpg',aqd:'assets/aqd.jpg','aqd-sd':'assets/aqd-sudanese.jpg',engagement:'assets/engagement.jpg','engagement-burgundy':'assets/engagement-burgundy.jpg','eternal-ar':'assets/eternal-ar.jpg','eternal-en':'assets/eternal-en.jpg',men:'assets/men.jpg',women:'assets/women.jpg',moroccan:'assets/moroccan.jpg',bakhoor:'assets/bakhoor.jpg','rose-garden':'assets/rose-garden.jpg',
+ ivory:'assets/rings.jpg',burgundy:'assets/bouquet.jpg',olive:'assets/hall.jpg',grad:'assets/grad-m.jpg'};
+
+var DEF_VERSES=[DEF_VERSE,
+ 'بسم الله الرحمن الرحيم، وبه نستعين على بداية مباركة تجمع قلبين على المودة والرحمة.',
+ 'وَقُل رَّبِّ زِدْنِي عِلْمًا',
+ 'أهلاً وسهلاً بكم في لقاء يجمع الخبرة والطموح، ويفتح أبواباً جديدة للمعرفة والتواصل.'];
+function inviteKind(d){
+  d=d||{};
+  if(['wedding','engagement','grad','events'].indexOf(d.kind)>-1)return d.kind;
+  var id=String(d.template||''),occ=String(d.occasion||'');
+  if(id==='grad-m'||id==='grad-f'||id==='grad-success'||id==='grad-gold'||occ.indexOf('تخرج')>-1)return 'grad';
+  if(id==='events'||id==='special-evening'||id==='grand-opening'||/مؤتمر|فعالية|أمسية|افتتاح/.test(occ))return 'events';
+  if(id==='engagement'||id==='engagement-burgundy'||id==='engagement-party'||id==='olive-night'||occ.indexOf('خطوبة')>-1)return 'engagement';
+  return 'wedding';
+}
+function inviteDisplayTitle(d){
+  d=d||{};var k=inviteKind(d);
+  if(k==='grad')return d.graduateName||d.groom||'الخريج';
+  if(k==='events')return d.eventTitle||d.groom||'عنوان الفعالية';
+  return ((d.groom||'العريس')+' و'+(d.bride||'العروس'));
+}
+function inviteSubtitle(d){
+  d=d||{};var k=inviteKind(d);
+  if(k==='grad')return [d.degree,d.college,d.university].filter(Boolean).join(' — ');
+  if(k==='events')return d.organizer||d.bride||'';
+  return '';
+}
+function inviteDetailsSummary(d){
+  d=d||{};var k=inviteKind(d),lines=[];
+  if(k==='grad'){
+    if(d.graduateName||d.groom)lines.push('الخريج: '+(d.graduateName||d.groom));
+    if(d.university)lines.push('الجامعة: '+d.university);
+    if(d.college)lines.push('الكلية: '+d.college);
+    if(d.degree)lines.push('الدرجة: '+d.degree);
+    if(d.gradYear)lines.push('سنة التخرج: '+d.gradYear);
+  }else if(k==='events'){
+    if(d.eventTitle||d.groom)lines.push('عنوان الفعالية: '+(d.eventTitle||d.groom));
+    if(d.organizer)lines.push('الجهة المنظمة: '+d.organizer);
+    if(d.speakers)lines.push('المتحدثون: '+d.speakers);
+  }else{
+    lines.push((k==='engagement'?'الخطيبان: ':'العروسان: ')+inviteDisplayTitle(d));
+  }
+  if(d.hall)lines.push('المكان: '+d.hall+(d.city?' — '+d.city:''));
+  return lines.join('\n');
+}
+function expandInvite(c){
+  if(!c||typeof c!=='object'||!('g' in c))return c;
+  var kind=inviteKind({kind:c.k,template:c.tp||c.t,occasion:c.o});
+  return{kind:kind,groom:c.g||(kind==='grad'?'الخريج':kind==='events'?'عنوان الفعالية':'العريس'),
+    bride:c.b||(kind==='grad'?'':kind==='events'?(c.og||''):'العروس'),
+    graduateName:c.gn||(kind==='grad'?c.g||'':''),university:c.un||'',college:c.co||'',
+    degree:c.dg||'',gradYear:c.gy||'',eventTitle:c.et||(kind==='events'?c.g||'':''),
+    organizer:c.og||(kind==='events'?c.b||'':''),speakers:c.sp||'',theme:c.t||'ivory',template:c.tp||c.t||'ivory',
+    occasion:c.o||'دعوة زفاف',sealGroom:c.sg||'',sealBride:c.sb||'',
+    verse:(typeof c.v==='number'?DEF_VERSES[c.v-1]:c.v)||DEF_VERSE,
+    welcome:(typeof c.w==='number'?DEF_WELCOME[c.w-1]:c.w)||DEF_WELCOME[0],
+    date:c.d||'',time:c.T||'',hall:c.h||'',city:c.c||'',map:c.m||'',
+    program:(c.p||[]).map(function(e){return{t:e[0]||'',x:e[1]||''};}),
+    family:c.f||'',story:c.s||'',notes:c.n||'',
+    rsvpEnabled:c.re!==0,rsvpPhone:c.rp||c.cw||'',contactWhats:c.cw||c.rp||'',
+    rsvpMax:c.rm||10,rsvpDeadline:c.rd||'',coverType:c.ct||'envelope',
+    coverTypeExplicit:!!c.x,coverPhoto:c.cp||'',
+    photos:(c.ph||[]).map(function(p){return{src:p[0],caption:p[1]||''};}),
+    videos:(c.vd||[]).map(function(s){return{src:s};}),
+    musicChoice:c.mc||'default',music:c.mu||'',nameColor:c.nc||'',
+    themeImg:c.ti||THEME_IMG_DEF[c.t||'ivory']||''};
+}
+async function unpackInvite(payload){
+  if(!payload)return null;
+  var kind=payload.charAt(0);
+  if(kind==='z'||kind==='j'){
+    var bytes=b64urlDecode(payload.slice(1));
+    if(kind==='z'){
+      var stream=new Blob([bytes]).stream()
+        .pipeThrough(new DecompressionStream('deflate-raw'));
+      bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return expandInvite(JSON.parse(new TextDecoder().decode(bytes)));
+  }
+  return JSON.parse(decodeURIComponent(escape(atob(
+    payload.replace(/-/g,'+').replace(/_/g,'/')+
+    '==='.slice((payload.length+3)%4)))));
+}
+async function inviteData(){
+  var m=String(P.l||'').match(/#d=([^&]+)/);
+  if(m){try{return await unpackInvite(decodeURIComponent(m[1]));}catch(e){}}
+  return{kind:P.kind,groom:P.g||'العريس',bride:P.b||'',graduateName:P.kind==='grad'?P.g||'':'',
+    eventTitle:P.kind==='events'?P.g||'':'',organizer:P.kind==='events'?P.b||'':'',
+    date:P.date||'',time:P.time||'',
+    occasion:P.occ||'دعوة زفاف',hall:P.hall||'',city:P.city||'',theme:P.theme||'ivory',
+    template:P.template||P.theme||'ivory',themeImg:P.themeImg||'',nameColor:P.nameColor||'',
+    coverType:'gate',rsvpPhone:P.ph||'',contactWhats:P.ph||'',photos:[],videos:[]};
+}
+/* لوحة الردود — نفس مفتاح التخزين المحلي كما في صفحة الإنشاء سابقاً */
+function repliesKey(){return P.kind==='wedding'?'weddingRepliesV1:'+String(P.g||'')+'|'+String(P.b||'')+'|'+String(P.date||''):'weddingRepliesV1:'+P.kind+'|'+String(P.title||P.g||'')+'|'+String(P.date||'');}
+function summarizeReplies(list){
+  var r={confirmed:0,declined:0,people:0,congrats:0,total:0};
+  (list||[]).forEach(function(x){r.total++;
+    if(x.attend&&String(x.attend).indexOf('أعتذر')<0){r.confirmed++;r.people+=Math.max(1,parseInt(x.count,10)||1);}
+    else r.declined++;
+    if(x.congrats&&String(x.congrats).trim())r.congrats++;});
+  return r;
+}
+function parseImportedReplies(text){
+  var out=[];var t=String(text||'').trim();if(!t)return out;
+  try{var j=JSON.parse(t);if(Array.isArray(j))return j.filter(function(x){return x&&x.name;});}catch(e){}
+  t.split(/\n+/).forEach(function(line){
+    var parts=line.split('|').map(function(x){return x.trim();});
+    if(!parts[0])return;
+    var attend=(parts[1]&&parts[1].indexOf('أعتذر')>=0)?'أعتذر عن الحضور':'حاضر بإذن الله';
+    out.push({name:parts[0],attend:attend,count:Math.max(1,parseInt(parts[2],10)||1),
+      congrats:parts[3]||'',at:new Date().toISOString()});
+  });
+  return out;
+}
+function loadReplies(){
+  try{var v=JSON.parse(localStorage.getItem(repliesKey())||'[]');
+    return Array.isArray(v)?v:[];}catch(e){return [];}
+}
+function saveReplies(list){localStorage.setItem(repliesKey(),JSON.stringify(list));}
+function renderReplies(){
+  var list=loadReplies(),sum=summarizeReplies(list);
+  $('stConfirmed').textContent=sum.confirmed;$('stPeople').textContent=sum.people;
+  $('stDeclined').textContent=sum.declined;$('stCongrats').textContent=sum.congrats;
+  $('repliesList').innerHTML=list.length?list.map(function(x){
+    return '<div class="replyRow"><b>'+esc(x.name)+'</b> — '+esc(x.attend||'')+' — '+esc(x.count||1)+' شخص'+
+      (x.congrats?'<br>'+esc(x.congrats):'')+'</div>';}).join('')
+    :'<p class="note">لسه ما في ردود مسجلة هنا. الردود تصلك واتساب، واستوردها يدوياً لو عايز تتابعها هنا.</p>';
+}
+function readFile(file){return new Promise(function(res,rej){
+  var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(file);});}
+async function fetchAsDataURL(url){
+  try{var r=await fetch(url);if(!r.ok)return '';
+    var b=await r.blob();return await readFile(b);}catch(e){return '';}
+}
+function drawCard(ctx,W,H,d,progress){
+  ctx.fillStyle='#fff5f8';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#d6336c';ctx.lineWidth=10;ctx.strokeRect(36,36,W-72,H-72);
+  ctx.lineWidth=3;ctx.strokeRect(58,58,W-116,H-116);
+  ctx.textAlign='center';
+  ctx.globalAlpha=Math.min(1,progress*2);
+  ctx.fillStyle='#d6336c';ctx.font='700 56px Amiri, serif';
+  ctx.fillText(d.occasion||'دعوة زفاف',W/2,H*0.18);
+  ctx.globalAlpha=Math.min(1,Math.max(0,(progress-0.15)*2));
+  var cardKind=inviteKind(d),cardTitle=inviteDisplayTitle(d),cardSub=inviteSubtitle(d);
+  ctx.fillStyle=d.nameColor||'#5c1a2e';ctx.font='700 '+(cardTitle.length>24?64:94)+'px Amiri, serif';
+  ctx.fillText(cardTitle,W/2,H*0.38,W-140);
+  if(cardKind==='wedding'||cardKind==='engagement'){
+    ctx.fillStyle='#d6336c';ctx.font='700 64px Amiri, serif';
+    ctx.fillText('&',W/2,H*0.47);
+  }
+  ctx.fillStyle=d.nameColor||'#5c1a2e';ctx.font='700 '+(cardSub.length>34?42:64)+'px Amiri, serif';
+  ctx.fillText(cardKind==='grad'||cardKind==='events'?cardSub:d.bride,W/2,H*0.56,W-140);
+  ctx.globalAlpha=Math.min(1,Math.max(0,(progress-0.4)*2));
+  ctx.fillStyle='#9a7280';ctx.font='600 44px Tajawal, sans-serif';
+  var when=d.date?new Date(d.date+(d.time?'T'+d.time:'T00:00'))
+    .toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+  ctx.fillText(when,W/2,H*0.68);
+  ctx.font='500 40px Tajawal, sans-serif';
+  ctx.fillText(((d.hall||'')+(d.city?' — '+d.city:'')).trim(),W/2,H*0.75);
+  ctx.globalAlpha=1;
+  ctx.beginPath();ctx.arc(W/2,H*0.87,64,0,Math.PI*2);
+  ctx.strokeStyle='#d6336c';ctx.lineWidth=7;ctx.setLineDash([22,16]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#d6336c';ctx.font='700 52px Georgia, serif';
+  ctx.fillText('✦',W/2,H*0.87+18);
+}
+function init(){
+  if(!P||!P.i){$('emptyCard').classList.remove('hidden');return;}
+  $('readyCard').classList.remove('hidden');
+  $('readyDetails').innerHTML=esc(P.details||P.title||'').replace(/\n/g,'<br>');
+  if(P.kind==='events'){
+    $('stCongratsLabel').textContent='رسالة';
+    $('importLabel').textContent='استيراد ردود يدوياً (كل سطر: الاسم | حاضر أو أعتذر | العدد | الرسالة)';
+  }
+  if(P.trial)$('trialBanner').classList.remove('hidden');
+  var tooLong=String(P.i).length>60000;
+  $('resultLink').textContent=tooLong
+    ?'الرابط طويل بسبب الوسائط — استخدم ملف الدعوة المستقل بدلاً عنه.':P.i;
+  $('resultLink').title=tooLong?'':P.i;
+  $('linkNote').textContent=tooLong?'':'رابط الدعوة جاهز — انسخه وارسله لضيوفك واتساب.';
+  var mailSent=new URLSearchParams(location.search).get('mail')==='sent'||P.mail==='sent';
+  var mailBtn=$('mailBtn'),mailNote=$('mailNote');
+  if(mailSent){
+    P.mail='sent';
+    try{localStorage.setItem('dfSuccessV1',JSON.stringify(P));}catch(e){}
+    mailBtn.disabled=true;
+    mailBtn.textContent='تم الإرسال إلى بريدك الإلكتروني';
+    mailNote.innerHTML='أرسلنا رابط الدعوة ورابط صفحتك الخاصة ولوحة متابعة الردود تلقائياً إلى <b dir="ltr">'+esc(P.e||'')+'</b>. لو ما ظهرت الرسالة، شوف مجلد الرسائل غير المرغوبة.';
+  }else if(P.e){
+    mailBtn.disabled=false;
+    mailBtn.textContent='إعادة إرسالها إلى بريدي تلقائياً';
+    mailNote.innerHTML='المفروض توصلك الصفحة دي تلقائياً على <b dir="ltr">'+esc(P.e)+'</b> بعد الدفع. لو ما وصلتك، اضغط الزر وحنعيد إرسالها من غير فتح تطبيق البريد عندك.';
+    mailBtn.addEventListener('click',async function(){
+      mailBtn.disabled=true;
+      mailBtn.textContent='جارٍ الإرسال إلى بريدك الإلكتروني…';
+      var nextPayload=Object.assign({},P,{mail:'pending'});
+      var encoded=b64urlEncode(new TextEncoder().encode(JSON.stringify(nextPayload)));
+      var base=location.origin+location.pathname;
+      var privateLink=base+'?mail=sent#s='+encoded;
+      var subject='دعوتك جاهزة — دعوات فرح ('+(P.title||P.g||'')+')';
+      var body='سلام،\n\nدعوتك جاهزة.\n\n'+(P.details||P.title||'')+'\n\nرابط الدعوة للضيوف:\n'+P.i+
+        '\n\nصفحتك الخاصة «دعوتك جاهزة» — فيها رابط الدعوة ولوحة متابعة الردود وتأكيد الحضور (احتفظ بيها لنفسك، ما ترسلها للضيوف):\n'+privateLink+
+        '\n\nالردود الحقيقية حتصلك واتساب من الضيوف.\n\n— دعوات فرح';
+      /* Primary: site Worker (Brevo/Resend). Fallback only if the Worker
+         has no email key yet: FormSubmit autoresponse form post. */
+      try{
+        var apiUrl=new URL('api/send-invitation',location.href).href;
+        var res=await fetch(apiUrl,{method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({email:P.e,subject:subject,body:body,
+            invitationLink:P.i,privateLink:privateLink,
+            groom:P.g||'',bride:P.b||'',kind:P.kind,title:P.title||'',details:P.details||'',whatsapp:P.ph||''})});
+        var data={};try{data=await res.json();}catch(e){}
+        if(res.ok&&data.ok){location.href=privateLink;return;}
+        if(!(res.status===501||data.error==='email_not_configured')){
+          throw new Error(data.error||('http_'+res.status));
+        }
+      }catch(e){
+        if(e&&e.message&&e.message!=='email_not_configured'&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message)){
+          mailBtn.disabled=false;
+          mailBtn.textContent='إعادة إرسالها إلى بريدي تلقائياً';
+          mailNote.textContent='الإرسال ما اكتمل هسه، جرّب تاني بعد شوية.';
+          return;
+        }
+      }
+      var fields={name:'دعوات فرح — '+(P.title||P.g||''),details:P.details||'',email:P.e,
+        whatsapp:P.ph||'',invitation_link:P.i,private_page_link:privateLink,
+        message:body,_subject:subject,_autoresponse:body,_next:privateLink,
+        _template:'table',_honey:''};
+      var form=document.createElement('form');
+      form.method='POST';
+      form.action='https://formsubmit.co/omerrzhran@gmail.com';
+      form.style.display='none';
+      Object.keys(fields).forEach(function(name){
+        var input=document.createElement('input');
+        input.type='hidden';input.name=name;input.value=fields[name];
+        form.appendChild(input);
+      });
+      document.body.appendChild(form);
+      form.submit();
+    });
+  }else{
+    mailBtn.disabled=true;
+    mailBtn.textContent='البريد الإلكتروني غير متوفر في هذا الرابط';
+    mailNote.textContent='احتفظ برابط الصفحة دي لنفسك، أو انسخه من الزر التحت.';
+  }
+  renderReplies();
+}
+$('resCopy').addEventListener('click',function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(P.i).then(function(){
+    $('resStatus').innerHTML='<span class="ok">اتنسخ رابط الدعوة ✓</span>';});
+});
+$('copySelf').addEventListener('click',function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){
+    $('resStatus').innerHTML='<span class="ok">اتنسخ رابط صفحتك الخاصة ✓ احتفظ بيهو لنفسك.</span>';});
+});
+$('resOpen').addEventListener('click',function(){window.open(P.l||P.i,'_blank');});
+$('resFile').addEventListener('click',async function(){
+  $('resStatus').textContent='جارٍ تجهيز ملف الدعوة...';
+  try{
+    var tpl=await (await fetch('invite.html')).text();
+    var d=await inviteData();
+    var GATES=['ivory','saudi','saudi-c','crystal','aqd','engagement','women','eternal-ar','eternal-en','casual','grad-f','burgundy','engagement-burgundy','jirtig','henna','bakhoor','aqd-sd','sudan','sudanese','olive','moroccan','garden','rose-garden','men','egyptian','grad-m','events'];
+    var gateId=GATES.indexOf(d.template)>-1?d.template:(GATES.indexOf(d.theme)>-1?d.theme:'ivory');
+    d.assets={rings:await fetchAsDataURL('assets/rings.jpg'),
+      hall:await fetchAsDataURL('assets/hall.jpg'),
+      bouquet:await fetchAsDataURL('assets/bouquet.jpg'),
+      couple:await fetchAsDataURL('assets/couple.jpg'),
+      themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
+      saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
+      gate:await fetchAsDataURL('assets/gates/gate-'+gateId+'.jpg'),
+      gateVideo:['engagement','men','women','jirtig','garden','moroccan','bakhoor','henna','egyptian','sudanese','sudan'].indexOf(d.template)>-1?await fetchAsDataURL('assets/gate-videos/'+d.template+'.mp4'):'',
+      gateVideoPoster:['engagement','men','women','jirtig','garden','moroccan','bakhoor','henna','egyptian','sudanese','sudan'].indexOf(d.template)>-1?await fetchAsDataURL('assets/gate-videos/'+d.template+'.jpg'):'',
+      saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
+      heroVideo:await fetchAsDataURL('assets/videos/'+String(d.themeImg||'assets/couple.jpg').split('/').pop().replace(/\.(jpe?g|png|webp)$/i,'')+'.mp4')};
+    if(!d.music){var MUSIC_FILES={sudanese:'assets/music/sudanese.mp3',daluka:'assets/music/daluka.mp3',saudi:'assets/music/saudi.mp3',zaffa:'assets/music/zaffa.mp3',romantic:'assets/music/romantic.mp3',graduation:'assets/music/graduation.mp3',events:'assets/music/events.mp3',mawkaf:'assets/music/zaffa.mp3','zaffa-sd':'assets/music/sudanese.mp3','zaffa-eg':'assets/music/zaffa.mp3',canon:'assets/music/zaffa.mp3',piano:'assets/music/romantic.mp3',strings:'assets/music/romantic.mp3',oud:'assets/music/saudi.mp3'};
+      var mid=d.musicChoice||'default';
+      if(mid==='default'){var _t=d.template||d.theme||'';mid=inviteKind(d)==='grad'?'graduation':inviteKind(d)==='events'?'events':_t==='henna'?'daluka':['jirtig','bakhoor','aqd-sd','sudan','sudanese'].indexOf(_t)>-1?'sudanese':['saudi','saudi-c'].indexOf(_t)>-1?'saudi':'zaffa';}
+      if(MUSIC_FILES[mid])d.music=await fetchAsDataURL(MUSIC_FILES[mid]);}
+    var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
+      'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
+    var blob=new Blob([html],{type:'text/html'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='دعوة-'+inviteDisplayTitle(d).replace(/[\\/:*?"<>|]/g,'-')+'.html';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    $('resStatus').innerHTML='<span class="ok">اتنزّل ملف الدعوة ✓ ارسله للضيوف واتساب أو ارفعه لرابط دائم.</span>';
+  }catch(e){$('resStatus').innerHTML='<span class="warn">ما قدرنا نجهّز الملف، جرّب تاني.</span>';}
+});
+$('resCard').addEventListener('click',async function(){
+  var cv=$('cardCanvas');cv.classList.remove('hidden');
+  var d=await inviteData();
+  drawCard(cv.getContext('2d'),cv.width,cv.height,d,1);
+  var a=document.createElement('a');a.href=cv.toDataURL('image/png');
+  a.download='بطاقة-دعوة-'+inviteDisplayTitle(d).replace(/[\\/:*?"<>|]/g,'-')+'.png';a.click();
+  $('resStatus').innerHTML='<span class="ok">اتنزّلت بطاقة الدعوة صورة ✓</span>';
+});
+$('resVideo').addEventListener('click',async function(){
+  var btn=$('resVideo');btn.disabled=true;
+  try{
+    var d=await inviteData();
+    await window.DFFilm.generate(d,{canvas:$('filmCanvas'),video:$('filmVideo'),
+      status:$('filmStatus'),download:$('filmDownload')});
+    btn.textContent='اصنع الفيديو من جديد';
+  }catch(e){
+    $('filmStatus').innerHTML='<span class="warn">ما قدرنا نصنع الفيديو هسه، جرّب تاني.</span>';
+  }
+  btn.disabled=false;
+});
+$('importBtn').addEventListener('click',function(){
+  var added=parseImportedReplies($('importText').value);
+  if(!added.length){$('resStatus').innerHTML='<span class="warn">اكتب الردود بالصيغة الموضحة أولاً.</span>';return;}
+  saveReplies(loadReplies().concat(added));$('importText').value='';renderReplies();
+  $('resStatus').innerHTML='<span class="ok">اتستورد '+added.length+' رد ✓</span>';
+});
+$('clearReplies').addEventListener('click',function(){
+  if(confirm('تمسح الردود المحلية المسجلة على الجهاز دا؟')){saveReplies([]);renderReplies();}
+});
+init();
+</script>
+</body>
+</html>

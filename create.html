@@ -7,13 +7,13 @@
 <meta name="description" content="أنشئ دعوة زواج إلكترونية فاخرة مع دعوات فرح: اختر القالب، عبّئ بيانات العرسان والموعد والمكان والبرنامج والموسيقى، وشاهد معاينة حية قبل الإرسال.">
 <meta name="keywords" content="دعوات فرح, دعوة فرح, دعوة زواج إلكترونية, دعوة زفاف إلكترونية, دعوة جرتق, دعوة حنة, دعوة عقد قران, دعوة خطوبة, دعوة تخرج, دعوات إلكترونية سودانية">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://omerrzhran-droid.github.io/wedding-invite/create.html">
-<link rel="icon" type="image/png" href="assets/logo.png"><link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="canonical" href="https://dawat-farah.pages.dev/create">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
 <meta property="og:type" content="website"><meta property="og:site_name" content="دعوات فرح"><meta property="og:locale" content="ar_SD">
 <meta property="og:title" content="أنشئ دعوتك | دعوات فرح — دعوة زواج إلكترونية"><meta property="og:description" content="أنشئ دعوة زواج إلكترونية فاخرة مع دعوات فرح: اختر القالب، عبّئ بيانات العرسان والموعد والمكان والبرنامج والموسيقى، وشاهد معاينة حية قبل الإرسال.">
-<meta property="og:url" content="https://omerrzhran-droid.github.io/wedding-invite/create.html"><meta property="og:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
+<meta property="og:url" content="https://dawat-farah.pages.dev/create"><meta property="og:image" content="https://dawat-farah.pages.dev/assets/hero.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="أنشئ دعوتك | دعوات فرح — دعوة زواج إلكترونية">
-<meta name="twitter:description" content="أنشئ دعوة زواج إلكترونية فاخرة مع دعوات فرح: اختر القالب، عبّئ بيانات العرسان والموعد والمكان والبرنامج والموسيقى، وشاهد معاينة حية قبل الإرسال."><meta name="twitter:image" content="https://omerrzhran-droid.github.io/wedding-invite/assets/hero.jpg">
+<meta name="twitter:description" content="أنشئ دعوة زواج إلكترونية فاخرة مع دعوات فرح: اختر القالب، عبّئ بيانات العرسان والموعد والمكان والبرنامج والموسيقى، وشاهد معاينة حية قبل الإرسال."><meta name="twitter:image" content="https://dawat-farah.pages.dev/assets/hero.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
@@ -80,6 +80,7 @@ input:focus,textarea:focus{outline:2px solid #f8bbd0;border-color:var(--pink2)}
  width:52px;height:44px;font-size:1.1rem;cursor:pointer}
 .addBtn{background:#fff;border:2px dashed #f0a8c0;color:var(--pink);border-radius:999px;padding:12px 26px;
  font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;margin-top:16px}
+.musCat{margin:20px 4px 2px;font-size:1.05rem;color:var(--pink,#c2185b)}
 .musCard{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;cursor:pointer;background:#fff}
 .musCard.sel{border-color:var(--pink);box-shadow:0 10px 24px rgba(214,51,108,.2)}
 .musCard .radio{width:30px;height:30px;border-radius:50%;border:2.5px solid #d8b7c4;flex:0 0 auto;position:relative}
@@ -164,7 +165,7 @@ header.top,#topBar{box-shadow:0 10px 30px -12px rgba(92,26,46,.35),inset 0 -1px 
 .tpl.sel,.musCard.sel,.coverCard.sel,.coverChip.sel,.tab.on,.pill.on{
  box-shadow:var(--d3-edge),0 0 0 2px var(--d3-pink),0 16px 32px -10px rgba(233,30,99,.5);transform:translateY(-4px)}
 /* أزرار بارزة بحافة سفلية */
-.btn,.bigBtn,.previewBtn,.addBtn,.sellerBtn,.tab,.pill,.coverChip,button:not(.delBtn):not(.closeBtn):not(.playBtn):not(.x){
+.btn,.bigBtn,.previewBtn,.addBtn,.tab,.pill,.coverChip,button:not(.delBtn):not(.closeBtn):not(.playBtn):not(.x){
  box-shadow:0 5px 0 rgba(92,26,46,.28),0 14px 26px -10px rgba(92,26,46,.45),inset 0 1px 0 rgba(255,255,255,.55);
  transform:translateY(0);transition:transform .18s,box-shadow .18s,filter .18s}
 @media(hover:hover){.btn:hover,.bigBtn:hover,.previewBtn:hover,.addBtn:hover,.tab:hover,.pill:hover,.coverChip:hover{
@@ -213,6 +214,27 @@ img,video,iframe,canvas,svg{max-width:100%}
 .pills{touch-action:pan-x pan-y}
 .modalBox,.frameBox{max-width:100%}
 header.top,#bottomBar{max-width:100%}
+
+/* ===== بطاقات قوالب مربعة متناسقة (2026-12-29) ===== */
+.tplGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;grid-auto-rows:1fr}
+.tpl{display:flex;flex-direction:column;height:100%;min-width:0;border-radius:22px;text-align:center;background:#fff}
+.tpl img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;flex:none}
+.tpl .info{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:13px 14px 16px;min-width:0}
+.tpl .nm{font-size:1.04rem;line-height:1.45;min-height:3.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.tpl .ds{font-size:.88rem;line-height:1.6;min-height:2.82em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.tpl .check{width:34px;height:34px;top:10px;inset-inline-start:10px;font-size:1.1rem}
+@media(max-width:640px){
+ .tplGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tpl{border-radius:20px}
+ .tpl .info{padding:11px 11px 14px}
+ .tpl .nm{font-size:1rem}
+ .tpl .ds{font-size:.84rem}
+}
+@media(max-width:340px){.tplGrid{gap:9px}.tpl .info{padding:10px 8px 12px}.tpl .nm{font-size:.94rem}.tpl .ds{font-size:.8rem}}
+
+/* ألوان القوالب الحقيقية مشبعة وحيوية، بلا فلاتر تلوين */
+.tpl img,.tpl>img{filter:saturate(1.3) contrast(1.06) brightness(1.03)}
+.tpl .shade{display:none!important}
 </style>
 </head>
 <body>
@@ -225,10 +247,10 @@ header.top,#bottomBar{max-width:100%}
   <button class="helpBanner" id="helpBtn" type="button"><svg class="svgic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg> أول مرة؟ شاهد كيف تصنع دعوتك <small>(دقيقة)</small></button>
   <div class="helpBox hidden" id="helpBox">
     <p><b>١.</b> اختر قالب مناسبتك من البطاقات تحت.<br>
-    <b>٢.</b> املأ الأسماء والموعد والمكان وبرنامج الحفل والموسيقى.<br>
+    <b>٢.</b> املأ بيانات المناسبة المناسبة لقالبك والموعد والمكان والبرنامج والموسيقى.<br>
     <b>٣.</b> اضغط «معاينة» فوق عشان تشوف دعوتك زي ما حيشوفها ضيوفك، وتتحدث مع كل تعديل.<br>
-    <b>٤.</b> اضغط «إنشاء الدعوة» تحت وحيظهر ليك رابط الدعوة وبطاقة وفيديو ولوحة متابعة الردود.<br>
-    <b>٥.</b> الدفع يدوي ببنكك أو فوري: اضغط زر الدفع الأخضر، حوّل، وارسل الإيصال واتساب للبائع.</p>
+    <b>٤.</b> اكتب رقم واتسابك وبريدك الإلكتروني في قسم «التواصل» — رابط الدعوة ولوحة متابعة الردود ما بيظهروا قبل الدفع.<br>
+    <b>٥.</b> اضغط «إنشاء الدعوة الآن» أو زر الدفع الأخضر وادفع ببنكك أو فوري. بعد الدفع تُرسل ليك تلقائياً صفحة مستقلة «دعوتك جاهزة» على بريدك، وفيها رابط الدعوة ولوحة متابعة الردود.</p>
   </div>
   <p id="usesBanner" class="hidden"></p>
 
@@ -238,33 +260,55 @@ header.top,#bottomBar{max-width:100%}
     <div class="tplGrid" id="tplGrid"></div>
     <label>غلاف الدعوة</label>
     <div class="coverRow" id="coverRow">
-      <button type="button" class="coverChip sel" data-cover="envelope"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg> ظرف بختم</button>
-      <button type="button" class="coverChip" data-cover="giftbox"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v6.5h12V14M12 10v10.5"/><path d="M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg> صندوق هدية</button>
-      <button type="button" class="coverChip" data-cover="doors"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><circle cx="14" cy="12" r=".7" fill="currentColor"/></svg> بابان</button>
+      <button type="button" class="coverChip sel" data-cover="gate"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M2.5 21h19"/><path d="M12 3.5V21"/><circle cx="9.6" cy="13" r=".7" fill="currentColor"/><circle cx="14.4" cy="13" r=".7" fill="currentColor"/></svg> بوابة الدعوة</button>
+      
+      
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="occasionCard">
     <div class="cardHead"><span class="spark">✦</span><h2>عنوان الدعوة</h2></div>
-    <label class="radioRow"><input type="radio" name="occTitle" value="دعوة زفاف" checked> دعوة زفاف</label>
-    <label class="radioRow"><input type="radio" name="occTitle" value="دعوة فرح"> دعوة فرح</label>
+    <div id="weddingOccasion">
+      <label class="radioRow"><input type="radio" name="occTitle" value="دعوة زفاف" checked> دعوة زفاف</label>
+      <label class="radioRow"><input type="radio" name="occTitle" value="دعوة فرح"> دعوة فرح</label>
+    </div>
+    <div id="eventOccasion" class="hidden">
+      <label>نوع الفعالية</label>
+      <select id="eventType">
+        <option value="دعوة مؤتمر">دعوة مؤتمر</option>
+        <option value="دعوة فعالية">دعوة فعالية</option>
+        <option value="دعوة افتتاح">دعوة افتتاح</option>
+        <option value="دعوة أمسية">دعوة أمسية</option>
+      </select>
+    </div>
     <p class="note">يظهر في عنوان الدعوة وكرت الدعوة والفيديو.</p>
   </section>
 
   <section class="card">
-    <div class="cardHead"><span class="num">١</span><h2>العرسان</h2></div>
-    <label>اسم العريس</label><input type="text" id="groom" placeholder="اكتب اسم العريس — مثال: محمد">
+    <div class="cardHead"><span class="num">١</span><h2 id="peopleTitle">العرسان</h2></div>
+    <div id="coupleFields">
+    <label id="groomLabel">اسم العريس</label><input type="text" id="groom" placeholder="اكتب اسم العريس — مثال: محمد">
     <label>اسم عائلة العريس <span class="opt">(اختياري)</span></label><input type="text" id="groomFamily" placeholder="مثال: آل خليل">
-    <label>اسم العروس</label><input type="text" id="bride" placeholder="اكتب اسم العروس — مثال: سارة">
+    <label id="brideLabel">اسم العروس</label><input type="text" id="bride" placeholder="اكتب اسم العروس — مثال: سارة">
     <label>اسم عائلة العروس <span class="opt">(اختياري)</span></label><input type="text" id="brideFamily" placeholder="مثال: آل النور">
     <label class="checkRow"><input type="checkbox" id="motherToggle"> إضافة اسم عائلة الأم <span class="opt">(اختياري)</span></label>
     <div id="motherBox" class="hidden"><label>اسم عائلة الأم</label><input type="text" id="motherFamily" placeholder="مثال: آل حسن"></div>
-    <label>أحرف الختم بالإنجليزية <span class="opt">(على ختم الغلاف)</span></label>
-    <div style="display:flex;gap:10px">
-      <input type="text" id="sealGroom" maxlength="2" dir="ltr" style="text-align:center" placeholder="M">
-      <input type="text" id="sealBride" maxlength="2" dir="ltr" style="text-align:center" placeholder="S">
     </div>
-    <label>لون خط الأسماء <span class="opt">(اختياري)</span></label>
+    <div id="gradFields" class="hidden">
+      <label id="graduateLabel">اسم الخريج</label><input type="text" id="graduateName" placeholder="اكتب اسم الخريج — مثال: أحمد محمد">
+      <label>الجامعة</label><input type="text" id="university" placeholder="مثال: جامعة الخرطوم">
+      <label>الكلية</label><input type="text" id="college" placeholder="مثال: كلية الطب">
+      <label>الدرجة العلمية</label><input type="text" id="degree" placeholder="مثال: بكالوريوس الطب والجراحة">
+      <label>سنة التخرج <span class="opt">(اختياري)</span></label><input type="text" id="gradYear" inputmode="numeric" placeholder="مثال: 2026">
+      <label>الأسرة / الداعون <span class="opt">(اختياري)</span></label><input type="text" id="gradHost" placeholder="مثال: أسرة آل محمد تتشرف بدعوتكم">
+    </div>
+    <div id="eventFields" class="hidden">
+      <label>عنوان المؤتمر / الفعالية</label><input type="text" id="eventTitle" placeholder="مثال: مؤتمر التحول الرقمي 2026">
+      <label>الجهة المنظمة</label><input type="text" id="organizer" placeholder="مثال: شركة / جامعة / جهة منظمة">
+      <label>المتحدثون <span class="opt">(اختياري — كل متحدث في سطر)</span></label>
+      <textarea id="speakers" placeholder="د. أحمد محمد — متحدث رئيسي&#10;أ. سارة علي — مديرة الجلسة"></textarea>
+    </div>
+    <label id="nameColorLabel">لون خط الأسماء <span class="opt">(اختياري)</span></label>
     <div class="swatches" id="nameColors">
       <div class="swatch sel" data-color=""><i style="background:#fde7ef;color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:1.3rem">✦</i>الأصلي</div>
       <div class="swatch" data-color="#7b1e2b"><i style="background:#7b1e2b"></i>عنابي</div>
@@ -275,7 +319,7 @@ header.top,#bottomBar{max-width:100%}
 
   <section class="card">
     <div class="cardHead"><span class="num">٢</span><h2>الموعد</h2></div>
-    <label>تاريخ الحفل</label><input type="date" id="date">
+    <label id="dateLabel">تاريخ الحفل</label><input type="date" id="date">
     <label>الساعة</label><input type="time" id="time" value="19:30">
     <label>آخر موعد لتأكيد الحضور <span class="opt">(اختياري)</span></label>
     <input type="text" id="rsvpDeadline" placeholder="مثال: نرجو التأكيد قبل 15 ديسمبر">
@@ -283,7 +327,7 @@ header.top,#bottomBar{max-width:100%}
 
   <section class="card">
     <div class="cardHead"><span class="num">٣</span><h2>المكان</h2></div>
-    <label>اسم القاعة</label><input type="text" id="hall" placeholder="مثال: قاعة الأفراح الكبرى">
+    <label id="hallLabel">اسم القاعة</label><input type="text" id="hall" placeholder="مثال: قاعة الأفراح الكبرى">
     <label>العنوان <span class="opt">(اختياري)</span></label><input type="text" id="city" placeholder="الدولة — المدينة">
     <label>رابط الموقع في خرائط جوجل <span class="opt">(اختياري — انسخه من تطبيق الخرائط)</span></label>
     <input type="text" id="map" dir="ltr" style="text-align:left" placeholder="https://maps.app.goo.gl/...">
@@ -291,29 +335,38 @@ header.top,#bottomBar{max-width:100%}
 
   <section class="card">
     <div class="cardHead"><span class="num">٤</span><h2>رسالة الترحيب</h2></div>
-    <label>آية / عبارة افتتاحية</label>
+    <label id="verseLabel">آية / عبارة افتتاحية</label>
     <textarea id="verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</textarea>
-    <label>رسالة الترحيب بالضيوف</label>
+    <label id="welcomeLabel">رسالة الترحيب بالضيوف</label>
     <textarea id="welcome">يسعدنا ويشرّفنا حضوركم ومشاركتكم أجمل لحظات عمرنا، فوجودكم بيننا هو أجمل هدية في هذا اليوم المميز.</textarea>
-    <label>قصة الحب / ملاحظات للضيوف <span class="opt">(اختياري)</span></label>
+    <label id="storyLabel">قصة الحب / ملاحظات للضيوف <span class="opt">(اختياري)</span></label>
     <textarea id="story" placeholder="قصتكما باختصار، أو ملاحظات مثل اللباس واصطحاب الأطفال"></textarea>
   </section>
 
   <section class="card">
-    <div class="cardHead"><span class="num">٥</span><h2>برنامج الحفل <span class="opt" style="color:var(--mut);font-size:1rem">(اختياري)</span></h2></div>
+    <div class="cardHead"><span class="num">٥</span><h2 id="programTitle">برنامج الحفل <span class="opt" style="color:var(--mut);font-size:1rem">(اختياري)</span></h2></div>
     <div id="progRows"></div>
     <button class="addBtn" id="addProg" type="button">+ إضافة فقرة</button>
   </section>
 
   <section class="card">
-    <div class="cardHead"><span class="num">٦</span><h2>موسيقى الدعوة</h2></div>
+    <div class="cardHead"><span class="num">٦</span><h2 id="musicTitle">موسيقى الدعوة</h2></div>
     <div id="musList"></div>
     <p class="note">اضغط <svg class="svgic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg> لسماع المقطع قبل ما تختاره.</p>
+    <div id="uploadMusicBox" class="hidden">
+      <label>ارفع موسيقاك الخاصة من جهازك</label>
+      <input id="musicFile" type="file" accept="audio/*">
+      <label>أو رابط موسيقى مباشر</label>
+      <input id="musicLink" type="text" dir="ltr" style="text-align:left" placeholder="https://example.com/music.mp3">
+      <p class="note">الموسيقى المرفوعة بتظهر في المعاينة والدعوة وبتتضمّن في ملف الدعوة المستقل. يفضّل ملف صغير (أقل من 5 ميجا) عشان رابط الضيوف ما يطول؛ ومسؤولية حقوق الموسيقى اللي ترفعها عليك.</p>
+      <p class="note" id="musicFileNote"></p>
+    </div>
+    <p class="note">كل المقاطع الجاهزة موسيقى حقيقية احترافية بدون غناء أو كلمات، مرخّصة تجارياً (CC BY) ومختارة لتناسب القوالب السودانية والحنة والقاعات السعودية والزفة، والمصادر والتراخيص موثقة في assets/music/CREDITS.md.</p>
   </section>
 
   <section class="card">
     <div class="cardHead"><span class="spark">✦</span><h2>صور وفيديو <span class="opt" style="color:var(--mut);font-size:1rem">(اختياري)</span></h2></div>
-    <label>صورة الغلاف الرئيسية</label><input type="file" id="coverFile" accept="image/*">
+    <label id="coverPhotoLabel">صورة الغلاف الرئيسية</label><input type="file" id="coverFile" accept="image/*">
     <label>صور إضافية للمعرض</label><input type="file" id="photoFiles" accept="image/*" multiple>
     <label>فيديو (رفع أو رابط مباشر)</label><input type="file" id="videoFile" accept="video/*">
     <input type="text" id="videoLink" placeholder="أو رابط MP4 مباشر" style="margin-top:10px">
@@ -324,50 +377,23 @@ header.top,#bottomBar{max-width:100%}
     <div class="cardHead"><span class="spark">✦</span><h2>تأكيد الحضور</h2></div>
     <div class="switchRow">
       <span class="switch"><input type="checkbox" id="rsvpEnabled" checked><i></i></span>
-      <span>إظهار قسم تأكيد الحضور وعدد الأشخاص</span>
+      <span id="rsvpToggleLabel">إظهار قسم تأكيد الحضور وعدد الأشخاص</span>
     </div>
-    <p class="note">لو ألغيت التحديد، يختفي القسم من الدعوة ويبقى دفتر التهاني فقط.</p>
+    <p class="note" id="rsvpNote">لو ألغيت التحديد، يختفي القسم من الدعوة ويبقى دفتر التهاني فقط.</p>
     <label>أقصى عدد أشخاص في التأكيد الواحد</label>
     <input type="text" id="rsvpMax" inputmode="numeric" value="10">
   </section>
 
   <section class="card">
     <div class="cardHead"><span class="num">٧</span><h2>التواصل</h2></div>
-    <label>رقم واتساب للتواصل <span class="opt">(يظهر للضيوف، وتصله تأكيدات الحضور)</span></label>
+    <label>رقم واتساب للتواصل * <span class="opt">(يظهر للضيوف، وتصله تأكيدات الحضور)</span></label>
     <input type="tel" id="contactWhats" dir="ltr" style="text-align:left" placeholder="+2499XXXXXXXX">
     <label>بريدك الإلكتروني * <span class="opt">(نرسل عليه الإيصال + رابط الدعوة ولوحة التحكم)</span></label>
     <input type="email" id="clientEmail" dir="ltr" style="text-align:left" placeholder="you@email.com">
-    <p class="note"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg> مهم: بعد الدفع نرسل لك رسالة فيها <b>رابط الدعوة للضيوف</b> و<b>رابط لوحة التحكم</b>. لو ضاعوا منك، تلقاهم في بريدك. بريدك ما بيظهر للضيوف.</p>
+    <p class="note"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg> مهم: <b>رابط الدعوة ولوحة متابعة الردود ما بيظهروا في الصفحة دي</b> — بعد ما تكتب رقمك وبريدك وتدفع، بنرسل ليك تلقائياً على بريدك صفحة مستقلة «دعوتك جاهزة» فيها الرابط واللوحة، من غير ما تضغط زر إرسال. بريدك ما بيظهر للضيوف.</p>
+    <p id="orderStatus" role="status"></p>
   </section>
 
-  <section class="card hidden" id="resultPanel">
-    <div class="cardHead"><span class="num">✓</span><h2>دعوتك جاهزة</h2></div>
-    <p class="note">رابط الدعوة للضيوف — انسخه وارسله واتساب، أو نزّل ملف الدعوة المستقل.</p>
-    <div class="mono linkBox" id="resultLink" dir="ltr"></div>
-    <p class="note" id="linkNote"></p>
-    <div>
-      <button class="btn" id="resCopy" type="button">نسخ الرابط <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16.5" rx="2.5"/><path d="M9.5 4.5V3h5v1.5M9.5 11h5M9.5 15h5"/></svg></button>
-      <button class="btn alt" id="resOpen" type="button">فتح الدعوة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-      <button class="btn alt" id="resFile" type="button">ملف الدعوة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></button>
-      <button class="btn alt" id="resCard" type="button">بطاقة صورة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.5-4.5 3 3 3-3 3.5 3.5"/></svg></button>
-      <button class="btn alt" id="resVideo" type="button">فيديو معاينة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg></button>
-    </div>
-    <p id="resStatus"></p>
-    <canvas id="cardCanvas" width="1080" height="1350" class="hidden"></canvas>
-    <h2 style="margin-top:26px">لوحة متابعة الردود</h2>
-    <p class="note">الردود الحقيقية تصلك واتساب من الضيوف. اللوحة تجمع الردود المسجلة على نفس الجهاز أو المستوردة يدوياً — ما في خادم يجمعها تلقائياً.</p>
-    <div class="statGrid">
-      <div class="stat"><b id="stConfirmed">0</b>أكّدوا الحضور</div>
-      <div class="stat"><b id="stPeople">0</b>إجمالي الأشخاص</div>
-      <div class="stat"><b id="stDeclined">0</b>اعتذروا</div>
-      <div class="stat"><b id="stCongrats">0</b>تهنئة</div>
-    </div>
-    <div id="repliesList"></div>
-    <label>استيراد ردود يدوياً (كل سطر: الاسم | حاضر أو أعتذر | العدد | التهنئة)</label>
-    <textarea id="importText" placeholder="أحمد محمد | حاضر | 3 | ألف مبروك"></textarea>
-    <button class="btn alt" id="importBtn" type="button">استيراد الردود</button>
-    <button class="btn alt" id="clearReplies" type="button">مسح الردود المحلية</button>
-  </section>
 </main>
 
 <div id="bottomBar"><div class="inner">
@@ -387,7 +413,7 @@ header.top,#bottomBar{max-width:100%}
 <div class="modal hidden" id="payModal"><div class="modalBox">
   <h2>🇸🇩 الدفع اليدوي — بنكك / فوري</h2>
   <div id="payInfo"></div>
-  <p class="note">بعد التحويل ارسل إيصال التحويل واتساب للبائع، وحيوصلك رابط إنشاء دعوتك وكلمة سرك الخاصة (تعمل مرتين).</p>
+  <p class="note" id="payNote">بعد إتمام الدفع بنرسل ليك تلقائياً على بريدك صفحة مستقلة «دعوتك جاهزة» فيها رابط الدعوة ولوحة متابعة الردود.</p>
   <div id="payActions"></div>
   <button class="closeBtn" data-close="payModal" type="button">إغلاق</button>
 </div></div>
@@ -407,7 +433,7 @@ header.top,#bottomBar{max-width:100%}
 <script>
 'use strict';
 function $(id){return document.getElementById(id);}
-var photos=[],videoData='',coverData='',coverType='envelope',nameColor='',musicChoice='default';
+var photos=[],videoData='',coverData='',coverType='gate',nameColor='',musicChoice='default',musicData='';
 
 /*CLIENT-PASS-LOGIC-START*/
 function fallbackHash(str){var h1=0xdeadbeef,h2=0x41c6ce57;
@@ -455,7 +481,7 @@ async function verifyClientPassword(pw,fingerprint){
 /*CLIENT-PASS-LOGIC-END*/
 
 /*SHOP-SETTINGS-START*/
-var SHOP_LS_KEY='weddingSellerShopV1';
+var SHOP_LS_KEY='weddingShopV1';
 function loadShop(storage){
   try{var v=JSON.parse(storage.getItem(SHOP_LS_KEY)||'{}');
     return (v&&typeof v==='object')?v:{};}catch(e){return {};}
@@ -545,7 +571,7 @@ function renderTpls(){
   Array.prototype.forEach.call($('tplGrid').querySelectorAll('.tpl'),function(el){
     el.addEventListener('click',function(){
       selectedTpl=TEMPLATES.filter(function(t){return t.id===el.dataset.id;})[0];
-      setCover(selectedTpl.cover);renderTpls();schedulePreview();});});
+      renderTpls();applyKindFields();schedulePreview();});});
 }
 Array.prototype.forEach.call($('coverRow').querySelectorAll('.coverChip'),function(b){
   b.addEventListener('click',function(){setCover(b.dataset.cover);schedulePreview();});});
@@ -558,6 +584,62 @@ Array.prototype.forEach.call($('nameColors').querySelectorAll('.swatch'),functio
 $('motherToggle').addEventListener('change',function(){
   $('motherBox').classList.toggle('hidden',!this.checked);});
 $('helpBtn').addEventListener('click',function(){$('helpBox').classList.toggle('hidden');});
+/* ===== بيانات مناسبة لكل نوع قالب ===== */
+function selectedKind(){
+  if(selectedTpl.cat==='grad')return 'grad';
+  if(selectedTpl.cat==='events')return 'events';
+  if(selectedTpl.id==='engagement'||selectedTpl.id==='engagement-burgundy')return 'engagement';
+  return 'wedding';
+}
+var KIND_PROGRAMS={
+ wedding:[['19:30','استقبال الضيوف','فتح الأبواب واستقبال المدعوين'],['20:30','دخول العروسين','الزفة'],['21:30','العشاء','بوفيه عشاء ومشروبات']],
+ engagement:[['19:30','استقبال الضيوف','فتح الأبواب واستقبال المدعوين'],['20:30','دخول الخطيبين','لحظة تلبيس الدبلة'],['21:30','العشاء','بوفيه عشاء ومشروبات']],
+ grad:[['18:00','استقبال الضيوف','فتح الأبواب واستقبال المدعوين'],['19:00','دخول الخريج','بداية حفل التخرج'],['20:00','التكريم والصور','تكريم الخريج والتقاط الصور']],
+ events:[['09:00','التسجيل والاستقبال','استلام بطاقات الحضور'],['10:00','الجلسة الافتتاحية','كلمة الجهة المنظمة'],['11:00','الجلسات والمتحدثون','عروض ونقاشات']]
+};
+function programSignature(){
+  return JSON.stringify(collectProgram().map(function(e){return[e.t,e.x,e.d||''];}));
+}
+function applyKindFields(){
+  var k=selectedKind();
+  $('coupleFields').classList.toggle('hidden',k==='grad'||k==='events');
+  $('gradFields').classList.toggle('hidden',k!=='grad');
+  $('eventFields').classList.toggle('hidden',k!=='events');
+  $('occasionCard').classList.toggle('hidden',k==='engagement'||k==='grad');
+  $('weddingOccasion').classList.toggle('hidden',k!=='wedding');
+  $('eventOccasion').classList.toggle('hidden',k!=='events');
+  var ui={
+   wedding:{people:'العرسان',groom:'اسم العريس',bride:'اسم العروس',date:'تاريخ الحفل',hall:'اسم القاعة',verse:'آية / عبارة افتتاحية',welcome:'رسالة الترحيب بالضيوف',story:'قصة الحب / ملاحظات للضيوف (اختياري)',storyPh:'قصتكما باختصار، أو ملاحظات مثل اللباس واصطحاب الأطفال',program:'برنامج الحفل (اختياري)',music:'موسيقى الدعوة',cover:'صورة الغلاف الرئيسية',color:'لون خط الأسماء (اختياري)'},
+   engagement:{people:'الخطيبان',groom:'اسم الخطيب',bride:'اسم الخطيبة',date:'تاريخ حفل الخطوبة',hall:'اسم القاعة / مكان الحفل',verse:'عبارة افتتاحية',welcome:'رسالة الترحيب بالضيوف',story:'قصة الخطوبة / ملاحظات للضيوف (اختياري)',storyPh:'قصتكما باختصار، أو ملاحظات مثل اللباس واصطحاب الأطفال',program:'برنامج حفل الخطوبة (اختياري)',music:'موسيقى الدعوة',cover:'صورة الغلاف الرئيسية',color:'لون خط الأسماء (اختياري)'},
+   grad:{people:'بيانات التخرج',date:'تاريخ حفل التخرج',hall:'مكان حفل التخرج',verse:'عبارة افتتاحية',welcome:'رسالة الترحيب بالضيوف',story:'كلمة الخريج / ملاحظات للضيوف (اختياري)',storyPh:'كلمة شكر من الخريج، أو ملاحظات للضيوف',program:'برنامج حفل التخرج (اختياري)',music:'موسيقى حفل التخرج',cover:'صورة الخريج الرئيسية',color:'لون خط الاسم والعنوان (اختياري)'},
+   events:{people:'بيانات المؤتمر / الفعالية',date:'تاريخ الفعالية',hall:'مكان الفعالية',verse:'عبارة افتتاحية',welcome:'رسالة الترحيب بالحضور',story:'عن الفعالية / ملاحظات للحضور (اختياري)',storyPh:'نبذة عن الفعالية وأهدافها، أو تعليمات للحضور',program:'جدول الفعالية (اختياري)',music:'موسيقى الفعالية',cover:'صورة الفعالية الرئيسية',color:'لون خط العنوان (اختياري)'}
+  }[k];
+  $('peopleTitle').textContent=ui.people;
+  if(ui.groom)$('groomLabel').textContent=ui.groom;
+  if(ui.bride)$('brideLabel').textContent=ui.bride;
+  $('graduateLabel').textContent=selectedTpl.id==='grad-f'?'اسم الخريجة':'اسم الخريج';
+  $('graduateName').placeholder=selectedTpl.id==='grad-f'?'اكتبي اسم الخريجة — مثال: سارة محمد':'اكتب اسم الخريج — مثال: أحمد محمد';
+  $('dateLabel').textContent=ui.date;$('hallLabel').textContent=ui.hall;
+  $('verseLabel').textContent=ui.verse;$('welcomeLabel').textContent=ui.welcome;
+  $('storyLabel').textContent=ui.story;$('story').placeholder=ui.storyPh;
+  $('programTitle').textContent=ui.program;$('musicTitle').textContent=ui.music;
+  $('coverPhotoLabel').textContent=ui.cover;$('nameColorLabel').textContent=ui.color;
+  $('rsvpNote').textContent=k==='events'?'لو ألغيت التحديد، يختفي قسم تأكيد الحضور من الدعوة وتبقى رسائل الحضور فقط.':'لو ألغيت التحديد، يختفي القسم من الدعوة ويبقى دفتر التهاني فقط.';
+  var verseIdx={wedding:0,engagement:1,grad:2,events:3}[k];
+  var welcomeIdx={wedding:1,engagement:2,grad:3,events:4}[k];
+  if(typeof DEF_VERSES!=='undefined'&&DEF_VERSES.indexOf($('verse').value.trim())>-1)
+    $('verse').value=DEF_VERSES[verseIdx];
+  if(typeof DEF_WELCOME!=='undefined'&&DEF_WELCOME.indexOf($('welcome').value.trim())>-1)
+    $('welcome').value=DEF_WELCOME[welcomeIdx];
+  var sig=programSignature(),isDefault=Object.keys(KIND_PROGRAMS).some(function(key){
+    return JSON.stringify(KIND_PROGRAMS[key])===sig;});
+  if(isDefault&&sig!==JSON.stringify(KIND_PROGRAMS[k])){
+    $('progRows').innerHTML='';
+    KIND_PROGRAMS[k].forEach(function(r){addProgRow(r[0],r[1],r[2]);});
+  }
+  if(typeof renderMusic==='function')renderMusic();
+}
+
 
 /* ===== Program rows ===== */
 function addProgRow(t,x,d){
@@ -580,57 +662,57 @@ function collectProgram(){
     .filter(function(e){return e.t||e.x;});
 }
 
-/* ===== Music ===== */
+/* ===== Music: real licensed instrumental tracks + customer upload ===== */
+var MUSIC_TRACKS={sudanese:'assets/music/sudanese.mp3',daluka:'assets/music/daluka.mp3',saudi:'assets/music/saudi.mp3',zaffa:'assets/music/zaffa.mp3',romantic:'assets/music/romantic.mp3',graduation:'assets/music/graduation.mp3',events:'assets/music/events.mp3'};
+var MUSIC_LEGACY={mawkaf:'zaffa','zaffa-sd':'sudanese','zaffa-eg':'zaffa',canon:'zaffa',piano:'romantic',strings:'romantic',oud:'saudi'};
+function musicFileFor(id,kind,tpl){
+  id=MUSIC_LEGACY[id]||id;
+  if(id==='default'){
+    tpl=tpl||'';
+    if(kind==='grad')id='graduation';
+    else if(kind==='events')id='events';
+    else if(tpl==='henna')id='daluka';
+    else if(['jirtig','bakhoor','aqd-sd','sudan','sudanese'].indexOf(tpl)>-1)id='sudanese';
+    else if(['saudi','saudi-c'].indexOf(tpl)>-1)id='saudi';
+    else id='zaffa';
+  }
+  return MUSIC_TRACKS[id]||'';
+}
 var MUSIC_OPTS=[
- {id:'default',name:'موسيقى القالب الافتراضية',desc:'اللحن الأصلي لكل قالب',play:false},
- {id:'mawkaf',name:'موكب العروس',desc:'وتريات هادئة ورومانسية',play:true},
- {id:'zaffa-sd',name:'زفّة سودانية ملكية',desc:'إيقاع سوداني حماسي',play:true},
- {id:'zaffa-eg',name:'زفّة الأقصر',desc:'طابع مصري أصيل',play:true},
- {id:'none',name:'بدون موسيقى',desc:'الدعوة تفتح بدون أي صوت',play:false}
+ {id:'default',cat:'حسب قالبك',name:'موسيقى القالب الافتراضية',desc:'تتختار تلقائياً حسب قالبك: سوداني، دلوكة، سعودي، زفة، تخرج أو فعالية',play:true},
+ {id:'sudanese',cat:'للقوالب السودانية',name:'إيقاع فرح أفريقي — Kumasi Groove',desc:'طبول كونغا وشخشيخة وماريمبا ونحاسية احتفالية بإيقاع 110 يناسب الفرح السوداني والجرتق، بدون غناء',play:true},
+ {id:'daluka',cat:'حنة وجرتق',name:'إيقاع احتفالي للحنة — Allada',desc:'طبول أفريقية وماريمبا بإيقاع فرح للحنة والجرتق، بدون غناء',play:true},
+ {id:'saudi',cat:'للقاعات السعودية',name:'شرقية فخمة — Tabuk',desc:'وتريات وناي وإيقاع شرقي فخم يناسب القاعات السعودية، بدون غناء',play:true},
+ {id:'zaffa',cat:'زفة ورومانسي',name:'زفة العروس — كانون',desc:'وتريات وقيثارة كلاسيكية فاخرة لدخلة العروس، بدون غناء',play:true},
+ {id:'romantic',cat:'زفة ورومانسي',name:'بيانو رومانسي هادئ',desc:'بيانو هادئ أنيق للخطوبة والدعوات الرومانسية',play:true},
+ {id:'graduation',cat:'تخرج وفعاليات',name:'موسيقى تخرج احتفالية',desc:'وتريات مهيبة وفخورة لحفلات التخرج، بدون غناء',play:true},
+ {id:'events',cat:'تخرج وفعاليات',name:'موسيقى فعاليات خفيفة',desc:'لحن خفيف مبهج للمؤتمرات والفعاليات، بدون غناء',play:true},
+ {id:'upload',cat:'موسيقاك',name:'موسيقاي الخاصة',desc:'ارفع موسيقى من جهازك أو ضع رابطاً مباشراً',play:true},
+ {id:'none',cat:'موسيقاك',name:'بدون موسيقى',desc:'الدعوة تفتح بدون أي صوت',play:false}
 ];
-var MELODIES={
-  default:{type:'triangle',tempo:420,notes:[293.66,0,349.23,392,440,392,349.23,329.63,293.66,0,261.63,293.66,349.23,293.66,0,0]},
-  mawkaf:{type:'sawtooth',tempo:620,notes:[392,440,493.88,587.33,493.88,440,392,329.63,392,0,440,493.88,440,392,0,0]},
-  'zaffa-sd':{type:'square',tempo:300,notes:[392,392,440,392,523.25,523.25,587.33,523.25,440,392,349.23,392,440,0,392,0]},
-  'zaffa-eg':{type:'triangle',tempo:340,notes:[440,466.16,523.25,466.16,440,415.3,440,523.25,587.33,523.25,466.16,440,415.3,440,0,0]}
-};
 function renderMusic(){
-  $('musList').innerHTML=MUSIC_OPTS.map(function(m){
-    return '<div class="musCard'+(m.id===musicChoice?' sel':'')+'" data-id="'+m.id+'">'+
+  var _cat='';$('musList').innerHTML=MUSIC_OPTS.map(function(m){var head=(m.cat&&m.cat!==_cat)?'<h3 class="musCat">'+(_cat=m.cat)+'</h3>':'';
+    return head+'<div class="musCard'+(m.id===musicChoice?' sel':'')+'" data-id="'+m.id+'">'+
       '<span class="radio"></span><div class="tx"><b>'+m.name+'</b><small>'+m.desc+'</small></div>'+
-      (m.play?'<button type="button" class="playBtn" data-play="'+m.id+'" aria-label="سماع"><svg class="svgic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg></button>':'')+'</div>';}).join('');
+      (m.play?'<button type="button" class="playBtn" data-play="'+m.id+'" aria-label="سماع المقطع"><svg class="svgic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg></button>':'')+'</div>';}).join('');
+  $('uploadMusicBox').classList.toggle('hidden',musicChoice!=='upload');
   Array.prototype.forEach.call($('musList').querySelectorAll('.musCard'),function(el){
     el.addEventListener('click',function(e){
       musicChoice=el.dataset.id;renderMusic();schedulePreview();
-      if(e.target.dataset&&e.target.dataset.play)previewMelody(e.target.dataset.play);
+      var playId=e.target.closest?((e.target.closest('[data-play]')||{}).dataset||{}).play:null;
+      if(playId)previewMusic(playId);
     });});
 }
-var audioCtx=null,previewTimer=null,previewing='';
-function previewMelody(name){
-  if(previewing===name){stopPreview();return;}
-  stopPreview();previewing=name;
-  var m=MELODIES[name];if(!m)return;
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended')audioCtx.resume();
-  var i=0;
-  (function step(){
-    if(previewing!==name)return;
-    var f=m.notes[i%m.notes.length];i++;
-    if(f){
-      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type=m.type;o.frequency.value=f;
-      g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.12,audioCtx.currentTime+0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+m.tempo/1000*0.95);
-      var flt=audioCtx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=1800;
-      o.connect(flt);flt.connect(g);g.connect(audioCtx.destination);
-      o.start();o.stop(audioCtx.currentTime+m.tempo/1000);
-    }
-    previewTimer=setTimeout(step,m.tempo);
-  })();
-  setTimeout(function(){if(previewing===name)stopPreview();},9000);
+var previewAudio=null,previewing='';
+function previewMusic(id){
+  if(previewing===id){stopPreview();return;}
+  stopPreview();
+  var src=id==='upload'?(musicData||$('musicLink').value.trim()):musicFileFor(id,selectedKind(),selectedTpl.id);
+  if(!src){$('musicFileNote').textContent='ارفع ملف الموسيقى أو ضع رابطاً مباشراً أولاً، وبعدها اضغط سماع.';return;}
+  previewAudio=new Audio(src);previewAudio.loop=true;previewing=id;
+  previewAudio.play().catch(function(){previewing='';});
 }
-function stopPreview(){previewing='';if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}}
+function stopPreview(){previewing='';if(previewAudio){previewAudio.pause();previewAudio=null;}}
 
 /* ===== Files ===== */
 function readFile(file){return new Promise(function(res,rej){
@@ -656,26 +738,42 @@ $('photoFiles').addEventListener('change',async function(){
   updateSize();schedulePreview();});
 $('videoFile').addEventListener('change',async function(){
   if(this.files[0]){videoData=await readFile(this.files[0]);updateSize();}});
+$('musicFile').addEventListener('change',async function(){
+  if(this.files[0]){musicData=await readFile(this.files[0]);
+    $('musicFileNote').textContent='اترفعت موسيقاك: '+this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' ميجا) — اضغط سماع للتجربة، وحتظهر في المعاينة والدعوة.';
+    updateSize();schedulePreview();}});
+$('musicLink').addEventListener('input',function(){updateSize();schedulePreview();});
 
 /* ===== Collect / links / preview ===== */
 function collect(){
+  var kind=selectedKind();
   var title=document.querySelector('input[name="occTitle"]:checked');
-  var occasion=selectedTpl.cat==='wedding'&&selectedTpl.occasion==='دعوة زفاف'
-    ?(title?title.value:'دعوة زفاف'):selectedTpl.occasion;
+  var occasion=kind==='events'?$('eventType').value:
+    (kind==='wedding'&&selectedTpl.occasion==='دعوة زفاف'
+    ?(title?title.value:'دعوة زفاف'):selectedTpl.occasion);
   var gf=$('groomFamily').value.trim(),bf=$('brideFamily').value.trim();
   var mf=$('motherToggle').checked?$('motherFamily').value.trim():'';
   var familyParts=[];
   if(gf)familyParts.push(gf);if(bf)familyParts.push(bf);if(mf)familyParts.push(mf);
-  var family=familyParts.length?familyParts.join(' و')+' يتشرفون بدعوتكم':'';
+  var family=kind==='grad'?$('gradHost').value.trim():
+    kind==='events'?'':(familyParts.length?familyParts.join(' و')+' يتشرفون بدعوتكم':'');
+  var graduateName=$('graduateName').value.trim();
+  var eventTitle=$('eventTitle').value.trim();
+  var organizer=$('organizer').value.trim();
   var videos=[];
   if(videoData)videos.push({src:videoData});
   else if($('videoLink').value.trim())videos.push({src:$('videoLink').value.trim()});
   var whats=$('contactWhats').value.trim();
-  return{groom:$('groom').value.trim()||'العريس',bride:$('bride').value.trim()||'العروس',
+  return{kind:kind,
+    groom:kind==='grad'?(graduateName||'الخريج'):kind==='events'?(eventTitle||'عنوان الفعالية'):$('groom').value.trim()||'العريس',
+    bride:kind==='grad'?'':kind==='events'?organizer:$('bride').value.trim()||'العروس',
+    graduateName:graduateName,university:$('university').value.trim(),
+    college:$('college').value.trim(),degree:$('degree').value.trim(),
+    gradYear:$('gradYear').value.trim(),eventTitle:eventTitle,organizer:organizer,
+    speakers:$('speakers').value.trim(),
     groomFamily:gf,brideFamily:bf,motherFamily:mf,nameColor:nameColor,
     template:selectedTpl.id,theme:selectedTpl.theme,themeImg:selectedTpl.img,occasion:occasion,
-    sealGroom:$('sealGroom').value.replace(/[^A-Za-z]/g,'').charAt(0).toUpperCase(),
-    sealBride:$('sealBride').value.replace(/[^A-Za-z]/g,'').charAt(0).toUpperCase(),
+    sealGroom:'',sealBride:'',
     verse:$('verse').value.trim(),welcome:$('welcome').value.trim(),
     date:$('date').value,time:$('time').value,
     hall:$('hall').value.trim(),city:$('city').value.trim(),map:$('map').value.trim(),
@@ -685,23 +783,74 @@ function collect(){
     rsvpDeadline:$('rsvpDeadline').value.trim(),
     coverType:coverType,clientEmail:$('clientEmail').value.trim(),
     coverPhoto:coverData,photos:photos,videos:videos,
-    musicChoice:musicChoice,music:''};
+    musicChoice:musicChoice,music:musicChoice==='upload'?(musicData||$('musicLink').value.trim()):''};
 }
 /*SHORT-LINK-START*/
 /* رابط دعوة مختصر: مفاتيح قصيرة + حذف الافتراضيات + ضغط deflate.
    الصيغ: #d=z<base64url مضغوط> أو #d=j<base64url> — والروابط القديمة تعمل كما هي. */
 var DEF_VERSE='وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';
 var DEF_WELCOME=['بكل الحب والفرح، ندعوكم لمشاركتنا أجمل ليالي العمر، فوجودكم بيننا هو تمام فرحتنا.',
- 'يسعدنا ويشرّفنا حضوركم ومشاركتكم أجمل لحظات عمرنا، فوجودكم بيننا هو أجمل هدية في هذا اليوم المميز.'];
+ 'يسعدنا ويشرّفنا حضوركم ومشاركتكم أجمل لحظات عمرنا، فوجودكم بيننا هو أجمل هدية في هذا اليوم المميز.',
+ 'بكل الفرح والمحبة، ندعوكم لمشاركتنا حفل خطوبتنا وبداية أجمل فصول العمر، فوجودكم بيننا يزيد فرحتنا بهجة.',
+ 'بعد سنوات من الجد والاجتهاد، يسعدنا دعوتكم لمشاركتنا فرحة التخرج والاحتفال بهذا الإنجاز الذي تحقق بفضل الله ثم بدعمكم.',
+ 'يسرّنا دعوتكم لحضور هذه الفعالية والمشاركة في لقاء يجمع الخبرة والطموح، ونأمل أن يكون حضوركم إضافة قيّمة.'];
 var THEME_IMG_DEF={jirtig:'assets/jirtig.jpg',henna:'assets/henna.jpg',casual:'assets/casual.jpg',
  garden:'assets/garden.jpg',egyptian:'assets/egyptian.jpg',sudanese:'assets/sudanese.jpg',saudi:'assets/saudi-hall.jpg',sudan:'assets/sudan.jpg','saudi-c':'assets/saudi-classic.jpg',crystal:'assets/crystal.jpg',aqd:'assets/aqd.jpg','aqd-sd':'assets/aqd-sudanese.jpg',engagement:'assets/engagement.jpg','engagement-burgundy':'assets/engagement-burgundy.jpg','eternal-ar':'assets/eternal-ar.jpg','eternal-en':'assets/eternal-en.jpg',men:'assets/men.jpg',women:'assets/women.jpg',moroccan:'assets/moroccan.jpg',bakhoor:'assets/bakhoor.jpg','rose-garden':'assets/rose-garden.jpg',
  ivory:'assets/rings.jpg',burgundy:'assets/bouquet.jpg',olive:'assets/hall.jpg',grad:'assets/grad-m.jpg'};
+
+var DEF_VERSES=[DEF_VERSE,
+ 'بسم الله الرحمن الرحيم، وبه نستعين على بداية مباركة تجمع قلبين على المودة والرحمة.',
+ 'وَقُل رَّبِّ زِدْنِي عِلْمًا',
+ 'أهلاً وسهلاً بكم في لقاء يجمع الخبرة والطموح، ويفتح أبواباً جديدة للمعرفة والتواصل.'];
+function inviteKind(d){
+  d=d||{};
+  if(['wedding','engagement','grad','events'].indexOf(d.kind)>-1)return d.kind;
+  var id=String(d.template||''),occ=String(d.occasion||'');
+  if(id==='grad-m'||id==='grad-f'||id==='grad-success'||id==='grad-gold'||occ.indexOf('تخرج')>-1)return 'grad';
+  if(id==='events'||id==='special-evening'||id==='grand-opening'||/مؤتمر|فعالية|أمسية|افتتاح/.test(occ))return 'events';
+  if(id==='engagement'||id==='engagement-burgundy'||id==='engagement-party'||id==='olive-night'||occ.indexOf('خطوبة')>-1)return 'engagement';
+  return 'wedding';
+}
+function inviteDisplayTitle(d){
+  d=d||{};var k=inviteKind(d);
+  if(k==='grad')return d.graduateName||d.groom||'الخريج';
+  if(k==='events')return d.eventTitle||d.groom||'عنوان الفعالية';
+  return ((d.groom||'العريس')+' و'+(d.bride||'العروس'));
+}
+function inviteSubtitle(d){
+  d=d||{};var k=inviteKind(d);
+  if(k==='grad')return [d.degree,d.college,d.university].filter(Boolean).join(' — ');
+  if(k==='events')return d.organizer||d.bride||'';
+  return '';
+}
+function inviteDetailsSummary(d){
+  d=d||{};var k=inviteKind(d),lines=[];
+  if(k==='grad'){
+    if(d.graduateName||d.groom)lines.push('الخريج: '+(d.graduateName||d.groom));
+    if(d.university)lines.push('الجامعة: '+d.university);
+    if(d.college)lines.push('الكلية: '+d.college);
+    if(d.degree)lines.push('الدرجة: '+d.degree);
+    if(d.gradYear)lines.push('سنة التخرج: '+d.gradYear);
+  }else if(k==='events'){
+    if(d.eventTitle||d.groom)lines.push('عنوان الفعالية: '+(d.eventTitle||d.groom));
+    if(d.organizer)lines.push('الجهة المنظمة: '+d.organizer);
+    if(d.speakers)lines.push('المتحدثون: '+d.speakers);
+  }else{
+    lines.push((k==='engagement'?'الخطيبان: ':'العروسان: ')+inviteDisplayTitle(d));
+  }
+  if(d.hall)lines.push('المكان: '+d.hall+(d.city?' — '+d.city:''));
+  return lines.join('\n');
+}
 function compactInvite(d){
-  var c={g:d.groom||'',b:d.bride||''};
+  var kind=inviteKind(d);var c={g:(kind==='grad'?(d.graduateName||d.groom||''):kind==='events'?(d.eventTitle||d.groom||''):d.groom||''),b:d.bride||''};
+  if(kind!=='wedding')c.k=kind;
+  if(d.graduateName)c.gn=d.graduateName; if(d.university)c.un=d.university;
+  if(d.college)c.co=d.college; if(d.degree)c.dg=d.degree; if(d.gradYear)c.gy=d.gradYear;
+  if(d.eventTitle)c.et=d.eventTitle; if(d.organizer)c.og=d.organizer; if(d.speakers)c.sp=d.speakers;
   if(d.theme&&d.theme!=='ivory')c.t=d.theme;
   if(d.occasion&&d.occasion!=='دعوة زفاف')c.o=d.occasion;
   if(d.sealGroom)c.sg=d.sealGroom; if(d.sealBride)c.sb=d.sealBride;
-  if(d.verse&&d.verse!==DEF_VERSE)c.v=d.verse;
+  if(d.verse){var vi=DEF_VERSES.indexOf(d.verse);c.v=vi>=0?vi+1:d.verse;}
   if(d.welcome){var wi=DEF_WELCOME.indexOf(d.welcome);c.w=wi>=0?wi+1:d.welcome;}
   if(d.date)c.d=d.date; if(d.time)c.T=d.time;
   if(d.hall)c.h=d.hall; if(d.city)c.c=d.city; if(d.map)c.m=d.map;
@@ -712,6 +861,7 @@ function compactInvite(d){
   if(d.contactWhats&&d.contactWhats!==d.rsvpPhone)c.cw=d.contactWhats;
   if(d.rsvpMax&&+d.rsvpMax!==10)c.rm=+d.rsvpMax;
   if(d.rsvpDeadline)c.rd=d.rsvpDeadline;
+  if(d.template&&d.template!==d.theme)c.tp=d.template;
   if(d.coverType&&d.coverType!=='envelope')c.ct=d.coverType;
   if(d.coverTypeExplicit)c.x=1;
   if(d.coverPhoto)c.cp=d.coverPhoto;
@@ -726,9 +876,14 @@ function compactInvite(d){
 }
 function expandInvite(c){
   if(!c||typeof c!=='object'||!('g' in c))return c;
-  return{groom:c.g||'العريس',bride:c.b||'العروس',theme:c.t||'ivory',
+  var kind=inviteKind({kind:c.k,template:c.tp||c.t,occasion:c.o});
+  return{kind:kind,groom:c.g||(kind==='grad'?'الخريج':kind==='events'?'عنوان الفعالية':'العريس'),
+    bride:c.b||(kind==='grad'?'':kind==='events'?(c.og||''):'العروس'),
+    graduateName:c.gn||(kind==='grad'?c.g||'':''),university:c.un||'',college:c.co||'',
+    degree:c.dg||'',gradYear:c.gy||'',eventTitle:c.et||(kind==='events'?c.g||'':''),
+    organizer:c.og||(kind==='events'?c.b||'':''),speakers:c.sp||'',theme:c.t||'ivory',template:c.tp||c.t||'ivory',
     occasion:c.o||'دعوة زفاف',sealGroom:c.sg||'',sealBride:c.sb||'',
-    verse:c.v||DEF_VERSE,
+    verse:(typeof c.v==='number'?DEF_VERSES[c.v-1]:c.v)||DEF_VERSE,
     welcome:(typeof c.w==='number'?DEF_WELCOME[c.w-1]:c.w)||DEF_WELCOME[0],
     date:c.d||'',time:c.T||'',hall:c.h||'',city:c.c||'',map:c.m||'',
     program:(c.p||[]).map(function(e){return{t:e[0]||'',x:e[1]||''};}),
@@ -815,7 +970,7 @@ async function shortenLink(longUrl){
   }catch(e){return null;}
 }
 /*SHORT-LINK-END*/
-function siblingUrl(page,href){try{var u=new URL(href||location.href);u.search='';u.hash='';var p=u.pathname.replace(/\/(?:index|create|admin|seller|invite)(?:\.html)?\/?$/,'/');if(!/\/$/.test(p))p+='/';u.pathname=p+page;return u.href;}catch(e){return page;}}
+function siblingUrl(page,href){try{var u=new URL(href||location.href);u.search='';u.hash='';var p=u.pathname.replace(/\/(?:index|create|admin|invite|success)(?:\.html)?\/?$/,'/');if(!/\/$/.test(p))p+='/';u.pathname=p+page;return u.href;}catch(e){return page;}}
 async function inviteLink(d){
   return siblingUrl('invite.html')+'#d='+(await packInvite(d));
 }
@@ -836,202 +991,183 @@ document.addEventListener('change',schedulePreview);
 Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),function(b){
   b.addEventListener('click',function(){$(b.dataset.close).classList.add('hidden');});});
 
-/* ===== Price + manual payment from seller settings ===== */
+/* ===== Price + manual payment from shop settings ===== */
 var shop=loadShop(localStorage);
 function fmtPrice(v){var n=Number(v);return isNaN(n)?String(v):n.toLocaleString('ar');}
 if(shop.price){
   $('priceLine').innerHTML='السعر <b>'+fmtPrice(shop.price)+' جنيه</b>'+
     (shop.oldPrice?' · <s>'+fmtPrice(shop.oldPrice)+' جنيه</s> سعر العرض':' · سعر العرض');
 }
-$('payBtn').addEventListener('click',function(){
-  var rows='';
-  if(shop.price)rows+='<p><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6.5" width="18.4" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg> مبلغ الدعوة: <b>'+fmtPrice(shop.price)+' جنيه</b></p>';
-  if(shop.method)rows+='<p><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9.5 9-5.5 9 5.5M5 10v7M9.7 10v7M14.3 10v7M19 10v7M3.5 20.5h17M3.5 17.5h17"/></svg> طريقة الدفع: <b>'+esc(shop.method)+'</b></p>';
-  if(shop.account)rows+='<p><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M4 15h16"/></svg> رقم الحساب / التحويل:</p><div class="mono">'+esc(shop.account)+'</div>';
-  if(shop.accountName)rows+='<p><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20.5c.8-3.7 3.4-5.7 7-5.7s6.2 2 7 5.7"/></svg> اسم صاحب الحساب: <b>'+esc(shop.accountName)+'</b></p>';
-  if(!rows)rows='<p>بيانات الدفع لسه ما اتضبطت عند البائع — تواصل معاهو واتساب وحيرسل ليك رقم التحويل بنكك أو فوري.</p>';
-  $('payInfo').innerHTML=rows;
-  var whats=String(shop.whats||'').replace(/\D/g,'');
-  $('payActions').innerHTML=whats
-    ?'<a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+whats+'?text='+encodeURIComponent('سلام، حوّلت قيمة دعوات فرح ودا الإيصال')+'">ارسل الإيصال واتساب للبائع</a>'
-    :'';
-  $('payModal').classList.remove('hidden');
-});
-
-/* ===== Result: link, standalone file, card, video, replies ===== */
-/*REPLIES-LOGIC-START*/
-function repliesKey(d){return 'weddingRepliesV1:'+String(d.groom||'')+'|'+String(d.bride||'')+'|'+String(d.date||'');}
-function summarizeReplies(list){
-  var r={confirmed:0,declined:0,people:0,congrats:0,total:0};
-  (list||[]).forEach(function(x){r.total++;
-    if(x.attend&&String(x.attend).indexOf('أعتذر')<0){r.confirmed++;r.people+=Math.max(1,parseInt(x.count,10)||1);}
-    else r.declined++;
-    if(x.congrats&&String(x.congrats).trim())r.congrats++;});
-  return r;
+/* ===== Payment gate: result lives only on success.html, after phone+email+pay ===== */
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||'').trim());}
+function validPhone(v){var d=String(v||'').replace(/\D/g,'');return d.length>=9&&d.length<=15;}
+function orderError(id,msg){
+  var el=$(id);$('orderStatus').innerHTML='<span class="warn">'+msg+'</span>';
+  el.scrollIntoView({behavior:'smooth',block:'center'});el.focus();return false;
 }
-function parseImportedReplies(text){
-  var out=[];var t=String(text||'').trim();if(!t)return out;
-  try{var j=JSON.parse(t);if(Array.isArray(j))return j.filter(function(x){return x&&x.name;});}catch(e){}
-  t.split(/\n+/).forEach(function(line){
-    var parts=line.split('|').map(function(x){return x.trim();});
-    if(!parts[0])return;
-    var attend=(parts[1]&&parts[1].indexOf('أعتذر')>=0)?'أعتذر عن الحضور':'حاضر بإذن الله';
-    out.push({name:parts[0],attend:attend,count:Math.max(1,parseInt(parts[2],10)||1),
-      congrats:parts[3]||'',at:new Date().toISOString()});
-  });
-  return out;
-}
-/*REPLIES-LOGIC-END*/
-function loadReplies(){
-  try{var v=JSON.parse(localStorage.getItem(repliesKey(collect()))||'[]');
-    return Array.isArray(v)?v:[];}catch(e){return [];}
-}
-function saveReplies(list){localStorage.setItem(repliesKey(collect()),JSON.stringify(list));}
-function renderReplies(){
-  var list=loadReplies(),sum=summarizeReplies(list);
-  $('stConfirmed').textContent=sum.confirmed;$('stPeople').textContent=sum.people;
-  $('stDeclined').textContent=sum.declined;$('stCongrats').textContent=sum.congrats;
-  $('repliesList').innerHTML=list.length?list.map(function(x){
-    return '<div class="replyRow"><b>'+esc(x.name)+'</b> — '+esc(x.attend||'')+' — '+esc(x.count||1)+' شخص'+
-      (x.congrats?'<br><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg> '+esc(x.congrats):'')+'</div>';}).join('')
-    :'<p class="note">لسه ما في ردود مسجلة هنا. الردود تصلك واتساب، واستوردها يدوياً لو عايز تتابعها هنا.</p>';
-}
-$('importBtn').addEventListener('click',function(){
-  var added=parseImportedReplies($('importText').value);
-  if(!added.length){$('resStatus').innerHTML='<span class="warn">اكتب الردود بالصيغة الموضحة أولاً.</span>';return;}
-  saveReplies(loadReplies().concat(added));$('importText').value='';renderReplies();
-  $('resStatus').innerHTML='<span class="ok">اتستورد '+added.length+' رد <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span>';
-});
-$('clearReplies').addEventListener('click',function(){
-  if(confirm('تمسح الردود المحلية المسجلة على الجهاز دا؟')){saveReplies([]);renderReplies();}
-});
-var currentLink='',linkGen=0;
-async function showResult(){
-  var gen=++linkGen;
-  var link=await inviteLink(collect());
-  currentLink=link;
-  $('resultPanel').classList.remove('hidden');
-  var tooLong=link.length>60000;
-  $('resultLink').textContent=tooLong
-    ?'الرابط طويل بسبب الوسائط — استخدم ملف الدعوة المستقل بدلاً عنه.':link;
-  $('resultLink').title=tooLong?'':link;
-  $('linkNote').textContent=tooLong?'':'جارٍ اختصار الرابط…';
-  renderReplies();
-  $('resultPanel').scrollIntoView({behavior:'smooth'});
-  if(!tooLong){
-    var short=await shortenLink(link);
-    if(gen!==linkGen)return;
-    if(short){currentLink=short;$('resultLink').textContent=short;
-      $('resultLink').title=short;
-      $('linkNote').textContent='رابط مختصر جاهز — انسخه وارسله لضيوفك واتساب.';}
-    else $('linkNote').textContent='دا رابط الدعوة المضغوط — انسخه وارسله لضيوفك.';
+function validateOrder(){
+  var k=selectedKind();
+  if(k==='grad'){
+    if(!$('graduateName').value.trim())return orderError('graduateName','اكتب اسم الخريج أولاً.');
+    if(!$('university').value.trim())return orderError('university','اكتب اسم الجامعة أولاً.');
+    if(!$('college').value.trim())return orderError('college','اكتب اسم الكلية أولاً.');
+    if(!$('degree').value.trim())return orderError('degree','اكتب الدرجة العلمية أولاً.');
+  }else if(k==='events'){
+    if(!$('eventTitle').value.trim())return orderError('eventTitle','اكتب عنوان المؤتمر / الفعالية أولاً.');
+    if(!$('organizer').value.trim())return orderError('organizer','اكتب الجهة المنظمة أولاً.');
+    if(!$('hall').value.trim())return orderError('hall','اكتب مكان الفعالية أولاً.');
+  }else{
+    if(!$('groom').value.trim())return orderError('groom',k==='engagement'?'اكتب اسم الخطيب أولاً.':'اكتب اسم العريس أولاً.');
+    if(!$('bride').value.trim())return orderError('bride',k==='engagement'?'اكتب اسم الخطيبة أولاً.':'اكتب اسم العروس أولاً.');
   }
+  if(!validPhone($('contactWhats').value))
+    return orderError('contactWhats','اكتب رقم واتسابك صحيحاً أولاً — رابط الدعوة ولوحة الردود بيظهروا بعد الدفع بس.');
+  if(!validEmail($('clientEmail').value))
+    return orderError('clientEmail','اكتب بريدك الإلكتروني صحيحاً أولاً — حنرسل عليه صفحة «دعوتك جاهزة» بعد الدفع.');
+  $('orderStatus').innerHTML='';return true;
 }
-$('createBtn').addEventListener('click',function(){
+function openPay(){
   stopPreview();
-  if(!$('groom').value.trim()||!$('bride').value.trim()){
-    $('groom').scrollIntoView({behavior:'smooth',block:'center'});
-    $('groom').focus();
-    return;
-  }
-  showResult();
-  $('resStatus').innerHTML='<span class="ok">اتعملت دعوتك <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> انسخ الرابط وارسله لضيوفك، أو نزّل البطاقة والفيديو للمشاركة.</span>';
-});
-$('resCopy').addEventListener('click',function(){
-  var t=currentLink||$('resultLink').textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){
-    $('resStatus').innerHTML='<span class="ok">اتنسخ رابط الدعوة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span>';});
-});
-$('resOpen').addEventListener('click',async function(){window.open(await inviteLink(collect()),'_blank');});
-async function fetchAsDataURL(url){
-  try{var r=await fetch(url);if(!r.ok)return '';
-    var b=await r.blob();return await readFile(b);}catch(e){return '';}
+  if(!validateOrder())return;
+  var trial=!shop.account;
+  var rows='';
+  if(shop.price)rows+='<p>مبلغ الدعوة: <b>'+fmtPrice(shop.price)+' جنيه</b></p>';
+  if(shop.method)rows+='<p>طريقة الدفع: <b>'+esc(shop.method)+'</b></p>';
+  if(shop.account)rows+='<p>رقم الحساب / التحويل:</p><div class="mono">'+esc(shop.account)+'</div>';
+  if(shop.accountName)rows+='<p>اسم صاحب الحساب: <b>'+esc(shop.accountName)+'</b></p>';
+  if(trial)rows+='<p><b>وضع التجربة:</b> تفاصيل حساب الدفع لسه ما اتضبطت عند البائع، فالزر دا تجربة فقط هسه — اضغط «تأكيد الدفع التجريبي» وحتفتح ليك صفحة «دعوتك جاهزة» زي ما حتحصل بعد الدفع الحقيقي.</p>';
+  $('payInfo').innerHTML=rows;
+  $('payNote').textContent=trial
+    ?'دي تجربة للتدفق كامل: بعد التأكيد بنرسل ليك تلقائياً على بريدك صفحة مستقلة فيها رابط الدعوة ولوحة متابعة الردود.'
+    :'حوّل المبلغ، وبعدها اضغط «أتممت التحويل» — بنرسل ليك تلقائياً على بريدك صفحة مستقلة «دعوتك جاهزة» فيها رابط الدعوة ولوحة متابعة الردود، وارسل إيصال التحويل واتساب للبائع للتأكيد.';
+  var whats=String(shop.whats||'').replace(/\D/g,'');
+  $('payActions').innerHTML=
+    '<button class="btn" id="payConfirm" type="button" style="display:block;width:100%;margin:10px 0;padding:15px">'
+    +(trial?'تأكيد الدفع التجريبي — افتح صفحتي':'أتممت التحويل — افتح صفحتي')+'</button>'
+    +(!trial&&whats?'<a class="btn alt" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+whats+'?text='+encodeURIComponent('سلام، حوّلت قيمة دعوات فرح ودا الإيصال')+'">ارسل الإيصال واتساب للبائع</a>':'')
+    +'<p id="payStatus" role="status"></p>';
+  $('payConfirm').addEventListener('click',completePayment);
+  $('payModal').classList.remove('hidden');
 }
-$('resFile').addEventListener('click',async function(){
-  $('resStatus').textContent='جارٍ تجهيز ملف الدعوة...';
+$('payBtn').addEventListener('click',openPay);
+$('createBtn').addEventListener('click',openPay);
+/* ===== Automatic email after payment =====
+   Primary path: the site's own Cloudflare Worker (/api/send-invitation)
+   sends through Brevo/Resend with a server-side secret — fully automatic,
+   no captcha, no owner intervention, and success is only claimed after
+   the provider accepts the message. Fallback (only while the Worker has
+   no email key configured): FormSubmit autoresponse via a normal form
+   post, which needs one-time activation by the owner and may show a
+   captcha, so it is not the reliable path. */
+var OWNER_EMAIL='omerrzhran@gmail.com';
+var AUTO_MAIL_ENDPOINT='https://formsubmit.co/'+OWNER_EMAIL;
+var pendingAutoMail=null;
+function mailApiUrl(){
+  try{return new URL('api/send-invitation',siblingUrl('index.html')).href;}
+  catch(e){return '/api/send-invitation';}
+}
+function submitFormSubmitFallback(mail){
+  pendingAutoMail=mail;
+  var form=document.createElement('form');
+  form.method='POST';form.action=AUTO_MAIL_ENDPOINT;form.style.display='none';
+  Object.keys(mail.fields).forEach(function(name){
+    var input=document.createElement('input');
+    input.type='hidden';input.name=name;input.value=mail.fields[name];
+    form.appendChild(input);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  return true;
+}
+async function submitAutoMail(mail){
+  if(!mail)return false;
+  pendingAutoMail=mail;
+  var status=$('mailStatusBtn'),note=$('mailSendNote');
   try{
-    var tpl=await (await fetch('invite.html')).text();
-    var d=collect();
-    d.assets={rings:await fetchAsDataURL('assets/rings.jpg'),
-      hall:await fetchAsDataURL('assets/hall.jpg'),
-      bouquet:await fetchAsDataURL('assets/bouquet.jpg'),
-      couple:await fetchAsDataURL('assets/couple.jpg'),
-      themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
-      saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
-      saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
-      heroVideo:await fetchAsDataURL('assets/hero.mp4')};
-    var html=tpl.replace('var EMBEDDED=null;/*EMBEDDED-DATA*/',
-      'var EMBEDDED='+JSON.stringify(d).replace(/</g,'\\u003c')+';');
-    var blob=new Blob([html],{type:'text/html'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='دعوة-'+d.groom+'-و-'+d.bride+'.html';a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    $('resStatus').innerHTML='<span class="ok">اتنزّل ملف الدعوة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> ارسله للضيوف واتساب أو ارفعه لرابط دائم.</span>';
-  }catch(e){$('resStatus').innerHTML='<span class="warn">ما قدرنا نجهّز الملف، جرّب تاني.</span>';}
-});
-function drawCard(ctx,W,H,d,progress){
-  ctx.fillStyle='#fff5f8';ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='#d6336c';ctx.lineWidth=10;ctx.strokeRect(36,36,W-72,H-72);
-  ctx.lineWidth=3;ctx.strokeRect(58,58,W-116,H-116);
-  ctx.textAlign='center';
-  ctx.globalAlpha=Math.min(1,progress*2);
-  ctx.fillStyle='#d6336c';ctx.font='700 56px Amiri, serif';
-  ctx.fillText(d.occasion||'دعوة زفاف',W/2,H*0.18);
-  ctx.globalAlpha=Math.min(1,Math.max(0,(progress-0.15)*2));
-  ctx.fillStyle=d.nameColor||'#5c1a2e';ctx.font='700 94px Amiri, serif';
-  ctx.fillText(d.groom,W/2,H*0.34);
-  ctx.fillStyle='#d6336c';ctx.font='700 64px Amiri, serif';
-  ctx.fillText('&',W/2,H*0.43);
-  ctx.fillStyle=d.nameColor||'#5c1a2e';ctx.font='700 94px Amiri, serif';
-  ctx.fillText(d.bride,W/2,H*0.54);
-  ctx.globalAlpha=Math.min(1,Math.max(0,(progress-0.4)*2));
-  ctx.fillStyle='#9a7280';ctx.font='600 44px Tajawal, sans-serif';
-  var when=d.date?new Date(d.date+(d.time?'T'+d.time:'T00:00'))
-    .toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
-  ctx.fillText(when,W/2,H*0.68);
-  ctx.font='500 40px Tajawal, sans-serif';
-  ctx.fillText(((d.hall||'')+(d.city?' — '+d.city:'')).trim(),W/2,H*0.75);
-  ctx.globalAlpha=1;
-  ctx.beginPath();ctx.arc(W/2,H*0.87,64,0,Math.PI*2);
-  ctx.fillStyle='#d6336c';ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='700 40px Cinzel, Georgia, serif';ctx.direction='ltr';
-  var ig=(d.sealGroom||(d.groom.match(/[A-Za-z]/)||['A'])[0]).toUpperCase();
-  var ib=(d.sealBride||(d.bride.match(/[A-Za-z]/)||['B'])[0]).toUpperCase();
-  ctx.fillText(ig+' ✦ '+ib,W/2,H*0.87+14);ctx.direction='rtl';
+    var res=await fetch(mailApiUrl(),{method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify(mail.api)});
+    var data={};try{data=await res.json();}catch(e){}
+    if(res.ok&&data.ok){
+      if(status){status.disabled=true;status.textContent='تم الإرسال إلى بريدك الإلكتروني';}
+      if(note)note.innerHTML='أرسلنا صفحتك تلقائياً إلى بريدك <b dir="ltr">'+esc(mail.api.email)+'</b>. لو ما ظهرت الرسالة، شوف مجلد الرسائل غير المرغوبة. جارٍ فتح صفحتك…';
+      setTimeout(function(){location.href=mail.successNext;},1200);
+      return true;
+    }
+    if(res.status===501||data.error==='email_not_configured'){
+      if(note)note.textContent='خدمة الإرسال المباشر لسه ما اتفعّلت عند البائع، بنجرّب خدمة احتياطية — ممكن تظهر خطوة تحقق قصيرة.';
+      return submitFormSubmitFallback(mail);
+    }
+    throw new Error(data.error||('http_'+res.status));
+  }catch(e){
+    if(status){status.disabled=false;status.textContent='إعادة محاولة الإرسال إلى بريدي';}
+    if(note)note.textContent='الإرسال ما اكتمل هسه. اضغط إعادة المحاولة، أو افتح صفحتك من الزر الفوق واحتفظ برابطها.';
+    return false;
+  }
 }
-$('resCard').addEventListener('click',function(){
-  var cv=$('cardCanvas');cv.classList.remove('hidden');
-  var d=collect();
-  drawCard(cv.getContext('2d'),cv.width,cv.height,d,1);
-  var a=document.createElement('a');a.href=cv.toDataURL('image/png');
-  a.download='بطاقة-دعوة-'+d.groom+'-و-'+d.bride+'.png';a.click();
-  $('resStatus').innerHTML='<span class="ok">اتنزّلت بطاقة الدعوة صورة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span>';
+window.addEventListener('pageshow',function(event){
+  if(!event.persisted||!pendingAutoMail)return;
+  var status=$('mailStatusBtn');
+  if(status){status.disabled=false;status.textContent='إعادة محاولة الإرسال إلى بريدي';}
+  var note=$('mailSendNote');
+  if(note)note.textContent='رجعت قبل اكتمال الإرسال. اضغط إعادة المحاولة، أو افتح صفحتك من الزر الفوق.';
 });
-$('resVideo').addEventListener('click',function(){
-  var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
-  var ctx=cv.getContext('2d'),d=collect();
-  if(!cv.captureStream||typeof MediaRecorder==='undefined'){
-    $('resStatus').innerHTML='<span class="warn">المتصفح دا ما بيدعم تسجيل فيديو — نزّل البطاقة الصورة بدلاً عنه.</span>';return;}
-  var stream=cv.captureStream(30),chunks=[],mime='';
-  ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].forEach(function(m){
-    if(!mime&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))mime=m;});
-  var rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
-  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
-  rec.onstop=function(){
-    var blob=new Blob(chunks,{type:'video/webm'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='معاينة-دعوة-'+d.groom+'-و-'+d.bride+'.webm';a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    $('resStatus').innerHTML='<span class="ok">اتنزّل فيديو المعاينة <svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span>';};
-  $('resStatus').textContent='جارٍ تسجيل فيديو المعاينة (٥ ثوانٍ)...';
-  rec.start();
-  var start=performance.now();
-  (function frame(now){
-    var p=Math.min(1,(now-start)/5000);
-    drawCard(ctx,cv.width,cv.height,d,p);
-    if(p<1)requestAnimationFrame(frame);else rec.stop();
-  })(start);
-});
+var paying=false;
+async function completePayment(){
+  if(paying||!validateOrder())return;
+  paying=true;
+  var btn=$('payConfirm');btn.disabled=true;btn.textContent='جارٍ تجهيز صفحتك…';
+  try{
+    var d=collect();
+    var longLink=await inviteLink(d);
+    var shortInvite=longLink.length<=60000?(await shortenLink(longLink))||longLink:longLink;
+    var payload={i:shortInvite,l:longLink,e:d.clientEmail,ph:d.contactWhats,
+      g:d.groom,b:d.bride,kind:d.kind,title:inviteDisplayTitle(d),details:inviteDetailsSummary(d),date:d.date,time:d.time,occ:d.occasion,hall:d.hall,city:d.city,
+      theme:d.theme,template:d.template,themeImg:d.themeImg,nameColor:d.nameColor,
+      trial:!shop.account,mail:'pending',at:new Date().toISOString()};
+    try{localStorage.setItem('dfSuccessV1',JSON.stringify(payload));}catch(e){}
+    var encodedPayload=b64urlEncode(new TextEncoder().encode(JSON.stringify(payload)));
+    var successLong=siblingUrl('success.html')+'#s='+encodedPayload;
+    var successNext=siblingUrl('success.html')+'?mail=sent#s='+encodedPayload;
+    var successLink=successNext.length<=8000?(await shortenLink(successNext))||successNext:successNext;
+    var subject='دعوتك جاهزة — دعوات فرح ('+inviteDisplayTitle(d)+')';
+    var body='سلام،\n\nدعوتك جاهزة.\n\n'+inviteDetailsSummary(d)+'\n\nرابط الدعوة للضيوف:\n'+shortInvite+
+      '\n\nصفحتك الخاصة «دعوتك جاهزة» — فيها رابط الدعوة ولوحة متابعة الردود وتأكيد الحضور (احتفظ بيها لنفسك، ما ترسلها للضيوف):\n'+successLink+
+      '\n\nالردود الحقيقية حتصلك واتساب من الضيوف.\n\n— دعوات فرح';
+    var autoMail={
+      successNext:successNext,
+      api:{email:d.clientEmail,subject:subject,body:body,
+        invitationLink:shortInvite,privateLink:successLink,
+        groom:d.groom,bride:d.bride,kind:d.kind,title:inviteDisplayTitle(d),details:inviteDetailsSummary(d),whatsapp:d.contactWhats},
+      fields:{
+      name:'دعوات فرح — '+inviteDisplayTitle(d),details:inviteDetailsSummary(d),
+      email:d.clientEmail,
+      whatsapp:d.contactWhats,
+      invitation_link:shortInvite,
+      private_page_link:successLink,
+      message:body,
+      _subject:subject,
+      _autoresponse:body,
+      _next:successNext,
+      _template:'table',
+      _honey:''
+    }};
+    $('payInfo').innerHTML='<p><span class="ok">تم'+(payload.trial?' الدفع التجريبي':'')+' ✓ صفحتك جاهزة.</span></p>'+
+      '<p id="mailSendNote">جارٍ إرسال صفحتك تلقائياً إلى بريدك <b dir="ltr">'+esc(d.clientEmail)+'</b>، من غير ما تضغط أي زر إرسال.</p>';
+    $('payNote').textContent='رابط صفحتك خاص بيك — أي زول عندو الرابط يقدر يشوف لوحة الردود، فما تشاركو مع الضيوف. رابط الضيوف هو رابط الدعوة داخل الصفحة.';
+    $('payActions').innerHTML=
+      '<a class="btn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:10px 0;padding:15px" href="'+esc(successLong)+'">فتح صفحة «دعوتك جاهزة»</a>'+
+      '<button class="btn alt" id="mailStatusBtn" type="button" disabled style="display:block;width:100%;margin:10px 0;padding:15px;opacity:.75;cursor:default">جارٍ الإرسال إلى بريدك الإلكتروني…</button>';
+    $('mailStatusBtn').addEventListener('click',function(){
+      this.disabled=true;this.textContent='جارٍ الإرسال إلى بريدك الإلكتروني…';
+      submitAutoMail(autoMail);
+    });
+    setTimeout(function(){submitAutoMail(autoMail);},900);
+  }catch(e){
+    paying=false;btn.disabled=false;btn.textContent='حاول مرة تانية';
+    $('payStatus').innerHTML='<span class="warn">حصلت مشكلة في تجهيز صفحتك، جرّب تاني.</span>';
+  }
+}
 
 /* ===== Compact bottom bar: hide while scrolling, show on stop/reverse ===== */
 (function(){
@@ -1057,9 +1193,9 @@ $('resVideo').addEventListener('click',function(){
   var want=q.get('tpl')||q.get('theme');
   if(want){
     var t=TEMPLATES.filter(function(x){return x.id===want||x.theme===want;})[0];
-    if(t){selectedTpl=t;activeCat=t.cat;setCover(t.cover);}
+    if(t){selectedTpl=t;activeCat=t.cat;}
   }
-  renderTabs();renderTpls();renderMusic();updateSize();initGate();
+  renderTabs();renderTpls();applyKindFields();updateSize();initGate();
 })();
 </script>
 
