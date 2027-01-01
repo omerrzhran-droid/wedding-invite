@@ -1467,8 +1467,8 @@ var GATE_KEYS=['ivory','saudi','saudi-c','crystal','aqd','engagement','women','e
 var gk=GATE_KEYS.indexOf(D.template)>-1?D.template:(GATE_KEYS.indexOf(D.theme)>-1?D.theme:'ivory');
 var gate=(D.assets&&D.assets.gate)||('assets/gates/gate-'+gk+'.jpg');
 document.documentElement.style.setProperty('--gateImg','url("'+String(gate).replace(/"/g,'%22')+'")');
-var GATE_VIDEOS=['engagement','men','women','jirtig','garden','moroccan','bakhoor','henna','egyptian','sudanese','sudan'];
-var gvKey=GATE_VIDEOS.indexOf(D.template)>-1?D.template:(GATE_VIDEOS.indexOf(D.theme)>-1?D.theme:'');
+var GATE_VIDEOS={engagement:'engagement',men:'men',women:'women',jirtig:'jirtig',garden:'garden',moroccan:'moroccan',bakhoor:'bakhoor',henna:'henna',egyptian:'egyptian',sudanese:'sudanese',sudan:'sudan',ivory:'ivory-ballroom',crystal:'ivory-ballroom',saudi:'ivory-ballroom','saudi-c':'ivory-ballroom','eternal-ar':'ivory-ballroom','eternal-en':'ivory-ballroom',olive:'ivory-ballroom',casual:'ivory-ballroom','grad-m':'ivory-ballroom',events:'ivory-ballroom',burgundy:'pink-ring','rose-garden':'pink-ring',aqd:'pink-ring','aqd-sd':'pink-ring','engagement-burgundy':'pink-ring','grad-f':'pink-ring'};
+var gvKey=GATE_VIDEOS[D.template]||GATE_VIDEOS[D.theme]||'';
 if(gvKey){var gv=$('gateVideo');gv.poster=(D.assets&&D.assets.gateVideoPoster)||('assets/gate-videos/'+gvKey+'.jpg');
 gv.src=(D.assets&&D.assets.gateVideo)||('assets/gate-videos/'+gvKey+'.mp4');
 gv.addEventListener('error',function(){$('cover').classList.remove('hasGateVideo');},true);

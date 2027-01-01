@@ -1041,6 +1041,8 @@ $('downloadBtn').addEventListener('click',async function(){
     var d=collect();
     var coverFile=function(d){return d.coverType==='ringbox'?('ringbox-'+(COVER_VIDEO_MAP[d.theme]?d.theme:'ivory')):(COVER_VIDEO_MAP[d.template]||COVER_VIDEO_MAP[d.theme]||'photo-ivory');};
     var COVER_VIDEO_MAP={saudi:'photo-saudi',aqd:'photo-aqd',ivory:'photo-ivory','saudi-c':'photo-saudi-c',crystal:'photo-crystal','eternal-en':'photo-eternal-en','eternal-ar':'photo-eternal-ar',engagement:'photo-engagement',women:'photo-women','engagement-burgundy':'photo-engagement-burgundy',henna:'photo-henna',burgundy:'photo-burgundy','rose-garden':'photo-rose-garden',garden:'photo-garden',men:'photo-men',egyptian:'photo-egyptian',casual:'photo-grad-m',moroccan:'photo-moroccan',olive:'photo-olive','aqd-sd':'photo-aqd-sd',jirtig:'photo-jirtig',bakhoor:'photo-sudanese',sudan:'photo-sudan',sudanese:'photo-sudanese','grad-m':'photo-grad-m','grad-f':'photo-grad-f',events:'photo-olive'};
+    var GATE_VIDEO_MAP={engagement:'engagement',men:'men',women:'women',jirtig:'jirtig',garden:'garden',moroccan:'moroccan',bakhoor:'bakhoor',henna:'henna',egyptian:'egyptian',sudanese:'sudanese',sudan:'sudan',ivory:'ivory-ballroom',crystal:'ivory-ballroom',saudi:'ivory-ballroom','saudi-c':'ivory-ballroom','eternal-ar':'ivory-ballroom','eternal-en':'ivory-ballroom',olive:'ivory-ballroom',casual:'ivory-ballroom','grad-m':'ivory-ballroom',events:'ivory-ballroom',burgundy:'pink-ring','rose-garden':'pink-ring',aqd:'pink-ring','aqd-sd':'pink-ring','engagement-burgundy':'pink-ring','grad-f':'pink-ring'};
+    var gvFile=GATE_VIDEO_MAP[d.template]||GATE_VIDEO_MAP[d.theme]||'';
     d.assets={rings:await fetchAsDataURL('assets/rings.jpg'),
       hall:await fetchAsDataURL('assets/hall.jpg'),
       bouquet:await fetchAsDataURL('assets/bouquet.jpg'),
@@ -1048,8 +1050,8 @@ $('downloadBtn').addEventListener('click',async function(){
       themeImg:await fetchAsDataURL(d.themeImg||'assets/couple.jpg'),
       saudiGate:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-gate.jpg'):'',
       gate:await fetchAsDataURL('assets/gates/gate-'+(['ivory','saudi','saudi-c','crystal','aqd','engagement','women','eternal-ar','eternal-en','casual','grad-f','burgundy','engagement-burgundy','jirtig','henna','bakhoor','aqd-sd','sudan','sudanese','olive','moroccan','garden','rose-garden','men','egyptian','grad-m','events'].indexOf(d.template)>-1?d.template:(['ivory','saudi','saudi-c','crystal','aqd','engagement','women','eternal-ar','eternal-en','casual','grad-f','burgundy','engagement-burgundy','jirtig','henna','bakhoor','aqd-sd','sudan','sudanese','olive','moroccan','garden','rose-garden','men','egyptian','grad-m','events'].indexOf(d.theme)>-1?d.theme:'ivory'))+'.jpg'),
-      gateVideo:['engagement','men','women','jirtig','garden','moroccan','bakhoor','henna','egyptian','sudanese','sudan'].indexOf(d.template)>-1?await fetchAsDataURL('assets/gate-videos/'+d.template+'.mp4'):'',
-      gateVideoPoster:['engagement','men','women','jirtig','garden','moroccan','bakhoor','henna','egyptian','sudanese','sudan'].indexOf(d.template)>-1?await fetchAsDataURL('assets/gate-videos/'+d.template+'.jpg'):'',
+      gateVideo:gvFile?await fetchAsDataURL('assets/gate-videos/'+gvFile+'.mp4'):'',
+      gateVideoPoster:gvFile?await fetchAsDataURL('assets/gate-videos/'+gvFile+'.jpg'):'',
       saudiHall:d.theme==='saudi'?await fetchAsDataURL('assets/saudi-hall.jpg'):'',
       heroVideo:await fetchAsDataURL('assets/videos/'+String(d.themeImg||'assets/couple.jpg').split('/').pop().replace(/\.(jpe?g|png|webp)$/i,'')+'.mp4')};
     if(!d.music){var mf=musicFileFor(d.musicChoice,inviteKind(d),d.template||d.theme);if(mf)d.music=await fetchAsDataURL(mf);}
