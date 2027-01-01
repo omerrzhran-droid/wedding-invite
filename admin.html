@@ -660,7 +660,7 @@ function collectProgram(){
 }
 
 /* ===== Music choices: real licensed instrumental tracks + upload ===== */
-var MUSIC_TRACKS={sudanese:'assets/music/sudanese.mp3',daluka:'assets/music/daluka.mp3',saudi:'assets/music/saudi.mp3',zaffa:'assets/music/zaffa.mp3',romantic:'assets/music/romantic.mp3',graduation:'assets/music/graduation.mp3',events:'assets/music/events.mp3'};
+var MUSIC_TRACKS={sudanese:'assets/music/sudanese.mp3',daluka:'assets/music/daluka.mp3',saudi:'assets/music/saudi.mp3',zaffa:'assets/music/zaffa.mp3',romantic:'assets/music/romantic.mp3',romantic2:'assets/music/romantic2.mp3',graduation:'assets/music/graduation.mp3',events:'assets/music/events.mp3'};
 var MUSIC_LEGACY={mawkaf:'zaffa','zaffa-sd':'sudanese','zaffa-eg':'zaffa',canon:'zaffa',piano:'romantic',strings:'romantic',oud:'saudi'};
 function musicFileFor(id,kind,tpl){
   id=MUSIC_LEGACY[id]||id;
@@ -677,11 +677,12 @@ function musicFileFor(id,kind,tpl){
 }
 var MUSIC_OPTS=[
  {id:'default',cat:'حسب قالبك',name:'موسيقى القالب الافتراضية',desc:'تتختار تلقائياً حسب قالبك: سوداني، دلوكة، سعودي، زفة، تخرج أو فعالية',play:true},
- {id:'sudanese',cat:'للقوالب السودانية',name:'إيقاع فرح أفريقي — Kumasi Groove',desc:'طبول كونغا وشخشيخة وماريمبا ونحاسية احتفالية بإيقاع 110 يناسب الفرح السوداني والجرتق، بدون غناء',play:true},
+ {id:'sudanese',cat:'للقوالب السودانية',name:'سودانية — موسيقى الزهراني',desc:'موسيقى سودانية من عمل صاحب الموقع، تناسب الفرح السوداني والجرتق، بدون غناء',play:true},
  {id:'daluka',cat:'حنة وجرتق',name:'إيقاع احتفالي للحنة — Allada',desc:'طبول أفريقية وماريمبا بإيقاع فرح للحنة والجرتق، بدون غناء',play:true},
  {id:'saudi',cat:'للقاعات السعودية',name:'شرقية فخمة — Tabuk',desc:'وتريات وناي وإيقاع شرقي فخم يناسب القاعات السعودية، بدون غناء',play:true},
  {id:'zaffa',cat:'زفة ورومانسي',name:'زفة العروس — كانون',desc:'وتريات وقيثارة كلاسيكية فاخرة لدخلة العروس، بدون غناء',play:true},
  {id:'romantic',cat:'زفة ورومانسي',name:'بيانو رومانسي هادئ',desc:'بيانو هادئ أنيق للخطوبة والدعوات الرومانسية',play:true},
+ {id:'romantic2',cat:'زفة ورومانسي',name:'رومانسية 2 — موسيقى الزهراني',desc:'موسيقى رومانسية من عمل صاحب الموقع، تناسب عقد القران والخطوبة والدعوات الرومانسية، بدون غناء',play:true},
  {id:'graduation',cat:'تخرج وفعاليات',name:'موسيقى تخرج احتفالية',desc:'وتريات مهيبة وفخورة لحفلات التخرج، بدون غناء',play:true},
  {id:'events',cat:'تخرج وفعاليات',name:'موسيقى فعاليات خفيفة',desc:'لحن خفيف مبهج للمؤتمرات والفعاليات، بدون غناء',play:true},
  {id:'upload',cat:'موسيقاك',name:'موسيقاي الخاصة',desc:'ارفع موسيقى من جهازك أو ضع رابطاً مباشراً',play:true},

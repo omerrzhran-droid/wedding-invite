@@ -47,7 +47,7 @@ var IMG={jirtig:'assets/jirtig.jpg',henna:'assets/henna.jpg',casual:'assets/casu
  events:'assets/events.jpg'};
 var GATES=Object.keys(THEMES);
 var MUSIC={sudanese:'assets/music/sudanese.mp3',daluka:'assets/music/daluka.mp3',
- saudi:'assets/music/saudi.mp3',zaffa:'assets/music/zaffa.mp3',romantic:'assets/music/romantic.mp3',
+ saudi:'assets/music/saudi.mp3',zaffa:'assets/music/zaffa.mp3',romantic:'assets/music/romantic.mp3',romantic2:'assets/music/romantic2.mp3',
  graduation:'assets/music/graduation.mp3',events:'assets/music/events.mp3'};
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
